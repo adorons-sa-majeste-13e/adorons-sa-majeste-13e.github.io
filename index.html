@@ -828,6 +828,15 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   try{ presence = JSON.parse(lireLocal('asm-presence') || lireCookie('asm_presence') || 'null'); }catch(e){ presence = null; }
   if(presence && !(presence.nom && presence.tel)) presence = null;
   function garderPresence(){ var t = JSON.stringify(presence); ecrireLocal('asm-presence', t); ecrireCookie('asm_presence', t); }
+  // ----- Corrections de civilité demandées par l'église (appliquées sur le téléphone de la personne) -----
+  var CORRECTIONS_CIV = [ {mots:['NIAMKEY','EBA'], civ:'Madame'} ];
+  function motsNom(s){ return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().split(/[^A-Z]+/).filter(Boolean); }
+  if(presence){
+    var mp = motsNom(presence.nom);
+    CORRECTIONS_CIV.forEach(function(c){
+      if(c.mots.every(function(m){ return mp.indexOf(m) >= 0; }) && presence.civ !== c.civ){ presence.civ = c.civ; garderPresence(); }
+    });
+  }
   if(presence){
     nom.value = presence.nom;
     var rc = document.querySelector('input[name=civ][value="' + presence.civ + '"]'); if(rc) rc.checked = true;
