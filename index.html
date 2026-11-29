@@ -1098,6 +1098,32 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     enregistrer();
     setTimeout(afficherPresence, 400);
   });
+  // ----- Déjà inscrit (ex. recensé lors de l'évangélisation) : reconnu par son numéro + un mot de son nom -----
+  var rechercheEnCours = null, derniereRecherche = '';
+  function retrouver(){
+    if(presence || !API_PRESENCES) return;
+    var n = propre($('p-nom').value), t = $('p-tel').value;
+    if(!n || !telValide(t)) return;
+    var cle = n.toUpperCase() + '|' + t.replace(/\D/g, '');
+    if(cle === derniereRecherche) return; derniereRecherche = cle;
+    clearTimeout(rechercheEnCours);
+    rechercheEnCours = setTimeout(function(){
+      fetch(API_PRESENCES + '?action=retrouver&tel=' + encodeURIComponent(telLisible(t)) + '&nom=' + encodeURIComponent(n), {cache:'no-store'})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(j){
+          if(!j || !j.trouve || presence) return;
+          var civ = ['Monsieur', 'Madame', 'Mademoiselle'].indexOf(j.civ) >= 0 ? j.civ : (document.querySelector('input[name=civ]:checked').value);
+          presence = {civ:civ, nom:j.nom || n, tel:j.tel || telLisible(t), num:j.num, ok:true, rappels:false, le:new Date().toISOString(), retrouve:true};
+          garderPresence();
+          var rc = document.querySelector('input[name=civ][value="' + civ + '"]'); if(rc) rc.checked = true;
+          nom.value = presence.nom; personnaliser();
+          afficherPresence(); dessinerCarte(); if(j.total) afficherCompte(j.total);
+          $('p-info').textContent = 'Bon retour ! Vous étiez déjà inscrit' + (civ === 'Monsieur' ? '' : 'e') + ' : votre présence est bien enregistrée, inutile de la confirmer à nouveau.';
+        }).catch(function(){});
+    }, 500);
+  }
+  $('p-tel').addEventListener('input', retrouver);
+  $('p-nom').addEventListener('input', retrouver);
   // ----- Rappels : notifications du site (OneSignal) + contact de l'église -----
   var ONESIGNAL_APP_ID = "f8403aa7-b09f-47a1-b5a2-01e370028f0b";
   var SITE_HOTE = 'adorons-sa-majeste-13e.github.io';
