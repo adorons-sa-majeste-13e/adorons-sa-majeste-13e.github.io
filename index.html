@@ -1124,6 +1124,19 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   $('p-tel').addEventListener('input', retrouver);
   $('p-nom').addEventListener('input', retrouver);
+  // ----- À chaque visite : la civilité suit le registre (une correction faite dans la feuille arrive sur le téléphone) -----
+  if(presence && presence.tel && presence.nom && API_PRESENCES){
+    fetch(API_PRESENCES + '?action=retrouver&tel=' + encodeURIComponent(presence.tel) + '&nom=' + encodeURIComponent(presence.nom), {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(!j || !j.trouve || ['Monsieur', 'Madame', 'Mademoiselle'].indexOf(j.civ) < 0 || j.civ === presence.civ) return;
+        presence.civ = j.civ; if(j.num) presence.num = j.num; garderPresence();
+        var rc = document.querySelector('input[name=civ][value="' + j.civ + '"]'); if(rc) rc.checked = true;
+        var hh2 = new Date().getHours();
+        $('porte-titre').textContent = ((hh2 >= 18 || hh2 < 5) ? 'Bonsoir ' : 'Bonjour ') + presence.civ + ' ' + presence.nom;
+        personnaliser(); afficherPresence(); dessinerCarte();
+      }).catch(function(){});
+  }
   // ----- Rappels : notifications du site (OneSignal) + contact de l'église -----
   var ONESIGNAL_APP_ID = "f8403aa7-b09f-47a1-b5a2-01e370028f0b";
   var SITE_HOTE = 'adorons-sa-majeste-13e.github.io';
