@@ -354,6 +354,25 @@ figure .e{font-size:.84rem;color:var(--ivoire-doux)}
 .compte{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 .compte b{font:900 clamp(3rem,14vw,5rem)/1 var(--titre);font-variant-numeric:tabular-nums}
 .compte span{color:var(--ivoire-doux);font-size:.98rem}
+.objectif{width:min(100%,460px);margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.jauge{height:14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--trait);overflow:hidden}
+.jauge i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--or-sombre),var(--or) 60%,var(--or-clair));box-shadow:0 0 14px rgba(233,189,85,.55);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.obj-l{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--ivoire-doux)}
+.compte .obj-l b{font:700 .95rem var(--texte);color:var(--or-clair);background:none;-webkit-text-fill-color:currentColor}
+#obj-pc{font-weight:700;color:var(--or-clair)}
+#obj-reste{margin:0;font-size:.9rem;color:var(--ivoire)}
+.mini-jauge{display:block;height:5px;margin-top:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.mini-jauge i{display:block;height:100%;background:var(--or);border-radius:999px}
+.agenda{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px;width:100%}
+.agenda-pan{width:min(100%,460px);display:flex;flex-direction:column;gap:10px;border:1px solid var(--or);border-radius:8px;padding:16px;background:rgba(18,6,10,.6);text-align:center}
+.agenda-pan[hidden]{display:none}
+.agenda-pan p{margin:0;font-size:.88rem;color:var(--ivoire-doux)}
+.agenda-pan .btn{width:100%;padding:12px 14px;font-size:.92rem}
+.agenda-g{font-size:.82rem;color:var(--or);letter-spacing:.06em}
+.agenda-liens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.agenda-liens a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 6px;border:1px solid var(--trait);border-radius:4px;font-size:.8rem;color:var(--or-clair);text-decoration:none;background:rgba(233,189,85,.06)}
+.recu .agenda{margin-top:4px}
+.recu .agenda>.btn{width:100%}
 .mini-compte{font-size:.9rem;color:var(--or-clair);background:rgba(18,6,10,.7);border:1px solid var(--trait);border-radius:999px;padding:6px 16px}
 .macarte{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:26px;align-items:center;border:1px solid var(--or);border-radius:8px;padding:22px;background:rgba(255,255,255,.04)}
 .macarte img{width:100%;border-radius:6px;border:1px solid var(--trait);box-shadow:0 18px 44px rgba(0,0,0,.6);-webkit-touch-callout:default;user-select:auto}
@@ -559,6 +578,21 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       <li><span class="j">Ven</span><span class="n">25</span><span class="s">17h30</span></li>
       <li class="fort"><span class="j">Sam</span><span class="n">26</span><span class="s">Clôture</span></li>
     </ol>
+    <div class="agenda" data-agenda>
+        <button class="btn dore agenda-btn" type="button" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4M12 13v5M9.500 15.500h5"/></svg>
+          Ajouter à mon agenda</button>
+        <div class="agenda-pan" hidden>
+          <p>Les 7 séances s'ajoutent à votre agenda, avec un rappel 2 heures avant chacune.</p>
+          <a class="btn ligne" href="a/agenda-asm13.ics">iPhone, Samsung, Outlook : les 7 séances</a>
+          <span class="agenda-g">Google Agenda (Android) :</span>
+          <div class="agenda-liens">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Adorons%20Sa%20Majest%C3%A9%20%C2%B7%20C%C3%A9r%C3%A9monie%20d%27ouverture&amp;dates=20261220T140000Z%2F20261220T180000Z&amp;details=ADORONS%20SA%20MAJEST%C3%89%2C%2013e%20%C3%A9dition%20%C2%B7%20%C2%AB%20Le%20Tabernacle%20de%20l%27%C3%89ternel%20%C2%BB%0AItin%C3%A9raire%20%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FRycKJpn8MJLeYJRU6%0ADirect%20%3A%20https%3A%2F%2Fyoutube.com%2F%40eglisemicasetv7547%2Flive%0ASite%20%3A%20https%3A%2F%2Fadorons-sa-majeste-13e.github.io%2F&amp;location=%C3%89glise%20MICASE%2C%20Yopougon%20Niangon%2C%20Coprim%20Texaco%2C%20carrefour%20Bar%20%C3%89clat%2C%20Abidjan&amp;ctz=Africa%2FAbidjan" target="_blank" rel="noopener">Ouverture · dim. 20</a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Adorons%20Sa%20Majest%C3%A9%20%C2%B7%20Soir%C3%A9e%20d%27adoration&amp;dates=20261221T173000Z%2F20261221T213000Z&amp;details=ADORONS%20SA%20MAJEST%C3%89%2C%2013e%20%C3%A9dition%20%C2%B7%20%C2%AB%20Le%20Tabernacle%20de%20l%27%C3%89ternel%20%C2%BB%0AItin%C3%A9raire%20%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FRycKJpn8MJLeYJRU6%0ADirect%20%3A%20https%3A%2F%2Fyoutube.com%2F%40eglisemicasetv7547%2Flive%0ASite%20%3A%20https%3A%2F%2Fadorons-sa-majeste-13e.github.io%2F&amp;location=%C3%89glise%20MICASE%2C%20Yopougon%20Niangon%2C%20Coprim%20Texaco%2C%20carrefour%20Bar%20%C3%89clat%2C%20Abidjan&amp;ctz=Africa%2FAbidjan&amp;recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D5" target="_blank" rel="noopener">Soirées · 21 au 25</a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Adorons%20Sa%20Majest%C3%A9%20%C2%B7%20C%C3%A9r%C3%A9monie%20de%20cl%C3%B4ture&amp;dates=20261226T090000Z%2F20261226T130000Z&amp;details=ADORONS%20SA%20MAJEST%C3%89%2C%2013e%20%C3%A9dition%20%C2%B7%20%C2%AB%20Le%20Tabernacle%20de%20l%27%C3%89ternel%20%C2%BB%0AItin%C3%A9raire%20%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FRycKJpn8MJLeYJRU6%0ADirect%20%3A%20https%3A%2F%2Fyoutube.com%2F%40eglisemicasetv7547%2Flive%0ASite%20%3A%20https%3A%2F%2Fadorons-sa-majeste-13e.github.io%2F&amp;location=%C3%89glise%20MICASE%2C%20Yopougon%20Niangon%2C%20Coprim%20Texaco%2C%20carrefour%20Bar%20%C3%89clat%2C%20Abidjan&amp;ctz=Africa%2FAbidjan" target="_blank" rel="noopener">Clôture · sam. 26</a>
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -677,7 +711,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <section id="presence" class="alt">
   <div class="wrap">
     <div class="tete"><span class="sur">Répondez à l'invitation</span><h2 class="or">Serez-vous des nôtres ?</h2><div class="filet"></div></div>
-    <div class="compte" id="compte" hidden><b class="or" id="compte-n">0</b><span id="compte-t">personnes ont déjà confirmé leur présence</span></div>
+    <div class="compte" id="compte" hidden><b class="or" id="compte-n">0</b><span id="compte-t">personnes ont déjà confirmé leur présence</span>
+      <div class="objectif" id="objectif"><div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-label="Objectif de 1 000 présences"><i id="jauge-i"></i></div><div class="obj-l"><span id="obj-pc">0 %</span><span>Objectif : <b>1&nbsp;000</b> adorateurs</span></div><p id="obj-reste"></p></div></div>
     <div class="duo">
       <div class="bloc" id="bloc-presence">
         <h3>Je confirme ma présence</h3>
@@ -697,6 +732,21 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
           <span class="qui" id="p-qui"></span>
           <span class="num or" id="p-num"></span>
           <p id="p-info"></p>
+          <div class="agenda" data-agenda>
+            <button class="btn dore agenda-btn" type="button" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4M12 13v5M9.500 15.500h5"/></svg>
+              Ajouter à mon agenda</button>
+            <div class="agenda-pan" hidden>
+              <p>Les 7 séances s'ajoutent à votre agenda, avec un rappel 2 heures avant chacune.</p>
+              <a class="btn ligne" href="a/agenda-asm13.ics">iPhone, Samsung, Outlook : les 7 séances</a>
+              <span class="agenda-g">Google Agenda (Android) :</span>
+              <div class="agenda-liens">
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Adorons%20Sa%20Majest%C3%A9%20%C2%B7%20C%C3%A9r%C3%A9monie%20d%27ouverture&amp;dates=20261220T140000Z%2F20261220T180000Z&amp;details=ADORONS%20SA%20MAJEST%C3%89%2C%2013e%20%C3%A9dition%20%C2%B7%20%C2%AB%20Le%20Tabernacle%20de%20l%27%C3%89ternel%20%C2%BB%0AItin%C3%A9raire%20%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FRycKJpn8MJLeYJRU6%0ADirect%20%3A%20https%3A%2F%2Fyoutube.com%2F%40eglisemicasetv7547%2Flive%0ASite%20%3A%20https%3A%2F%2Fadorons-sa-majeste-13e.github.io%2F&amp;location=%C3%89glise%20MICASE%2C%20Yopougon%20Niangon%2C%20Coprim%20Texaco%2C%20carrefour%20Bar%20%C3%89clat%2C%20Abidjan&amp;ctz=Africa%2FAbidjan" target="_blank" rel="noopener">Ouverture · dim. 20</a>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Adorons%20Sa%20Majest%C3%A9%20%C2%B7%20Soir%C3%A9e%20d%27adoration&amp;dates=20261221T173000Z%2F20261221T213000Z&amp;details=ADORONS%20SA%20MAJEST%C3%89%2C%2013e%20%C3%A9dition%20%C2%B7%20%C2%AB%20Le%20Tabernacle%20de%20l%27%C3%89ternel%20%C2%BB%0AItin%C3%A9raire%20%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FRycKJpn8MJLeYJRU6%0ADirect%20%3A%20https%3A%2F%2Fyoutube.com%2F%40eglisemicasetv7547%2Flive%0ASite%20%3A%20https%3A%2F%2Fadorons-sa-majeste-13e.github.io%2F&amp;location=%C3%89glise%20MICASE%2C%20Yopougon%20Niangon%2C%20Coprim%20Texaco%2C%20carrefour%20Bar%20%C3%89clat%2C%20Abidjan&amp;ctz=Africa%2FAbidjan&amp;recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D5" target="_blank" rel="noopener">Soirées · 21 au 25</a>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Adorons%20Sa%20Majest%C3%A9%20%C2%B7%20C%C3%A9r%C3%A9monie%20de%20cl%C3%B4ture&amp;dates=20261226T090000Z%2F20261226T130000Z&amp;details=ADORONS%20SA%20MAJEST%C3%89%2C%2013e%20%C3%A9dition%20%C2%B7%20%C2%AB%20Le%20Tabernacle%20de%20l%27%C3%89ternel%20%C2%BB%0AItin%C3%A9raire%20%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FRycKJpn8MJLeYJRU6%0ADirect%20%3A%20https%3A%2F%2Fyoutube.com%2F%40eglisemicasetv7547%2Flive%0ASite%20%3A%20https%3A%2F%2Fadorons-sa-majeste-13e.github.io%2F&amp;location=%C3%89glise%20MICASE%2C%20Yopougon%20Niangon%2C%20Coprim%20Texaco%2C%20carrefour%20Bar%20%C3%89clat%2C%20Abidjan&amp;ctz=Africa%2FAbidjan" target="_blank" rel="noopener">Clôture · sam. 26</a>
+              </div>
+            </div>
+          </div>
           <div class="rappels" id="p-rappels-bloc" hidden>
             <h4>Vos rappels</h4>
             <div id="notif-zone">
@@ -996,6 +1046,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   var horloge = setInterval(tic, 1000); tic();
 
+  var OBJECTIF = 1000;
   // ----- Compteur des présences validées (sans les noms) -----
   function afficherCompte(v){
     if(typeof v !== 'number' || v < 1){ $('compte').hidden = true; $('mini-compte').hidden = true; return; }
@@ -1003,12 +1054,27 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     $('compte-t').textContent = v > 1 ? 'personnes ont déjà confirmé leur présence' : 'personne a déjà confirmé sa présence';
     $('compte').hidden = false;
     var m = $('mini-compte'); m.textContent = v > 1 ? (v + ' personnes ont déjà confirmé leur présence') : '1 personne a déjà confirmé sa présence'; m.hidden = false;
+    // Objectif : 1 000 présences
+    var pc = Math.min(100, v / OBJECTIF * 100), fr = function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+    m.textContent = fr(v) + ' / ' + fr(OBJECTIF) + ' présences confirmées';
+    var mj = document.createElement('span'); mj.className = 'mini-jauge'; var mi = document.createElement('i'); mi.style.width = Math.max(pc, 1.5) + '%'; mj.appendChild(mi); m.appendChild(mj);
+    $('obj-pc').textContent = (pc < 10 ? pc.toFixed(1).replace('.', ',') : Math.floor(pc)) + ' %';
+    var j = document.querySelector('#objectif .jauge'); j.setAttribute('aria-valuenow', v);
+    requestAnimationFrame(function(){ $('jauge-i').style.width = Math.max(pc, 1.5) + '%'; });
+    var reste = OBJECTIF - v;
+    $('obj-reste').textContent = reste > 0 ? ('Encore ' + fr(reste) + ' places à remplir : invitez un proche !') : 'Objectif atteint ! Gloire à Dieu, merci à tous.';
   }
   function lireCompte(){
     if(!API_PRESENCES || document.hidden) return;
     fetch(API_PRESENCES + '?action=total', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j) afficherCompte(j.total); }).catch(function(){});
   }
   lireCompte(); setInterval(lireCompte, 30000);
+
+  // ----- Ajouter à mon agenda -----
+  document.querySelectorAll('[data-agenda]').forEach(function(z){
+    var b = z.querySelector('.agenda-btn'), pan = z.querySelector('.agenda-pan');
+    b.addEventListener('click', function(){ var o = pan.hidden; pan.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  });
 
   // ----- Confirmation de présence -----
   // Indicatifs des pays (Côte d'Ivoire par défaut)

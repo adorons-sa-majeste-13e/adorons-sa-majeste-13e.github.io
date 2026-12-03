@@ -1,0 +1,141 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eglise MICASE//Adorons Sa Majeste 13//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Adorons Sa Majesté 13e
+X-WR-TIMEZONE:Africa/Abidjan
+BEGIN:VEVENT
+UID:asm13-jour1@adorons-sa-majeste-13e.github.io
+DTSTAMP:20261203T090000Z
+DTSTART:20261220T140000Z
+DTEND:20261220T180000Z
+SUMMARY:Adorons Sa Majesté · Cérémonie d'ouverture (Jour 1 sur 7)
+LOCATION:Église MICASE\, Yopougon Niangon\, Coprim Texaco\, carrefour Bar 
+ Éclat\, Abidjan
+DESCRIPTION:ADORONS SA MAJESTÉ\, 13e édition · « Le Tabernacle de l'Ét
+ ernel » · Jour 1 sur 7.\nItinéraire : https://maps.app.goo.gl/RycKJpn8M
+ JLeYJRU6\nDirect : https://youtube.com/@eglisemicasetv7547/live\nSite : ht
+ tps://adorons-sa-majeste-13e.github.io/
+URL:https://adorons-sa-majeste-13e.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adorons Sa Majesté · Cérémonie d'ouverture dans 2 heures
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:asm13-jour2@adorons-sa-majeste-13e.github.io
+DTSTAMP:20261203T090000Z
+DTSTART:20261221T173000Z
+DTEND:20261221T213000Z
+SUMMARY:Adorons Sa Majesté · Soirée d'adoration (Jour 2 sur 7)
+LOCATION:Église MICASE\, Yopougon Niangon\, Coprim Texaco\, carrefour Bar 
+ Éclat\, Abidjan
+DESCRIPTION:ADORONS SA MAJESTÉ\, 13e édition · « Le Tabernacle de l'Ét
+ ernel » · Jour 2 sur 7.\nItinéraire : https://maps.app.goo.gl/RycKJpn8M
+ JLeYJRU6\nDirect : https://youtube.com/@eglisemicasetv7547/live\nSite : ht
+ tps://adorons-sa-majeste-13e.github.io/
+URL:https://adorons-sa-majeste-13e.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adorons Sa Majesté · Soirée d'adoration dans 2 heures
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:asm13-jour3@adorons-sa-majeste-13e.github.io
+DTSTAMP:20261203T090000Z
+DTSTART:20261222T173000Z
+DTEND:20261222T213000Z
+SUMMARY:Adorons Sa Majesté · Soirée d'adoration (Jour 3 sur 7)
+LOCATION:Église MICASE\, Yopougon Niangon\, Coprim Texaco\, carrefour Bar 
+ Éclat\, Abidjan
+DESCRIPTION:ADORONS SA MAJESTÉ\, 13e édition · « Le Tabernacle de l'Ét
+ ernel » · Jour 3 sur 7.\nItinéraire : https://maps.app.goo.gl/RycKJpn8M
+ JLeYJRU6\nDirect : https://youtube.com/@eglisemicasetv7547/live\nSite : ht
+ tps://adorons-sa-majeste-13e.github.io/
+URL:https://adorons-sa-majeste-13e.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adorons Sa Majesté · Soirée d'adoration dans 2 heures
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:asm13-jour4@adorons-sa-majeste-13e.github.io
+DTSTAMP:20261203T090000Z
+DTSTART:20261223T173000Z
+DTEND:20261223T213000Z
+SUMMARY:Adorons Sa Majesté · Soirée d'adoration (Jour 4 sur 7)
+LOCATION:Église MICASE\, Yopougon Niangon\, Coprim Texaco\, carrefour Bar 
+ Éclat\, Abidjan
+DESCRIPTION:ADORONS SA MAJESTÉ\, 13e édition · « Le Tabernacle de l'Ét
+ ernel » · Jour 4 sur 7.\nItinéraire : https://maps.app.goo.gl/RycKJpn8M
+ JLeYJRU6\nDirect : https://youtube.com/@eglisemicasetv7547/live\nSite : ht
+ tps://adorons-sa-majeste-13e.github.io/
+URL:https://adorons-sa-majeste-13e.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adorons Sa Majesté · Soirée d'adoration dans 2 heures
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:asm13-jour5@adorons-sa-majeste-13e.github.io
+DTSTAMP:20261203T090000Z
+DTSTART:20261224T173000Z
+DTEND:20261224T213000Z
+SUMMARY:Adorons Sa Majesté · Soirée d'adoration (Jour 5 sur 7)
+LOCATION:Église MICASE\, Yopougon Niangon\, Coprim Texaco\, carrefour Bar 
+ Éclat\, Abidjan
+DESCRIPTION:ADORONS SA MAJESTÉ\, 13e édition · « Le Tabernacle de l'Ét
+ ernel » · Jour 5 sur 7.\nItinéraire : https://maps.app.goo.gl/RycKJpn8M
+ JLeYJRU6\nDirect : https://youtube.com/@eglisemicasetv7547/live\nSite : ht
+ tps://adorons-sa-majeste-13e.github.io/
+URL:https://adorons-sa-majeste-13e.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adorons Sa Majesté · Soirée d'adoration dans 2 heures
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:asm13-jour6@adorons-sa-majeste-13e.github.io
+DTSTAMP:20261203T090000Z
+DTSTART:20261225T173000Z
+DTEND:20261225T213000Z
+SUMMARY:Adorons Sa Majesté · Soirée d'adoration (Jour 6 sur 7)
+LOCATION:Église MICASE\, Yopougon Niangon\, Coprim Texaco\, carrefour Bar 
+ Éclat\, Abidjan
+DESCRIPTION:ADORONS SA MAJESTÉ\, 13e édition · « Le Tabernacle de l'Ét
+ ernel » · Jour 6 sur 7.\nItinéraire : https://maps.app.goo.gl/RycKJpn8M
+ JLeYJRU6\nDirect : https://youtube.com/@eglisemicasetv7547/live\nSite : ht
+ tps://adorons-sa-majeste-13e.github.io/
+URL:https://adorons-sa-majeste-13e.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adorons Sa Majesté · Soirée d'adoration dans 2 heures
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:asm13-jour7@adorons-sa-majeste-13e.github.io
+DTSTAMP:20261203T090000Z
+DTSTART:20261226T090000Z
+DTEND:20261226T130000Z
+SUMMARY:Adorons Sa Majesté · Cérémonie de clôture (Jour 7 sur 7)
+LOCATION:Église MICASE\, Yopougon Niangon\, Coprim Texaco\, carrefour Bar 
+ Éclat\, Abidjan
+DESCRIPTION:ADORONS SA MAJESTÉ\, 13e édition · « Le Tabernacle de l'Ét
+ ernel » · Jour 7 sur 7.\nItinéraire : https://maps.app.goo.gl/RycKJpn8M
+ JLeYJRU6\nDirect : https://youtube.com/@eglisemicasetv7547/live\nSite : ht
+ tps://adorons-sa-majeste-13e.github.io/
+URL:https://adorons-sa-majeste-13e.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adorons Sa Majesté · Cérémonie de clôture dans 2 heures
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
