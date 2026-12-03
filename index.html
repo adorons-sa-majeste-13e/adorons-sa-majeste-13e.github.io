@@ -405,6 +405,20 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 .cl-wa{background:#1fa855}.cl-fb{background:#1877f2}.cl-tt{background:#0b0b0d;border:1px solid #3a3a40}
 
 /* Bouton musique */
+#civ-boite{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,3,5,.72);backdrop-filter:blur(4px)}
+#civ-boite[hidden]{display:none}
+.civ-carte{width:min(100%,400px);padding:22px 20px 16px;border:1px solid var(--or);border-radius:10px;background:linear-gradient(180deg,#2a0f14,#14070a);box-shadow:0 18px 50px rgba(0,0,0,.7);text-align:center}
+.civ-carte h3{margin:0 0 6px;font:700 1.2rem var(--titre);color:#fff}
+.civ-carte p{margin:0 0 14px;font-size:.9rem;color:var(--ivoire-doux)}
+.civ-choix{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.civ-choix button{padding:13px;border-radius:6px;border:1px solid var(--trait);background:rgba(255,255,255,.05);color:var(--ivoire);font:600 1rem var(--texte);cursor:pointer}
+.civ-choix button[aria-checked="true"]{border-color:var(--or);background:rgba(233,189,85,.18);color:var(--or-clair)}
+.civ-choix button[aria-checked="true"]::before{content:"✓ "}
+.civ-carte .civ-msg{min-height:1.2em;margin:0 0 10px;color:#7fe0a1;font-weight:600}
+.civ-carte .civ-msg.err{color:#ff8a8a}
+.civ-btns{display:flex;gap:10px;align-items:center}
+.civ-btns .btn{flex:1;padding:12px 14px}
+#civ-boite .an-fermer{background:none;border:0;color:var(--ivoire-doux);font:500 .9rem var(--texte);padding:10px;cursor:pointer;text-decoration:underline}
 #annonce{position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,130%);width:min(calc(100% - 24px),440px);padding:18px 18px 14px;border:1px solid var(--or);border-radius:10px;background:linear-gradient(180deg,#2a0f14,#14070a);box-shadow:0 18px 50px rgba(0,0,0,.7);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 #annonce.vu{transform:translate(-50%,0)}
 #annonce .an-sur{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);font-weight:700}
@@ -502,6 +516,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <a href="#presence">Ma présence</a>
     <a href="#carte">Ma carte</a>
     <a href="#contacts">Contacts</a>
+    <a href="#civilite" class="civ-ouvrir">Civilité</a>
     <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-pan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span>Menu</span></button>
@@ -517,6 +532,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <a href="#carte">Ma carte</a>
     <a href="#galerie">Galerie</a>
     <a href="#contacts">Contacts &amp; réseaux</a>
+    <a href="#civilite" class="civ-ouvrir">Changer de civilité</a>
   </div>
 </nav>
 
@@ -859,6 +875,19 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 </footer>
 
 <button id="son" type="button" aria-pressed="false" hidden><span class="barres"><i></i><i></i><i></i><i></i></span><span id="son-txt">Musique</span></button>
+<div id="civ-boite" role="dialog" aria-modal="true" aria-labelledby="civ-t" hidden>
+  <div class="civ-carte">
+    <h3 id="civ-t">Changer de civilité</h3>
+    <p id="civ-qui">Choisissez la bonne civilité : votre invitation et votre carte seront corrigées.</p>
+    <div class="civ-choix" role="radiogroup" aria-label="Civilité">
+      <button type="button" data-civ="Monsieur">Monsieur</button>
+      <button type="button" data-civ="Madame">Madame</button>
+      <button type="button" data-civ="Mademoiselle">Mademoiselle</button>
+    </div>
+    <p class="civ-msg" id="civ-msg" role="status"></p>
+    <div class="civ-btns"><button class="btn dore" id="civ-ok" type="button">Enregistrer</button><button class="an-fermer" id="civ-annuler" type="button">Annuler</button></div>
+  </div>
+</div>
 <div id="annonce" role="dialog" aria-labelledby="an-t" hidden>
   <span class="an-sur">🔔 Nouveau pour vous</span>
   <h3 id="an-t">Bonjour</h3>
@@ -989,6 +1018,49 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     ['.orga','.salut','.theme','.dates'].forEach(function(q, i){ var el = document.querySelector(q); if(el){ el.classList.add('entre'); el.classList.add('d'+(i+1)); } });
     setTimeout(function(){ sc.hidden = true; }, 950);
     setTimeout(montrerAnnonce, 3500);
+  });
+
+  // ----- Changer de civilité (menu) : corrige l'invitation, la carte et, pour un inscrit, le registre -----
+  var civChoisie = null;
+  function civActuelle(){ return (presence && presence.civ) || document.querySelector('input[name=civ]:checked').value; }
+  function marquerCiv(c){ civChoisie = c; document.querySelectorAll('.civ-choix button').forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-civ') === c ? 'true' : 'false'); }); }
+  function ouvrirCiv(e){
+    if(e) e.preventDefault();
+    try{ fermerMenu(); }catch(x){}
+    marquerCiv(civActuelle());
+    $('civ-qui').textContent = (presence && presence.ok) ? ('Inscription N° ' + (presence.num || '…') + ' · ' + presence.nom + ' : choisissez la bonne civilité.') : 'Choisissez la bonne civilité : votre invitation et votre carte seront corrigées.';
+    var m = $('civ-msg'); m.textContent = ''; m.className = 'civ-msg';
+    $('civ-ok').disabled = false; $('civ-boite').hidden = false;
+  }
+  function fermerCiv(){ $('civ-boite').hidden = true; }
+  function appliquerCiv(c){
+    var rc = document.querySelector('input[name=civ][value="' + c + '"]'); if(rc) rc.checked = true;
+    if(presence){
+      presence.civ = c; garderPresence();
+      var hh3 = new Date().getHours();
+      $('porte-titre').textContent = ((hh3 >= 18 || hh3 < 5) ? 'Bonsoir ' : 'Bonjour ') + presence.civ + ' ' + presence.nom;
+    }
+    personnaliser(); if(presence) afficherPresence(); dessinerCarte();
+  }
+  document.querySelectorAll('.civ-ouvrir').forEach(function(a){ a.addEventListener('click', ouvrirCiv); });
+  document.querySelectorAll('.civ-choix button').forEach(function(b){ b.addEventListener('click', function(){ marquerCiv(b.getAttribute('data-civ')); }); });
+  $('civ-annuler').addEventListener('click', fermerCiv);
+  $('civ-boite').addEventListener('click', function(e){ if(e.target === this) fermerCiv(); });
+  $('civ-ok').addEventListener('click', function(){
+    var c = civChoisie, m = $('civ-msg');
+    if(!c) return;
+    if(c === civActuelle()){ fermerCiv(); return; }
+    if(!(presence && presence.ok && presence.num && API_PRESENCES)){
+      appliquerCiv(c); m.textContent = '✓ Votre invitation est corrigée : ' + c + '.'; setTimeout(fermerCiv, 1400); return;
+    }
+    $('civ-ok').disabled = true; m.className = 'civ-msg'; m.textContent = 'Enregistrement…';
+    fetch(API_PRESENCES, {method:'POST', body:JSON.stringify({action:'civilite', num:presence.num, tel:presence.tel, nom:presence.nom, civ:c})})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(j && j.ok){ appliquerCiv(c); m.textContent = '✓ Civilité corrigée : ' + c + '. Votre inscription est à jour.'; setTimeout(fermerCiv, 1800); }
+        else { m.className = 'civ-msg err'; m.textContent = "La correction n'a pas pu être enregistrée. Réessayez ou contactez l'église."; $('civ-ok').disabled = false; }
+      })
+      .catch(function(){ m.className = 'civ-msg err'; m.textContent = 'Pas de connexion. Réessayez dans un instant.'; $('civ-ok').disabled = false; });
   });
 
   // ----- Annonce des nouveautés aux inscrits (une seule fois par téléphone) -----
