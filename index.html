@@ -897,15 +897,6 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   try{ presence = JSON.parse(lireLocal('asm-presence') || lireCookie('asm_presence') || 'null'); }catch(e){ presence = null; }
   if(presence && !(presence.nom && presence.tel)) presence = null;
   function garderPresence(){ var t = JSON.stringify(presence); ecrireLocal('asm-presence', t); ecrireCookie('asm_presence', t); }
-  // ----- Corrections de civilité demandées par l'église (appliquées sur le téléphone de la personne) -----
-  var CORRECTIONS_CIV = [ {mots:['NIAMKEY','EBA'], civ:'Madame'} ];
-  function motsNom(s){ return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().split(/[^A-Z]+/).filter(Boolean); }
-  if(presence){
-    var mp = motsNom(presence.nom);
-    CORRECTIONS_CIV.forEach(function(c){
-      if(c.mots.every(function(m){ return mp.indexOf(m) >= 0; }) && presence.civ !== c.civ){ presence.civ = c.civ; garderPresence(); }
-    });
-  }
   if(presence){
     nom.value = presence.nom;
     var rc = document.querySelector('input[name=civ][value="' + presence.civ + '"]'); if(rc) rc.checked = true;
@@ -1230,13 +1221,19 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   $('p-tel').addEventListener('input', retrouver);
   $('p-nom').addEventListener('input', retrouver);
-  // ----- À chaque visite : la civilité suit le registre (une correction faite dans la feuille arrive sur le téléphone) -----
+  // ----- À chaque visite : civilité, nom et numéro suivent le registre (une correction faite dans la feuille arrive sur le téléphone) -----
   if(presence && presence.tel && presence.nom && API_PRESENCES){
     fetch(API_PRESENCES + '?action=retrouver&tel=' + encodeURIComponent(presence.tel) + '&nom=' + encodeURIComponent(presence.nom), {cache:'no-store'})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(j){
-        if(!j || !j.trouve || ['Monsieur', 'Madame', 'Mademoiselle'].indexOf(j.civ) < 0 || j.civ === presence.civ) return;
-        presence.civ = j.civ; if(j.num) presence.num = j.num; garderPresence();
+        if(!j || !j.trouve) return;
+        var change = false;
+        if(['Monsieur', 'Madame', 'Mademoiselle'].indexOf(j.civ) >= 0 && j.civ !== presence.civ){ presence.civ = j.civ; change = true; }
+        if(j.nom && j.nom !== presence.nom){ presence.nom = j.nom; nom.value = j.nom; change = true; }
+        if(j.tel && j.tel !== presence.tel){ presence.tel = j.tel; change = true; }
+        if(j.num && j.num !== presence.num){ presence.num = j.num; change = true; }
+        if(!change) return;
+        garderPresence();
         var rc = document.querySelector('input[name=civ][value="' + j.civ + '"]'); if(rc) rc.checked = true;
         var hh2 = new Date().getHours();
         $('porte-titre').textContent = ((hh2 >= 18 || hh2 < 5) ? 'Bonsoir ' : 'Bonjour ') + presence.civ + ' ' + presence.nom;
