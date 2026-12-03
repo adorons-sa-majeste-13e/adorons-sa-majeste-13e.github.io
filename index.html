@@ -405,6 +405,15 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 .cl-wa{background:#1fa855}.cl-fb{background:#1877f2}.cl-tt{background:#0b0b0d;border:1px solid #3a3a40}
 
 /* Bouton musique */
+#annonce{position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,130%);width:min(calc(100% - 24px),440px);padding:18px 18px 14px;border:1px solid var(--or);border-radius:10px;background:linear-gradient(180deg,#2a0f14,#14070a);box-shadow:0 18px 50px rgba(0,0,0,.7);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#annonce.vu{transform:translate(-50%,0)}
+#annonce .an-sur{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);font-weight:700}
+#annonce h3{margin:6px 0 8px;font:700 1.15rem var(--titre);color:#fff}
+#annonce ul{margin:0 0 12px;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--ivoire-doux)}
+#annonce b{color:var(--or-clair)}
+#annonce .an-btns{display:flex;gap:10px;align-items:center}
+#annonce .btn{flex:1;padding:12px 14px;font-size:.92rem}
+#annonce .an-fermer{background:none;border:0;color:var(--ivoire-doux);font:500 .9rem var(--texte);padding:10px;cursor:pointer;text-decoration:underline}
 #son{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
   display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;border:1px solid var(--or);background:rgba(18,6,10,.92);color:var(--or-clair);
   font:600 .82rem var(--texte);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6)}
@@ -850,6 +859,16 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 </footer>
 
 <button id="son" type="button" aria-pressed="false" hidden><span class="barres"><i></i><i></i><i></i><i></i></span><span id="son-txt">Musique</span></button>
+<div id="annonce" role="dialog" aria-labelledby="an-t" hidden>
+  <span class="an-sur">🔔 Nouveau pour vous</span>
+  <h3 id="an-t">Bonjour</h3>
+  <ul>
+    <li><b>Ajoutez les 7 séances à votre agenda</b> : votre téléphone vous rappellera chaque séance.</li>
+    <li><b>Objectif : 1&nbsp;000 adorateurs</b><span id="an-compte"></span>. Invitez un proche !</li>
+    <li id="an-notif"><b>Activez les notifications</b> pour recevoir les rappels et le lien du direct.</li>
+  </ul>
+  <div class="an-btns"><button class="btn dore" id="an-voir" type="button">Voir les nouveautés</button><button class="an-fermer" id="an-fermer" type="button">Plus tard</button></div>
+</div>
 <audio id="musique" src="a/musique.mp3" loop preload="none"></audio>
 
 <script>
@@ -978,6 +997,27 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     document.querySelector('.heros h1').classList.add('vie');
     ['.orga','.salut','.theme','.dates'].forEach(function(q, i){ var el = document.querySelector(q); if(el){ el.classList.add('entre'); el.classList.add('d'+(i+1)); } });
     setTimeout(function(){ sc.hidden = true; }, 950);
+    setTimeout(montrerAnnonce, 3500);
+  });
+
+  // ----- Annonce des nouveautés aux inscrits (une seule fois par téléphone) -----
+  var ANNONCE = 'agenda-objectif';
+  function montrerAnnonce(){
+    if(!presence || !presence.ok || lireLocal('asm-annonce') === ANNONCE) return;
+    var a = $('annonce');
+    $('an-t').textContent = 'Bonjour ' + presence.civ + ' ' + presence.nom + (presence.num ? ' (N° ' + presence.num + ')' : '');
+    var n = parseInt(($('compte-n').textContent || '0').replace(/\D/g, ''), 10);
+    $('an-compte').textContent = n > 0 ? ' : déjà ' + n + ' confirmés' : '';
+    $('an-notif').hidden = abonne() || !ONESIGNAL_APP_ID || location.hostname !== SITE_HOTE;
+    a.hidden = false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.classList.add('vu'); }); });
+  }
+  function fermerAnnonce(){ ecrireLocal('asm-annonce', ANNONCE); var a = $('annonce'); a.classList.remove('vu'); setTimeout(function(){ a.hidden = true; }, 600); }
+  $('an-fermer').addEventListener('click', fermerAnnonce);
+  $('an-voir').addEventListener('click', function(){
+    fermerAnnonce();
+    var pan = document.querySelector('#p-recu .agenda-pan'), b = document.querySelector('#p-recu .agenda-btn');
+    if(pan && pan.hidden){ pan.hidden = false; b.setAttribute('aria-expanded', 'true'); }
+    var cible = document.querySelector('#p-recu .agenda'); if(cible) cible.scrollIntoView({behavior:'smooth', block:'center'});
   });
 
   // ----- Apparitions en relief au défilement -----
@@ -1132,7 +1172,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       $('p-info').textContent = "Votre présence est enregistrée sur ce téléphone. Votre numéro d'inscription s'affichera ici dès que l'enregistrement sera finalisé.";
     }
     $('confirmer-txt').textContent = 'Renvoyer mon message sur WhatsApp';
-    $('p-rappels-bloc').hidden = !presence.rappels;
+    $('p-rappels-bloc').hidden = false;
     majNotif();
     $('confirmer').href = 'https://wa.me/2250555239392?text=' + encodeURIComponent(messageWhatsApp());
   }
