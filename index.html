@@ -1328,6 +1328,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Pass Adorateur (image au nom de l'inscrit) -----
   var qrPass = new Image(); qrPass.src = 'a/qr.png';
+  var logoAsm = new Image(); logoAsm.src = 'a/logo-asm.png';
   function dessinerPass(){
     if(!(presence && presence.ok)) return null;
     var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
@@ -1345,6 +1346,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       c.globalAlpha = .24; c.drawImage(off, 0, H - ih - 60); c.globalAlpha = 1;
       var g2 = c.createLinearGradient(0, H - 420, 0, H); g2.addColorStop(0, 'rgba(6,13,51,0)'); g2.addColorStop(1, 'rgba(6,13,51,.95)'); c.fillStyle = g2; c.fillRect(0, H - 420, W, 420); }
     if(imgs.logo && imgs.logo.naturalWidth) c.drawImage(imgs.logo, 60, 50, 110, 110);
+    if(logoAsm.naturalWidth){ c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 12; c.drawImage(logoAsm, W - 60 - 160, 40, 160, 160 * logoAsm.naturalHeight / logoAsm.naturalWidth); c.shadowBlur = 0; c.shadowColor = 'transparent'; }
     c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 18;
     var t1 = 104, t2 = 120, w1, w2, gap = 26;
     do { c.font = '700 ' + t1 + 'px ' + T; w1 = c.measureText('Adorons').width; c.font = 'italic 600 ' + t2 + 'px ' + SC; w2 = c.measureText('sa Majesté').width; if(w1 + w2 + gap > 940){ t1 -= 3; t2 -= 3; } else break; } while(t1 > 50);
