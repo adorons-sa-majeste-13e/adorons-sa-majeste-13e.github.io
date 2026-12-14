@@ -509,6 +509,18 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 /* Vidéo, affiche, pass, confirmation */
 #jj-2{width:100%;max-width:none;height:100%;padding:0;justify-content:center;background:#000}
 #jj-video{width:100%;height:100%;object-fit:contain;background:#000}
+/* Invitation vidéo d'un orateur + partage */
+#jj-0{width:100%;max-width:none;height:100%;padding:0;justify-content:center;background:#000}
+#iv-video{width:100%;height:100%;object-fit:contain;background:#000}
+.iv-ecran{position:relative;padding:0;border:0;background:none;cursor:pointer;width:min(58%,220px);aspect-ratio:9/16;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 2px rgba(248,227,161,.6)}
+.iv-ecran img{width:100%;height:100%;object-fit:cover;display:block}
+.iv-play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;background:rgba(233,189,85,.95);color:#0b1640;font-size:1.9rem;line-height:74px;padding-left:6px;box-sizing:border-box;box-shadow:0 0 0 0 rgba(248,227,161,.7);animation:ivpouls 1.6s infinite}
+@keyframes ivpouls{70%{box-shadow:0 0 0 22px rgba(248,227,161,0)}100%{box-shadow:0 0 0 0 rgba(248,227,161,0)}}
+.iv-apercu{width:min(62%,230px);aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.iv-res{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.iv-res a{padding:9px 14px;border-radius:999px;color:#fff;font:700 .85rem var(--texte);text-decoration:none}
+#jj-6 p{margin:0;font:500 .95rem/1.45 var(--texte);color:#dfe6ff}
+#jj-6 .btn[disabled]{opacity:.6}
 .jj-passer{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font:600 .95rem var(--texte);cursor:pointer}
 .jj-lire{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 28px;border-radius:999px;border:0;background:linear-gradient(90deg,#f8e3a1,#e9bd55);color:#0b1640;font:800 1.1rem var(--texte);cursor:pointer}
 .jj-lire[hidden]{display:none}
@@ -991,6 +1003,31 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <button id="son" type="button" aria-pressed="false" hidden><span class="barres"><i></i><i></i><i></i><i></i></span><span id="son-txt">Musique</span></button>
 <div id="jj" role="dialog" aria-modal="true" aria-labelledby="jj-titre" hidden>
   <button class="jj-x" id="jj-x" type="button" aria-label="Fermer">×</button>
+  <div class="jj-etape" id="jj-7" hidden>
+    <span class="jj-sur">Invitation spéciale</span>
+    <h2 id="iv-titre">Un message <em>pour vous</em></h2>
+    <button class="iv-ecran" id="iv-ecran" type="button" aria-label="Regarder l'invitation"><img id="iv-affiche" alt=""><span class="iv-play">▶</span></button>
+    <button class="btn dore" id="iv-lancer" type="button">▶ Regarder l'invitation</button>
+    <button class="jj-lien" id="iv-pas" type="button">Plus tard</button>
+  </div>
+  <div class="jj-etape" id="jj-0" hidden>
+    <video id="iv-video" playsinline preload="none"></video>
+    <button class="jj-lire" id="iv-lire" type="button" hidden>▶ Lancer la vidéo</button>
+    <button class="jj-passer" id="iv-passer" type="button">Passer ›</button>
+  </div>
+  <div class="jj-etape" id="jj-6" hidden>
+    <span class="jj-sur">Invitation spéciale</span>
+    <h2>Partagez l'<em>invitation</em></h2>
+    <img class="iv-apercu" id="iv-apercu" alt="Invitation vidéo">
+    <p id="iv-info">Envoyez cette vidéo sur WhatsApp, Facebook, TikTok, Instagram… Le lien du site l'accompagne pour que vos proches s'inscrivent.</p>
+    <button class="btn dore" id="iv-partager" type="button">📤 Partager la vidéo</button>
+    <div class="iv-res" id="iv-res" hidden>
+      <a class="cl-wa" id="iv-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="cl-fb" id="iv-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+      <a class="cl-tt" id="iv-tel" href="#" download>⬇ Télécharger la vidéo</a>
+    </div>
+    <button class="jj-lien" id="iv-suite" type="button">Continuer ›</button>
+  </div>
   <div class="jj-etape" id="jj-1">
     <span class="jj-sur" id="jj-sur">J-9</span>
     <h2 id="jj-titre">Une surprise vous attend</h2>
@@ -1257,7 +1294,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     else if(v === 'voile') h += '<span class="derriere">JOUR J</span><span class="pan g"></span><span class="pan d"></span>';
     return h + jjEclats();
   }
-  function jjMontrer(n){ for(var i = 1; i <= 5; i++) $('jj-' + i).hidden = i !== n; $('jj-x').hidden = n === 2; }
+  function jjMontrer(n){ for(var i = 0; i <= 7; i++) $('jj-' + i).hidden = i !== n; $('jj-x').hidden = n === 2 || n === 0; }
   function ouvrirJJ(){
     if(!jjCle) return false;
     var info = JJ_INFO[jjCle], o = $('jj-objet');
@@ -1272,7 +1309,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     return true;
   }
   function fermerJJ(){
-    jjEnLecture = false; try{ jjVideo.pause(); }catch(e){}
+    jjEnLecture = false; try{ jjVideo.pause(); }catch(e){} try{ ivVideo.pause(); }catch(e){}
     $('jj').hidden = true; document.documentElement.style.overflow = '';
     if(veutSon && musique.paused) monter();
   }
@@ -1417,8 +1454,72 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   document.querySelectorAll('.pass-ouvrir').forEach(function(a){ a.addEventListener('click', ouvrirMonPass); });
 
-  // ----- Après l'entrée sur l'accueil : surprise du jour, sinon l'annonce -----
-  function apresEntree(){ if(!ouvrirJJ()) montrerAnnonce(); }
+  // ----- Invitation vidéo d'un orateur (avant la surprise du jour), puis partage de la vidéo avec le lien -----
+  var INVITATIONS = {
+    '2026-12-14':{src:'a/invit/daly-guiglai.mp4', poster:'a/invit/daly-guiglai.jpg', qui:"l'Évangéliste DALY GUIGLAI", titre:"L'Évangéliste <em>DALY GUIGLAI</em> vous invite", fichier:'Invitation Ev DALY GUIGLAI - ADORONS SA MAJESTE 13e.mp4'}
+  };
+  var ivVideo = $('iv-video'), ivInfo = null, ivBlob = null, ivSuite = null;
+  function ivDuJour(){
+    if(location.hostname !== SITE_HOTE && /[?&]invit=/.test(location.search)) return INVITATIONS['2026-12-14'];
+    return INVITATIONS[new Date().toISOString().slice(0, 10)] || null;
+  }
+  function ivTexte(){ return 'ADORONS SA MAJESTÉ · 13e édition · du 20 au 26 décembre 2026 à l\'Église MICASE (Yopougon Niangon). ' + ivInfo.qui.charAt(0).toUpperCase() + ivInfo.qui.slice(1) + ' vous invite ! Inscrivez-vous et confirmez votre présence ici : ' + LIEN_SITE; }
+  function ouvrirInvitation(suite){
+    ivInfo = ivDuJour();
+    if(!ivInfo || lireLocal('asm-invit-' + ivInfo.src)) return false;
+    ecrireLocal('asm-invit-' + ivInfo.src, '1'); ivSuite = suite;
+    ivVideo.poster = ivInfo.poster; ivVideo.src = ivInfo.src; ivVideo.muted = false; ivVideo.preload = 'auto';
+    $('iv-affiche').src = ivInfo.poster;
+    $('iv-titre').innerHTML = (presence && presence.ok ? '<span style="display:block;font-size:.62em;color:#cfd8ff;font-family:var(--texte);font-weight:600;margin-bottom:4px">' + (presence.civ + ' ' + presence.nom).replace(/[<>&"]/g, '') + ',</span>' : '') + ivInfo.titre;
+    // Le téléphone n'autorise le son qu'après un toucher : on montre d'abord l'invitation avec « Regarder »
+    $('jj').hidden = false; jjMontrer(7); document.documentElement.style.overflow = 'hidden';
+    // La vidéo est préparée pour le partage pendant qu'on la regarde
+    if(window.fetch && window.File) fetch(ivInfo.src).then(function(r){ return r.ok ? r.blob() : null; }).then(function(b){ ivBlob = b; }).catch(function(){});
+    return true;
+  }
+  function ivLancer(){
+    // Ce toucher autorise le son : la vidéo démarre avec le son, la musique du site se coupe
+    veutSon = true; couper(); ivVideo.muted = false; jjMontrer(0); $('iv-lire').hidden = true;
+    var p = ivVideo.play(); if(p && p.catch) p.catch(function(){ $('iv-lire').hidden = false; });
+  }
+  $('iv-ecran').addEventListener('click', ivLancer);
+  $('iv-lancer').addEventListener('click', ivLancer);
+  $('iv-lire').addEventListener('click', function(){ $('iv-lire').hidden = true; ivVideo.muted = false; ivVideo.play(); });
+  $('iv-pas').addEventListener('click', function(){ $('iv-suite').click(); });
+  function ivPartage(){
+    try{ ivVideo.pause(); }catch(e){}
+    $('iv-apercu').src = ivInfo.poster;
+    var t = ivTexte();
+    $('iv-wa').href = 'https://wa.me/?text=' + encodeURIComponent(t);
+    $('iv-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(LIEN_SITE);
+    $('iv-tel').href = ivInfo.src; $('iv-tel').setAttribute('download', ivInfo.fichier);
+    $('iv-res').hidden = true; $('iv-partager').hidden = false;
+    $('iv-info').className = ''; $('iv-info').textContent = "Envoyez cette vidéo sur WhatsApp, Facebook, TikTok, Instagram… Le lien du site l'accompagne pour que vos proches s'inscrivent.";
+    jjMontrer(6);
+  }
+  ivVideo.addEventListener('ended', ivPartage);
+  $('iv-passer').addEventListener('click', ivPartage);
+  $('iv-partager').addEventListener('click', function(){
+    var t = ivTexte(), info = $('iv-info');
+    // Le lien est aussi copié : TikTok et Instagram n'acceptent que la vidéo, il suffit de le coller en description
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){}); }catch(e){}
+    var f = null;
+    try{ if(ivBlob) f = new File([ivBlob], ivInfo.fichier, {type:'video/mp4'}); }catch(e){}
+    if(f && navigator.canShare && navigator.canShare({files:[f]})){
+      navigator.share({files:[f], title:'Invitation ADORONS SA MAJESTÉ', text:t}).then(function(){
+        info.className = 'jj-ok'; info.textContent = '✓ Merci ! Le lien du site est aussi copié : collez-le en description sur TikTok ou Instagram.';
+      }).catch(function(){});
+      return;
+    }
+    // Vidéo pas encore prête ou partage de fichier impossible (ordinateur) : autres moyens
+    $('iv-res').hidden = false; $('iv-partager').hidden = true;
+    info.className = ''; info.textContent = ivBlob ? 'Téléchargez la vidéo puis publiez-la : le lien du site est copié, collez-le en description.' : 'La vidéo se prépare… Réessayez dans un instant, ou utilisez ces boutons. Le lien du site est copié.';
+    if(!ivBlob) setTimeout(function(){ $('iv-partager').hidden = false; }, 2500);
+  });
+  $('iv-suite').addEventListener('click', function(){ var s = ivSuite; ivSuite = null; if(!(s && s())) fermerJJ(); });
+
+  // ----- Après l'entrée sur l'accueil : invitation vidéo, puis surprise du jour, sinon l'annonce -----
+  function apresEntree(){ if(ouvrirInvitation(ouvrirJJ)) return; if(!ouvrirJJ()) montrerAnnonce(); }
   // Visiteur déjà inscrit : il arrive directement sur l'accueil (sans l'écran d'invitation)
   if(presence && presence.ok){
     porte.hidden = true; $('scene').hidden = true; enScene = false; son.hidden = false; veutSon = true; etat(false);
