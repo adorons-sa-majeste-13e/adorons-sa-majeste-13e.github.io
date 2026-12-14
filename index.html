@@ -863,7 +863,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   <div class="wrap">
     <div class="tete"><span class="sur">Répondez à l'invitation</span><h2 class="or">Serez-vous des nôtres ?</h2><div class="filet"></div></div>
     <div class="compte" id="compte" hidden><b class="or" id="compte-n">0</b><span id="compte-t">personnes ont déjà confirmé leur présence</span>
-      <div class="objectif" id="objectif"><div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-label="Objectif de 1 000 présences"><i id="jauge-i"></i></div><div class="obj-l"><span id="obj-pc">0 %</span><span>Objectif : <b>1&nbsp;000</b> adorateurs</span></div><p id="obj-reste"></p></div></div>
+      <div class="objectif" id="objectif"><div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-label="Objectif de 500 présences"><i id="jauge-i"></i></div><div class="obj-l"><span id="obj-pc">0 %</span><span>Objectif : <b>500</b> adorateurs</span></div><p id="obj-reste"></p></div></div>
     <div class="duo">
       <div class="bloc" id="bloc-presence">
         <h3>Je confirme ma présence</h3>
@@ -1079,7 +1079,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   <h3 id="an-t">Bonjour</h3>
   <ul>
     <li><b>Ajoutez les 7 séances à votre agenda</b> : votre téléphone vous rappellera chaque séance.</li>
-    <li><b>Objectif : 1&nbsp;000 adorateurs</b><span id="an-compte"></span>. Invitez un proche !</li>
+    <li><b>Objectif : 500 adorateurs</b><span id="an-compte"></span>. Invitez un proche !</li>
     <li id="an-notif"><b>Activez les notifications</b> pour recevoir les rappels et le lien du direct.</li>
   </ul>
   <div class="an-btns"><button class="btn dore" id="an-voir" type="button">Voir les nouveautés</button><button class="an-fermer" id="an-fermer" type="button">Plus tard</button></div>
@@ -1618,7 +1618,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   var horloge = setInterval(tic, 1000); tic();
 
-  var OBJECTIF = 1000;
+  var OBJECTIF = 500;
   // ----- Compteur des présences validées (sans les noms) -----
   function afficherCompte(v){
     if(typeof v !== 'number' || v < 1){ $('compte').hidden = true; $('mini-compte').hidden = true; return; }
@@ -1626,7 +1626,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     $('compte-t').textContent = v > 1 ? 'personnes ont déjà confirmé leur présence' : 'personne a déjà confirmé sa présence';
     $('compte').hidden = false;
     var m = $('mini-compte'); m.textContent = v > 1 ? (v + ' personnes ont déjà confirmé leur présence') : '1 personne a déjà confirmé sa présence'; m.hidden = false;
-    // Objectif : 1 000 présences
+    // Objectif : 500 présences
     var pc = Math.min(100, v / OBJECTIF * 100), fr = function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
     m.textContent = fr(v) + ' / ' + fr(OBJECTIF) + ' présences confirmées';
     var mj = document.createElement('span'); mj.className = 'mini-jauge'; var mi = document.createElement('i'); mi.style.width = Math.max(pc, 1.5) + '%'; mj.appendChild(mi); m.appendChild(mj);
