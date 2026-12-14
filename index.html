@@ -1466,8 +1466,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   function ivTexte(){ return 'ADORONS SA MAJESTÉ · 13e édition · du 20 au 26 décembre 2026 à l\'Église MICASE (Yopougon Niangon). ' + ivInfo.qui.charAt(0).toUpperCase() + ivInfo.qui.slice(1) + ' vous invite ! Inscrivez-vous et confirmez votre présence ici : ' + LIEN_SITE; }
   function ouvrirInvitation(suite){
     ivInfo = ivDuJour();
-    if(!ivInfo || lireLocal('asm-invit-' + ivInfo.src)) return false;
-    ecrireLocal('asm-invit-' + ivInfo.src, '1'); ivSuite = suite;
+    if(!ivInfo) return false;   // montrée à chaque visite de la journée, avant la surprise
+    ivSuite = suite;
     ivVideo.poster = ivInfo.poster; ivVideo.src = ivInfo.src; ivVideo.muted = false; ivVideo.preload = 'auto';
     $('iv-affiche').src = ivInfo.poster;
     $('iv-titre').innerHTML = (presence && presence.ok ? '<span style="display:block;font-size:.62em;color:#cfd8ff;font-family:var(--texte);font-weight:600;margin-bottom:4px">' + (presence.civ + ' ' + presence.nom).replace(/[<>&"]/g, '') + ',</span>' : '') + ivInfo.titre;
