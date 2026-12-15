@@ -1456,11 +1456,12 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Invitation vidéo d'un orateur (avant la surprise du jour), puis partage de la vidéo avec le lien -----
   var INVITATIONS = {
-    '2026-12-14':{src:'a/invit/daly-guiglai.mp4', poster:'a/invit/daly-guiglai.jpg', qui:"l'Évangéliste DALY GUIGLAI", titre:"L'Évangéliste <em>DALY GUIGLAI</em> vous invite", fichier:'Invitation Ev DALY GUIGLAI - ADORONS SA MAJESTE 13e.mp4'}
+    '2026-12-14':{src:'a/invit/daly-guiglai.mp4', poster:'a/invit/daly-guiglai.jpg', qui:"l'Évangéliste DALY GUIGLAI", titre:"L'Évangéliste <em>DALY GUIGLAI</em> vous invite", fichier:'Invitation Ev DALY GUIGLAI - ADORONS SA MAJESTE 13e.mp4'},
+    '2026-12-15':{src:'a/invit/yapi-jean-marie.mp4', poster:'a/invit/yapi-jean-marie.jpg', qui:'le Pasteur principal YAPI JEAN MARIE', titre:'Le Pasteur <em>YAPI JEAN MARIE</em> vous invite', fichier:'Invitation Pst YAPI JEAN MARIE - ADORONS SA MAJESTE 13e.mp4'}
   };
   var ivVideo = $('iv-video'), ivInfo = null, ivBlob = null, ivSuite = null;
   function ivDuJour(){
-    if(location.hostname !== SITE_HOTE && /[?&]invit=/.test(location.search)) return INVITATIONS['2026-12-14'];
+    if(location.hostname !== SITE_HOTE && /[?&]invit=/.test(location.search)){ var m = location.search.match(/invit=(\d{4}-\d\d-\d\d)/); return INVITATIONS[m ? m[1] : '2026-12-14']; }
     return INVITATIONS[new Date().toISOString().slice(0, 10)] || null;
   }
   function ivTexte(){ return 'ADORONS SA MAJESTÉ · 13e édition · du 20 au 26 décembre 2026 à l\'Église MICASE (Yopougon Niangon). ' + ivInfo.qui.charAt(0).toUpperCase() + ivInfo.qui.slice(1) + ' vous invite ! Inscrivez-vous et confirmez votre présence ici : ' + LIEN_SITE; }
