@@ -350,6 +350,16 @@ figure .e{font-size:.84rem;color:var(--ivoire-doux)}
 .direct .pastille{width:12px;height:12px;border-radius:50%;background:var(--cramoisi-vif);flex:none}
 .direct.live .pastille{animation:clign 1s infinite}
 @keyframes clign{50%{opacity:.25}}
+/* Les pages du direct + pastille « En direct » */
+.direct-pages{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.dp-nom{font:700 .72rem var(--texte);letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-top:4px}
+.dp-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dp{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;color:#fff;font:700 .85rem var(--texte);text-decoration:none;border:1px solid rgba(255,255,255,.25)}
+.dp.yt{background:#c4161c}.dp.fb{background:#1663d6}.dp.tt{background:#111;border-color:#25f4ee;box-shadow:inset -2px 0 0 #fe2c55}
+.direct.live{border-color:var(--cramoisi-vif);box-shadow:0 0 0 1px var(--cramoisi-vif),0 0 30px rgba(216,31,44,.45)}
+.direct-pastille{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--cramoisi-vif);color:#fff;font:800 .8rem var(--texte);letter-spacing:.1em;white-space:nowrap;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.direct-pastille::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:clign 1s infinite}
+.direct-pastille[hidden]{display:none}
 .direct .quand2{color:var(--ivoire-doux);font-size:.92rem;text-align:center}
 .compte{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 .compte b{font:900 clamp(3rem,14vw,5rem)/1 var(--titre);font-variant-numeric:tabular-nums}
@@ -585,6 +595,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 </style>
 </head>
 <body>
+<a class="direct-pastille" id="direct-pastille" href="#direct" hidden>EN DIRECT · Regarder</a>
 
 
 <!-- ============ Voile d'entrée ============ -->
@@ -678,9 +689,17 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <div class="direct" id="direct" hidden>
       <div class="etat"><span class="pastille"></span><span id="direct-etat">En direct</span></div>
       <div class="quand2" id="direct-quand"></div>
-      <div class="actions">
-        <a class="btn rouge" href="https://youtube.com/@eglisemicasetv7547/live" target="_blank" rel="noopener">Suivre sur YouTube</a>
-        <a class="btn ligne" href="https://www.facebook.com/share/1Qa5rUrUbq/" target="_blank" rel="noopener">Suivre sur Facebook</a>
+      <div class="direct-pages">
+        <span class="dp-nom">Église MICASE TV</span>
+        <div class="dp-liens">
+          <a class="dp yt" href="https://www.youtube.com/@eglisemicasetv7547/live" target="_blank" rel="noopener">▶ YouTube</a>
+          <a class="dp fb" href="https://www.facebook.com/share/1A9vTYsEwK/" target="_blank" rel="noopener">f Facebook</a>
+        </div>
+        <span class="dp-nom">VLTv · Vie &amp; Lumière Télévision</span>
+        <div class="dp-liens">
+          <a class="dp yt" href="https://www.youtube.com/@VLTv-f3e/live" target="_blank" rel="noopener">▶ YouTube</a>
+          <a class="dp fb" href="https://www.facebook.com/share/1E6DgpuZUi/" target="_blank" rel="noopener">f Facebook</a>
+        </div>
       </div>
     </div>
     <div class="mini-compte" id="mini-compte" hidden></div>
@@ -968,7 +987,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <div class="soustitre">Suivez-nous : Église MICASE TV</div>
     <p class="consigne"><b>Touchez une icône</b> pour ouvrir notre page et vous abonner.</p>
     <div class="reseaux">
-      <a class="fb" id="lien-fb" href="https://www.facebook.com/share/1Qa5rUrUbq/" target="_blank" rel="noopener">
+      <a class="fb" id="lien-fb" href="https://www.facebook.com/share/1A9vTYsEwK/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.500 22v-8h2.700l.4-3.200h-3.100V8.800c0-.9.300-1.500 1.600-1.500h1.700V4.400C16.500 4.300 15.500 4.200 14.400 4.200c-2.400 0-4 1.500-4 4.100v2.500H7.700V14h2.700v8h3.100z"/></svg>
         Facebook<small>Église MICASE TV</small><span class="va">Ouvrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
       <a class="yt" id="lien-yt" href="https://youtube.com/@eglisemicasetv7547" target="_blank" rel="noopener">
@@ -1592,28 +1611,48 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   var debut = Date.UTC(2026, 11, 20, 14, 0, 0), fin = Date.UTC(2026, 11, 26, 13, 0, 0);
   function deux(x){ return (x < 10 ? '0' : '') + x; }
   function hm(h, m){ return h + 'h' + deux(m); }
+  // Le direct démarre d'habitude : dimanche 13h45, en semaine 18h15, samedi 8h30.
+  // Le registre dit en vrai s'il a commencé (YouTube détecté, ou bouton du responsable) ; sans réponse, l'heure habituelle fait foi.
+  var DIRECT_VERS = {20:[13,45],21:[18,15],22:[18,15],23:[18,15],24:[18,15],25:[18,15],26:[8,30]};
+  var directEtat = null, directLu = 0, directSeance = -1;
+  function lireDirect(){
+    directLu = Date.now();
+    fetch(API_PRESENCES + '?action=direct&_=' + directLu).then(function(r){ return r.json(); })
+      .then(function(d){ if(d && typeof d.live === 'boolean'){ directEtat = d; tic(); } }).catch(function(){});
+  }
   function tic(){
     var now = Date.now(), d = debut - now;
-    if(d > 0){
+    // Dimanche : l'avant-programme peut passer en direct avant 14h ; le compte à rebours laisse alors place au direct
+    if(d > 0 && now >= Date.UTC(2026, 11, 20, 13, 15) && Date.now() - directLu > 60000 && !document.hidden){ directSeance = 0; lireDirect(); }
+    if(d > 0 && !(directEtat && directEtat.live)){
       var s = Math.floor(d / 1000);
       $('cj').textContent = Math.floor(s / 86400); $('ch').textContent = deux(Math.floor(s % 86400 / 3600));
       $('cm').textContent = deux(Math.floor(s % 3600 / 60)); $('cs').textContent = deux(s % 60);
+      $('direct-pastille').hidden = true; $('rebours').hidden = false; $('direct').hidden = true;
       return;
     }
     $('rebours').hidden = true;
     var box = $('direct'); box.hidden = false;
     if(now >= fin){
-      box.classList.remove('live'); $('direct-etat').textContent = 'Merci pour ces 7 jours bénis';
+      box.classList.remove('live'); $('direct-pastille').hidden = true; $('direct-etat').textContent = 'Merci pour ces 7 jours bénis';
       $('direct-quand').textContent = 'Revivez les temps forts sur nos pages Église MICASE TV.'; clearInterval(horloge); return;
     }
     for(var i = 0; i < J.length; i++){
       var a = Date.UTC(2026, 11, J[i][0], J[i][1], J[i][2]), z = Date.UTC(2026, 11, J[i][0], J[i][3], J[i][4]);
       if(now < z){
         var jour = SEM[new Date(a).getUTCDay()] + ' ' + J[i][0] + ' décembre';
-        if(now >= a){ box.classList.add('live'); $('direct-etat').textContent = 'En direct · Jour ' + (i + 1) + ' sur 7';
-          $('direct-quand').textContent = J[i][5] + " en cours, jusqu'à " + hm(J[i][3], J[i][4]) + '. Venez ou suivez le direct.'; }
+        var v = DIRECT_VERS[J[i][0]], dv = Date.UTC(2026, 11, J[i][0], v[0], v[1]), surv = Math.min(a, dv) - 30 * 60000;
+        if(directSeance !== i){ directSeance = i; directEtat = null; directLu = 0; }
+        if(now >= surv && Date.now() - directLu > 60000 && !document.hidden) lireDirect();
+        var enDirect = now >= surv && (directEtat ? directEtat.live : now >= dv);
+        $('direct-pastille').hidden = !enDirect;
+        if(enDirect){ box.classList.add('live'); $('direct-etat').textContent = 'En direct · Jour ' + (i + 1) + ' sur 7';
+          $('direct-quand').textContent = (now < a ? "Avant-programme en direct : " + J[i][5].toLowerCase() + ' à ' + hm(J[i][1], J[i][2]) + '. '
+            : J[i][5] + " en cours, jusqu'à " + hm(J[i][3], J[i][4]) + '. ') + 'Suivez le direct sur nos pages :'; }
+        else if(now >= a){ box.classList.remove('live'); $('direct-etat').textContent = 'Jour ' + (i + 1) + ' sur 7 · En cours';
+          $('direct-quand').textContent = J[i][5] + " en cours à l'Église MICASE, jusqu'à " + hm(J[i][3], J[i][4]) + (now >= dv ? '. Le direct commence dans quelques instants sur nos pages :' : '. Le direct démarre vers ' + hm(v[0], v[1]) + ' sur nos pages :'); }
         else { box.classList.remove('live'); $('direct-etat').textContent = 'Jour ' + (i + 1) + ' sur 7';
-          $('direct-quand').textContent = J[i][5] + ' : ' + jour + ', de ' + hm(J[i][1], J[i][2]) + ' à ' + hm(J[i][3], J[i][4]) + '.'; }
+          $('direct-quand').textContent = J[i][5] + ' : ' + jour + ', de ' + hm(J[i][1], J[i][2]) + ' à ' + hm(J[i][3], J[i][4]) + '. Direct vers ' + hm(v[0], v[1]) + ' sur nos pages :'; }
         return;
       }
     }
