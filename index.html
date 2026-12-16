@@ -1321,7 +1321,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     $('jj-titre').innerHTML = (presence && presence.ok ? '<span style="display:block;font-size:.62em;color:#cfd8ff;font-family:var(--texte);font-weight:600;margin-bottom:4px">' + (presence.civ + ' ' + presence.nom).replace(/[<>&"]/g, '') + ',</span>' : '') + info.t;
     $('jj-aide').textContent = info.a;
     o.className = 'jj-objet v-' + info.v; o.innerHTML = jjObjet(info.v); jjOuvert = false;
-    jjVideo.src = 'a/jj/' + jjCle + '.mp4';
+    jjVideo.src = 'a/jj/' + jjCle + '.mp4?v=2';
     $('jj').hidden = false; jjMontrer(1); document.documentElement.style.overflow = 'hidden';
     // Visite du jour notée chez OneSignal : les relances horaires s'arrêtent pour cette personne
     if(window.OneSignalDeferred) OneSignalDeferred.push(function(O){ try{ O.User.addTag('jj_vu', jjCle); }catch(e){} });
