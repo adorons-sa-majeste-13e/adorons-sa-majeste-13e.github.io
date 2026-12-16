@@ -1358,8 +1358,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     if(JJ_AFFICHES[jjCle]){
       var lab = jjLabel(jjCle);
       $('jj-sur3').textContent = "L'affiche " + lab;
-      $('jj-affiche').src = 'a/jj/' + jjCle + '.jpg';
-      $('jj-tel').href = 'a/jj/' + jjCle + '.jpg'; $('jj-tel').setAttribute('download', 'Affiche ADORONS SA MAJESTE ' + lab + '.jpg');
+      $('jj-affiche').src = 'a/jj/' + jjCle + '.jpg?v=2';
+      $('jj-tel').href = 'a/jj/' + jjCle + '.jpg?v=2'; $('jj-tel').setAttribute('download', 'Affiche ADORONS SA MAJESTE ' + lab + '.jpg');
       jjMontrer(3);
     } else jjSuite();
   }
