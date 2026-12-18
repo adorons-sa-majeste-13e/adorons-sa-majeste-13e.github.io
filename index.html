@@ -1728,12 +1728,14 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   function dSon(type){
     try{
       if(!dAudio) dAudio = new (window.AudioContext || window.webkitAudioContext)();
-      var a = dAudio, t = a.currentTime;
-      var notes = type === 'ok' ? [[660,0,.12],[880,.1,.12],[1320,.2,.25]] : type === 'ko' ? [[220,0,.18],[165,.16,.3]] : type === 'tic' ? [[1200,0,.05]]
+      var a = dAudio; if(a.state === 'suspended') a.resume(); var t = a.currentTime;
+      // bonne réponse : carillon joyeux · mauvaise : buzzer · temps écoulé : gong qui descend
+      var notes = type === 'ok' ? [[784,0,.14],[988,.11,.14],[1175,.22,.14],[1568,.33,.5],[2093,.45,.6]] : type === 'ko' ? [[196,0,.25],[185,.22,.25],[147,.44,.6]]
+        : type === 'temps' ? [[880,0,.12],[660,.14,.12],[440,.28,.12],[220,.42,.9]] : type === 'tic' ? [[1200,0,.05]]
         : type === 'go' ? [[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.4]] : [[523,0,.18],[659,.18,.18],[784,.36,.18],[1047,.54,.5],[784,.8,.15],[1047,.95,.7]];
       notes.forEach(function(n){
-        var o = a.createOscillator(), g = a.createGain(); o.type = type === 'ko' ? 'sawtooth' : 'triangle'; o.frequency.value = n[0];
-        g.gain.setValueAtTime(0, t + n[1]); g.gain.linearRampToValueAtTime(type === 'tic' ? .08 : .18, t + n[1] + .02); g.gain.exponentialRampToValueAtTime(.001, t + n[1] + n[2]);
+        var o = a.createOscillator(), g = a.createGain(); o.type = type === 'ko' ? 'sawtooth' : (type === 'temps' ? 'square' : 'triangle'); o.frequency.value = n[0];
+        g.gain.setValueAtTime(0, t + n[1]); g.gain.linearRampToValueAtTime(type === 'tic' ? .08 : (type === 'ok' ? .3 : .22), t + n[1] + .02); g.gain.exponentialRampToValueAtTime(.001, t + n[1] + n[2]);
         o.connect(g); g.connect(a.destination); o.start(t + n[1]); o.stop(t + n[1] + n[2] + .05);
       });
     }catch(e){}
@@ -1899,7 +1901,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     maj(); dChrono = setInterval(maj, 100);
   }
   function dRepondre(i){
-    if(dEnvoi || !dQ) return; dEnvoi = true; clearInterval(dChrono);
+    if(dEnvoi || !dQ) return; dEnvoi = true; clearInterval(dChrono); dSuspense(false);
     var bs = $('d-options').querySelectorAll('.d-opt');
     bs.forEach(function(b, k){ b.disabled = true; if(k === i) b.classList.add('choisi'); });
     dApi({op:'repondre', choix:i}).then(function(r){
@@ -1913,7 +1915,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
         var rb = bs[r.bonneIndex].getBoundingClientRect(); p.style.left = (rb.right - 70) + 'px'; p.style.top = (rb.top - 10) + 'px';
         $('defi').appendChild(p); setTimeout(function(){ p.remove(); }, 1200);
         var sc = $('d-score'); sc.classList.remove('saute'); sc.offsetWidth; sc.classList.add('saute');
-      } else { v.textContent = r.temps_depasse ? '⏱ TEMPS ÉCOULÉ !' : 'RATÉ !'; v.className = 'v-ko'; dSon('ko'); }
+      } else { v.textContent = r.temps_depasse ? '⏱ TEMPS ÉCOULÉ !' : 'RATÉ !'; v.className = 'v-ko'; dSon(r.temps_depasse ? 'temps' : 'ko'); if(navigator.vibrate) try{ navigator.vibrate(r.temps_depasse ? [80, 60, 80] : 200); }catch(e){} }
       $('d-score').textContent = dJoueur.score + (dJoueur.score > 1 ? ' pts' : ' pt');
       $('d-bonne').textContent = 'Bonne réponse : ' + r.bonne + ' (' + r.ref + ')';
       $('d-prog').style.width = (dJoueur.i / 10 * 100) + '%';
