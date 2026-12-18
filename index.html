@@ -796,7 +796,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       <div class="d-col p1"><div class="d-medaille">👑</div><div class="d-qui"><em></em><small></small></div><div class="d-socle">1</div></div>
       <div class="d-col p3"><div class="d-medaille">🥉</div><div class="d-qui"><em></em><small></small></div><div class="d-socle">3</div></div>
     </div>
-    <p class="d-petit" style="opacity:1;color:#f8e3a1;font-weight:600">📏 Comment est fait le classement : la meilleure note sur 20 d'abord ; à note égale, le plus rapide passe devant.</p>
+    <p class="d-petit" style="opacity:1;color:#f8e3a1;font-weight:600">📏 Comment est fait le classement : la meilleure note sur 20 d'abord ; à note égale, le plus rapide passe devant. Pour être juste, chaque partie rejouée retire 1 point à la note finale.</p>
     <p class="d-moi" id="d-moi"></p>
     <button class="btn dore d-cadeau-btn" id="d-cadeau-btn" type="button" hidden>🎁 Découvrir mon cadeau</button>
     <p class="d-prepa" id="d-prepa" hidden>Préparez-vous : de plus grands cadeaux sont à venir ! 🎁</p>
@@ -1982,6 +1982,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
         m.textContent = ''; m.appendChild(document.createTextNode('Vous êtes '));
         var bb = document.createElement('b'); bb.textContent = moi.rang + (moi.rang === 1 ? 'er' : 'e') + ' sur ' + R.joueurs; m.appendChild(bb);
         m.appendChild(document.createTextNode(' joueurs · ' + moi.score + '/20 en ' + dDuree(moi.temps) + '. '));
+        if(moi.rejeux) m.appendChild(document.createTextNode('(Votre note ' + moi.brut + '/20, moins ' + moi.rejeux + ' point' + (moi.rejeux > 1 ? 's' : '') + ' pour ' + moi.rejeux + ' partie' + (moi.rejeux > 1 ? 's' : '') + ' rejouée' + (moi.rejeux > 1 ? 's' : '') + '.) '));
         if(!moi.gagnant) m.appendChild(document.createTextNode(moi.score >= 16 ? 'Si près du podium !' : moi.score >= 10 ? 'Bel effort, adorateur !' : 'Le Tabernacle vous attend dimanche !'));
       } else m.textContent = R.joueurs + ' adorateurs ont relevé le défi. Rendez-vous au programme !';
       if(moi && moi.gagnant){ $('d-cadeau-btn').hidden = false; dConfettis(80, 'pluie'); }
