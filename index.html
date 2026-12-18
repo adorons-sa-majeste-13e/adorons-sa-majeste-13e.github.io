@@ -1965,8 +1965,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       }, x[2]);
     });
     setTimeout(function(){
-      var ol = $('d-classement'); ol.textContent = '';
-      top.forEach(function(j){
+      var ol = $('d-classement'); ol.textContent = ''; ol.hidden = true;   // seuls le podium et sa propre place sont montrés
+      top.slice(0, 0).forEach(function(j){
         var li = document.createElement('li'); if(moi && moi.rang === j.rang) li.className = 'moi';
         var b = document.createElement('b'); b.textContent = j.rang; var s = document.createElement('span'); s.textContent = j.nom;
         var e = document.createElement('em'); e.textContent = j.score + '/20'; var sm = document.createElement('small'); sm.textContent = dDuree(j.temps);
