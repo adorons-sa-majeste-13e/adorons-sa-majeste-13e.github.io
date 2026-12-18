@@ -758,8 +758,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <svg class="d-couronne" viewBox="0 0 120 90" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e9bd55"/><stop offset="1" stop-color="#a87722"/></linearGradient></defs><path d="M10 78 L4 22 L34 48 L60 8 L86 48 L116 22 L110 78 Z" fill="url(#dg)" stroke="#7a5512" stroke-width="2"/><rect x="10" y="74" width="100" height="12" rx="3" fill="url(#dg)" stroke="#7a5512" stroke-width="2"/><circle cx="60" cy="52" r="7" fill="#d81f2c"/><circle cx="32" cy="60" r="5" fill="#22408f"/><circle cx="88" cy="60" r="5" fill="#22408f"/><circle cx="4" cy="22" r="4" fill="#fff2c4"/><circle cx="60" cy="8" r="5" fill="#fff2c4"/><circle cx="116" cy="22" r="4" fill="#fff2c4"/></svg>
     <p class="d-sur">LE GRAND JEU</p>
     <h2 class="d-titre"><span>ES-TU PRÊT POUR</span><b>ADORONS SA MAJESTÉ</b><span>13<sup>e</sup> ÉDITION ?</span></h2>
-    <ul class="d-regles"><li><b>10</b>questions</li><li><b>15 s</b>par question</li><li><b>2 pts</b>par bonne réponse</li></ul>
-    <p class="d-ferme" id="d-ferme">Le jeu ferme à 12h45 · <b id="d-ferme-cd">--:--</b></p>
+    <ul class="d-regles"><li><b>10</b>questions</li><li><b>20 s</b>par question</li><li><b>2 pts</b>par bonne réponse</li></ul>
+    <p class="d-ferme" id="d-ferme">Le jeu ferme à 12h55 · <b id="d-ferme-cd">--:--</b></p>
     <p id="d-qui">Vous jouez : <b id="d-qui-nom"></b></p>
     <div id="d-saisie" hidden><select id="d-civ" aria-label="Civilité"><option>Monsieur</option><option>Madame</option><option>Mademoiselle</option></select><input id="d-nom" type="text" maxlength="40" placeholder="Votre nom" autocomplete="name"></div>
     <button class="btn dore d-go" id="d-go" type="button">JE SUIS PRÊT !</button>
@@ -783,7 +783,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <div class="d-etoiles" id="d-etoiles"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
     <p id="d-fin-msg"></p><p class="d-temps" id="d-fin-temps"></p>
     <button class="btn dore" id="d-pdf" type="button">📄 Télécharger mon PDF</button>
-    <p class="d-attente" id="d-attente">🏆 Classement et cadeaux à 12h45 · <b id="d-res-cd">--:--</b></p>
+    <button class="jj-lien" id="d-rejouer" type="button">🔁 Rejouer jusqu'à 12h55 (la dernière note compte)</button>
+    <p class="d-attente" id="d-attente">🏆 Classement et cadeaux à 12h55 · <b id="d-res-cd">--:--</b></p>
     <button class="jj-lien" id="d-fermer" type="button">Retour au site</button>
   </section>
 
@@ -1705,9 +1706,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   //  JEU « ES-TU PRÊT POUR ADORONS SA MAJESTÉ 13e ÉDITION ? » · vendredi 18 décembre, 12h30 – 12h45
   //  Les questions et les bonnes réponses sont dans le registre (script Google) : le site ne les connaît pas.
   // ===================================================================
-  var DEFI_D = Date.UTC(2026, 11, 18, 12, 30), DEFI_F = Date.UTC(2026, 11, 18, 12, 45);
+  var DEFI_D = Date.UTC(2026, 11, 18, 12, 30), DEFI_F = Date.UTC(2026, 11, 18, 12, 55);   // prolongé à 12h55
   var DEFI_ANNONCE = Date.UTC(2026, 11, 18, 0, 0), DEFI_JUSQUA = Date.UTC(2026, 11, 19, 0, 0);
-  var dDecal = 0, dQ = null, dJoueur = null, dChrono = null, dEnvoi = false, dSuiteFaite = false, dPhaseVue = null, dAudio = null;
+  var dRejouer = false, dDecal = 0, dQ = null, dJoueur = null, dChrono = null, dEnvoi = false, dSuiteFaite = false, dPhaseVue = null, dAudio = null;
   function dMaint(){ return Date.now() + dDecal; }
   function dPhase(t){ return t < DEFI_D ? 'avant' : (t < DEFI_F ? 'ouvert' : 'ferme'); }
   function dActif(t){ return t >= DEFI_ANNONCE && t < DEFI_JUSQUA; }
@@ -1797,7 +1798,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     b.hidden = false; b.classList.toggle('ouvert', ph === 'ouvert' && !fini);
     if(ph === 'avant'){ $('db-sur').textContent = 'LE GRAND JEU · 12H30'; $('db-txt').textContent = 'Es-tu prêt pour ADORONS SA MAJESTÉ 13e ÉDITION ?'; $('db-cd').textContent = dMmss(DEFI_D - t); }
     else if(ph === 'ouvert' && !fini){ $('db-sur').textContent = '🔥 LE JEU EST OUVERT !'; $('db-txt').textContent = 'Touchez ici pour jouer'; $('db-cd').textContent = dMmss(DEFI_F - t); }
-    else if(ph === 'ouvert'){ $('db-sur').textContent = 'PARTIE TERMINÉE'; $('db-txt').textContent = 'Classement et cadeaux à 12h45'; $('db-cd').textContent = dMmss(DEFI_F - t); }
+    else if(ph === 'ouvert'){ $('db-sur').textContent = '🔁 PROLONGATION JUSQU\'À 12H55'; $('db-txt').textContent = 'Tu peux rejouer jusqu\'à 12h55 (la dernière note compte)'; $('db-cd').textContent = dMmss(DEFI_F - t); }
     else { $('db-sur').textContent = '🏆 RÉSULTATS DU JEU'; $('db-txt').textContent = 'Le classement et les cadeaux'; $('db-cd').textContent = 'Voir ›'; }
   }
   $('d-bandeau').addEventListener('click', function(){ if(dPhase(dMaint()) === 'ferme') ouvrirResultats(); else ouvrirDefi(); });
@@ -1827,13 +1828,13 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     var q = dQui();
     $('d-qui').hidden = !q; $('d-saisie').hidden = !!q;
     if(q) $('d-qui-nom').textContent = (q.civ ? q.civ + ' ' : '') + q.nom;
-    $('d-go').disabled = dPhase(t) !== 'ouvert';
+    $('d-go').disabled = dPhase(t) !== 'ouvert'; $('d-go').textContent = 'JE SUIS PRÊT !'; dRejouer = false;
     dMontrer('d-intro');
     dApi({op:'etat'}).then(function(r){
       if(!r || !r.ok) return;
       dJoueur = r.joueur;
       if(r.phase === 'ferme') return ouvrirResultats();
-      if(dJoueur && dJoueur.fini) return dFin(dJoueur);
+      if(dJoueur && dJoueur.fini){ dRejouer = true; $('d-go').textContent = '🔁 REJOUER (la dernière note compte)'; return; }
       if(r.question) return dAfficher(r.question);
       if(dJoueur && dJoueur.i > 0){ $('d-go').textContent = 'CONTINUER LA PARTIE ›'; }
     }).catch(function(){});
@@ -1845,6 +1846,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   $('d-x').addEventListener('click', fermerDefi);
   $('d-fermer').addEventListener('click', fermerDefi);
+  $('d-rejouer').addEventListener('click', function(){ ouvrirDefi(); });
   $('d-fermer2').addEventListener('click', fermerDefi);
 
   $('d-go').addEventListener('click', function(){
@@ -1855,8 +1857,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       q = {civ:$('d-civ').value, nom:n};
     }
     dSon('go');
-    var reprise = dJoueur && dJoueur.i > 0;
-    var dem = dApi({op:'commencer', civ:q.civ, nom:q.nom, num:presence && presence.ok ? presence.num : ''});
+    var reprise = dJoueur && dJoueur.i > 0 && !dRejouer;
+    var dem = dApi({op:'commencer', civ:q.civ, nom:q.nom, num:presence && presence.ok ? presence.num : '', rejouer:dRejouer});
+    if(dRejouer){ dRejouer = false; dJoueur = null; try{ localStorage.removeItem('asm-defi-fini'); }catch(e){} }
     if(reprise) return dem.then(dSuivante).catch(dErreur);
     dMontrer('d-decompte');
     var n2 = 3; $('d-chiffre').textContent = n2;
@@ -1894,7 +1897,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     clearInterval(dChrono);
     function maj(){
       var r = Math.max(0, fin - Date.now()), s = Math.ceil(r / 1000);
-      $('d-sec').textContent = s; arc.style.strokeDashoffset = 326.7 * (1 - r / 15000);
+      $('d-sec').textContent = s; arc.style.strokeDashoffset = 326.7 * (1 - r / 20000);
       ch.classList.toggle('urgent', s <= 5);
       if(s <= 5 && s !== dernier && s > 0){ dernier = s; dSon('tic'); }
       if(r <= 0){ clearInterval(dChrono); dRepondre(-1); }
@@ -1938,7 +1941,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     for(var k = 0; k < 5; k++){ et[k].className = ''; (function(k){ setTimeout(function(){ if(k < nb) et[k].className = 'on'; }, 400 + k * 220); })(k); }
     $('d-fin-msg').textContent = j.score === 20 ? 'Parfait ! Vous êtes prêt pour ADORONS SA MAJESTÉ !' : j.score >= 16 ? "Excellent ! Le Tabernacle n'a presque plus de secrets pour vous." : j.score >= 10 ? 'Bel effort, adorateur !' : 'Le Tabernacle vous attend dimanche !';
     $('d-fin-temps').textContent = '⏱ Temps total : ' + dDuree(j.temps);
-    $('d-attente').hidden = dPhase(dMaint()) === 'ferme';
+    $('d-attente').hidden = dPhase(dMaint()) === 'ferme'; $('d-rejouer').hidden = dPhase(dMaint()) !== 'ouvert';
     if(j.score >= 16){ dSon('fanfare'); dConfettis(120, 'pluie'); }
   }
 
