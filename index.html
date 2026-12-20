@@ -2122,7 +2122,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
   var ANNONCES_JOUR = [
     {de:Date.UTC(2026, 11, 20, 0, 0), a:Date.UTC(2026, 11, 20, 12, 0), type:'video', sur:"L'ÉMISSION LE PARVIS · VLTV", titre:'LE PARVIS',
-     sous:'La Prophétesse Marie-Laure TAO et son époux, à la veille d\'ADORONS SA MAJESTÉ', src:'a/ouverture/parvis-extrait.mp4?v=2', poster:'a/ouverture/parvis.jpg',
+     sous:'La Prophétesse Marie-Laure TAO et son époux, à la veille d\'ADORONS SA MAJESTÉ', src:'a/ouverture/parvis-extrait.mp4?v=3', poster:'a/ouverture/parvis.jpg',
      texte:"Touchez la vidéo pour voir l'extrait : le mot de fin de la Prophétesse. L'émission complète est sur YouTube et Facebook.",
      yt:'https://youtu.be/maNakic1-9o', fb:'https://www.facebook.com/share/v/19Wb1isxz9/'},
     {de:Date.UTC(2026, 11, 20, 12, 0), a:Date.UTC(2026, 11, 21, 0, 0), type:'affiches', imgs:['a/ouverture/programme.jpg', 'a/ouverture/ceremonie.jpg']}
@@ -2143,10 +2143,18 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   // L'extrait : un toucher le lance avec le son (la musique du site se coupe)
   $('pb-lancer').addEventListener('click', function(){
-    var v = $('pb-vid'); $('pb-lancer').hidden = true; try{ couper(); }catch(e){} v.muted = false; v.volume = .8; v.controls = true;
+    var v = $('pb-vid'); $('pb-lancer').hidden = true; v.muted = false; v.volume = 1; v.controls = true;
+    // La musique du site continue, tout doucement, en fond sonore sous l'extrait
+    try{ clearInterval(fondu); veutSon = true; musique.volume = .12;
+      // iPhone : le volume ne se règle pas (musique à fond) → on la coupe pendant l'extrait plutôt que de couvrir la voix
+      if(musique.volume > .5) couper(); else { var pm = musique.play(); if(pm && pm.catch) pm.catch(function(){}); etat(true); } }catch(e){}
     var p = v.play(); if(p && p.catch) p.catch(function(){ $('pb-lancer').hidden = false; });
   });
-  $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; });
+  $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; try{ monterDepuis(); }catch(e){} });
+  $('pb-vid').addEventListener('pause', function(){ try{ monterDepuis(); }catch(e){} });
+  $('pb-vid').addEventListener('play', function(){ try{ clearInterval(fondu); if(!musique.paused) musique.volume = .12; }catch(e){} });
+  // Après l'extrait, la musique remonte doucement à son volume normal
+  function monterDepuis(){ if(musique.paused){ if(veutSon) monter(); return; } clearInterval(fondu); fondu = setInterval(function(){ musique.volume = Math.min(.85, musique.volume + .05); if(musique.volume >= .85) clearInterval(fondu); }, 120); }
   $('pb-suite1').addEventListener('click', pubFermer);
   // Les affiches, l'une après l'autre, avec la musique officielle
   function pubAffiche(){
