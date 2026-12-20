@@ -2122,7 +2122,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
   var ANNONCES_JOUR = [
     {de:Date.UTC(2026, 11, 20, 0, 0), a:Date.UTC(2026, 11, 20, 12, 0), type:'video', sur:"L'ÉMISSION LE PARVIS · VLTV", titre:'LE PARVIS',
-     sous:'La Prophétesse Marie-Laure TAO et son époux, à la veille d\'ADORONS SA MAJESTÉ', src:'a/ouverture/parvis-extrait.mp4', poster:'a/ouverture/parvis.jpg',
+     sous:'La Prophétesse Marie-Laure TAO et son époux, à la veille d\'ADORONS SA MAJESTÉ', src:'a/ouverture/parvis-extrait.mp4?v=2', poster:'a/ouverture/parvis.jpg',
      texte:"Touchez la vidéo pour voir l'extrait : le mot de fin de la Prophétesse. L'émission complète est sur YouTube et Facebook.",
      yt:'https://youtu.be/maNakic1-9o', fb:'https://www.facebook.com/share/v/19Wb1isxz9/'},
     {de:Date.UTC(2026, 11, 20, 12, 0), a:Date.UTC(2026, 11, 21, 0, 0), type:'affiches', imgs:['a/ouverture/programme.jpg', 'a/ouverture/ceremonie.jpg']}
@@ -2143,7 +2143,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   // L'extrait : un toucher le lance avec le son (la musique du site se coupe)
   $('pb-lancer').addEventListener('click', function(){
-    var v = $('pb-vid'); $('pb-lancer').hidden = true; try{ couper(); }catch(e){} v.muted = false; v.controls = true;
+    var v = $('pb-vid'); $('pb-lancer').hidden = true; try{ couper(); }catch(e){} v.muted = false; v.volume = .8; v.controls = true;
     var p = v.play(); if(p && p.catch) p.catch(function(){ $('pb-lancer').hidden = false; });
   });
   $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; });
