@@ -360,6 +360,27 @@ figure .e{font-size:.84rem;color:var(--ivoire-doux)}
 .direct-pastille{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--cramoisi-vif);color:#fff;font:800 .8rem var(--texte);letter-spacing:.1em;white-space:nowrap;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .direct-pastille::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:clign 1s infinite}
 .direct-pastille[hidden]{display:none}
+/* ===== Annonce du jour (vidéo à regarder, puis affiches) ===== */
+#pub{position:fixed;inset:0;z-index:61;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2149c4 0%,#0b1a5c 48%,#040820 100%)}
+#pub[hidden]{display:none}
+#pub .d-rayons{opacity:.7}
+.pb-ecran{position:relative;z-index:2;width:min(100%,520px);max-height:100%;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;animation:dentre .5s cubic-bezier(.2,.9,.3,1.2)}
+.pb-ecran[hidden]{display:none}
+.pb-ecran h2{margin:0;font:900 clamp(1.6rem,8vw,2.2rem) var(--titre);background:linear-gradient(180deg,#fff6d6,#f8e3a1 35%,#e9bd55 60%,#a87722);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pb-ecran p{margin:0;font:500 .92rem/1.45 var(--texte);color:#dfe6ff}
+.pb-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 2px rgba(248,227,161,.6)}
+.pb-video video,.pb-video img{width:100%;height:100%;object-fit:cover;display:block}
+.pb-video .iv-play{cursor:pointer}
+.pb-video button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;padding:0}
+.pb-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.pb-liens a{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:12px;color:#fff;font:800 .95rem var(--texte);text-decoration:none}
+.pb-liens .yt{background:#c4161c}.pb-liens .fb{background:#1663d6}
+#pb-aff{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#pb-img{width:100%;max-height:calc(100vh - 170px);object-fit:contain;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.6);animation:dentre .5s both;cursor:pointer}
+.pb-points{display:flex;gap:8px}.pb-points i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}.pb-points i.on{background:var(--or)}
+.pb-son{padding:8px 16px;border-radius:999px;border:0;background:linear-gradient(90deg,#f8e3a1,#e9bd55);color:#0b1640;font:800 .85rem var(--texte);cursor:pointer;animation:jjpulse 1.6s ease-in-out infinite}
+.pb-son[hidden]{display:none}
+
 /* ===== Jeu « ES-TU PRÊT POUR ADORONS SA MAJESTÉ 13e ÉDITION ? » ===== */
 #d-bandeau{position:fixed;z-index:35;left:12px;right:72px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--or);border-radius:14px;background:linear-gradient(120deg,#0b1a5c,#1d3fae 60%,#0b1a5c);color:#fff;font:600 .82rem/1.25 var(--texte);text-align:left;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 1px rgba(233,189,85,.25) inset}
 #d-bandeau[hidden]{display:none}
@@ -749,6 +770,23 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <body>
 <a class="direct-pastille" id="direct-pastille" href="#direct" hidden>EN DIRECT · Regarder</a>
 <!-- ============ Jeu « ES-TU PRÊT POUR ADORONS SA MAJESTÉ 13e ÉDITION ? » ============ -->
+<div id="pub" hidden role="dialog" aria-modal="true" aria-label="Annonce du jour">
+  <div class="d-rayons"></div><div class="d-etincelles"></div>
+  <section class="pb-ecran" id="pb-video" hidden>
+    <p class="d-sur" id="pb-sur">À REGARDER</p>
+    <h2 id="pb-titre"></h2>
+    <p id="pb-sous"></p>
+    <div class="pb-video"><video id="pb-vid" playsinline preload="none"></video><button type="button" id="pb-lancer" aria-label="Regarder l'extrait"><img id="pb-poster" alt=""><span class="iv-play">▶</span></button></div>
+    <p id="pb-texte"></p>
+    <div class="pb-liens"><a class="yt" id="pb-yt" target="_blank" rel="noopener">▶ Regarder sur YouTube</a><a class="fb" id="pb-fb" target="_blank" rel="noopener">f Regarder sur Facebook</a></div>
+    <button class="jj-lien" id="pb-suite1" type="button">Continuer vers le site ›</button>
+  </section>
+  <section class="pb-ecran" id="pb-affiches" hidden>
+    <div id="pb-aff"><img id="pb-img" alt="Affiche"><div class="pb-points" id="pb-points"></div></div>
+    <button class="pb-son" id="pb-son" type="button" hidden>🔊 Touchez pour le son</button>
+    <button class="btn dore" id="pb-suivant" type="button">Suivant ›</button>
+  </section>
+</div>
 <button id="d-bandeau" type="button" hidden><span class="db-ico">🎮</span><span><b id="db-sur">ES-TU PRÊT ?</b><span id="db-txt">Le jeu commence à 12h30</span></span><span class="db-cd" id="db-cd">--:--</span></button>
 <div id="defi" hidden role="dialog" aria-modal="true" aria-label="Jeu ES-TU PRÊT POUR ADORONS SA MAJESTÉ 13e ÉDITION ?">
   <div class="d-rayons"></div><div class="d-etincelles"></div><canvas id="d-confettis"></canvas>
@@ -2080,6 +2118,51 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     dBandeau(); return false;
   }
 
+
+  // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
+  var ANNONCES_JOUR = [
+    {de:Date.UTC(2026, 11, 20, 0, 0), a:Date.UTC(2026, 11, 20, 12, 0), type:'video', sur:"L'ÉMISSION LE PARVIS · VLTV", titre:'LE PARVIS',
+     sous:'La Prophétesse Marie-Laure TAO et son époux, à la veille d\'ADORONS SA MAJESTÉ', src:'a/ouverture/parvis-extrait.mp4', poster:'a/ouverture/parvis.jpg',
+     texte:"Touchez la vidéo pour voir l'extrait : le mot de fin de la Prophétesse. L'émission complète est sur YouTube et Facebook.",
+     yt:'https://youtu.be/maNakic1-9o', fb:'https://www.facebook.com/share/v/19Wb1isxz9/'},
+    {de:Date.UTC(2026, 11, 20, 12, 0), a:Date.UTC(2026, 11, 21, 0, 0), type:'affiches', imgs:['a/ouverture/programme.jpg', 'a/ouverture/ceremonie.jpg']}
+  ];
+  var pubSuite = null, pubI = 0, pubA = null;
+  function annonceDuJour(){ var t = Date.now(); for(var i = 0; i < ANNONCES_JOUR.length; i++){ var a = ANNONCES_JOUR[i]; if(t >= a.de && t < a.a) return a; } return null; }
+  function pubFermer(){ var v = $('pb-vid'); try{ v.pause(); }catch(e){} $('pub').hidden = true; document.documentElement.style.overflow = ''; var s = pubSuite; pubSuite = null; if(s) setTimeout(s, 300); }
+  function ouvrirAnnonceJour(suite){
+    var a = annonceDuJour(); if(!a) return false;
+    pubA = a; pubSuite = suite; $('pub').hidden = false; document.documentElement.style.overflow = 'hidden';
+    $('pb-video').hidden = a.type !== 'video'; $('pb-affiches').hidden = a.type !== 'affiches';
+    if(a.type === 'video'){
+      $('pb-sur').textContent = a.sur; $('pb-titre').textContent = a.titre; $('pb-sous').textContent = a.sous; $('pb-texte').textContent = a.texte;
+      $('pb-yt').href = a.yt; $('pb-fb').href = a.fb; $('pb-poster').src = a.poster; $('pb-lancer').hidden = false;
+      var v = $('pb-vid'); v.src = a.src; v.poster = a.poster; v.controls = false;
+    } else { pubI = 0; pubAffiche(); pubMusique(); }
+    return true;
+  }
+  // L'extrait : un toucher le lance avec le son (la musique du site se coupe)
+  $('pb-lancer').addEventListener('click', function(){
+    var v = $('pb-vid'); $('pb-lancer').hidden = true; try{ couper(); }catch(e){} v.muted = false; v.controls = true;
+    var p = v.play(); if(p && p.catch) p.catch(function(){ $('pb-lancer').hidden = false; });
+  });
+  $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; });
+  $('pb-suite1').addEventListener('click', pubFermer);
+  // Les affiches, l'une après l'autre, avec la musique officielle
+  function pubAffiche(){
+    var im = $('pb-img'); im.src = pubA.imgs[pubI]; im.style.animation = 'none'; im.offsetWidth; im.style.animation = '';
+    var pts = $('pb-points'); pts.textContent = ''; pubA.imgs.forEach(function(x, k){ var i = document.createElement('i'); if(k === pubI) i.className = 'on'; pts.appendChild(i); });
+    $('pb-suivant').textContent = pubI < pubA.imgs.length - 1 ? 'Suivant ›' : 'Entrer sur le site ›';
+  }
+  function pubMusique(){
+    try{ veutSon = true; monter(); }catch(e){}
+    setTimeout(function(){ $('pb-son').hidden = !musique.paused || $('pub').hidden; }, 700);
+  }
+  function pubToucher(){ if(musique.paused){ veutSon = true; try{ musique.play(); monter(); }catch(e){} } $('pb-son').hidden = true; }
+  $('pb-son').addEventListener('click', pubToucher);
+  $('pb-img').addEventListener('click', function(){ pubToucher(); if(pubI < pubA.imgs.length - 1){ pubI++; pubAffiche(); } });
+  $('pb-suivant').addEventListener('click', function(){ pubToucher(); if(pubI < pubA.imgs.length - 1){ pubI++; pubAffiche(); } else pubFermer(); });
+
   // ----- Invitation vidéo d'un orateur (avant la surprise du jour), puis partage de la vidéo avec le lien -----
   var INVITATIONS = {
     '2026-12-14':{src:'a/invit/daly-guiglai.mp4', poster:'a/invit/daly-guiglai.jpg', qui:"l'Évangéliste DALY GUIGLAI", titre:"L'Évangéliste <em>DALY GUIGLAI</em> vous invite", fichier:'Invitation Ev DALY GUIGLAI - ADORONS SA MAJESTE 13e.mp4'},
@@ -2147,7 +2230,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   $('iv-suite').addEventListener('click', function(){ var s = ivSuite; ivSuite = null; if(!(s && s())) fermerJJ(); });
 
   // ----- Après l'entrée sur l'accueil : invitation vidéo, puis surprise du jour, sinon l'annonce -----
-  function apresEntree(){ if(defiAEntree()) return; if(ouvrirInvitation(ouvrirJJ)) return; if(!ouvrirJJ()) montrerAnnonce(); }
+  function apresEntree(){ if(defiAEntree()) return; if(ouvrirAnnonceJour(function(){ if(ouvrirInvitation(ouvrirJJ)) return; if(!ouvrirJJ()) montrerAnnonce(); })) return; if(ouvrirInvitation(ouvrirJJ)) return; if(!ouvrirJJ()) montrerAnnonce(); }
   // Visiteur déjà inscrit : il arrive directement sur l'accueil (sans l'écran d'invitation)
   if(presence && presence.ok){
     porte.hidden = true; $('scene').hidden = true; enScene = false; son.hidden = false; veutSon = true; etat(false);
