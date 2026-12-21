@@ -2369,6 +2369,20 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     fetch(API_PRESENCES + '?action=direct&_=' + directLu).then(function(r){ return r.json(); })
       .then(function(d){ if(d && typeof d.live === 'boolean'){ directEtat = d; tic(); } }).catch(function(){});
   }
+  // Après l'heure de fin prévue, le direct reste affiché tant que direct.json ne dit pas qu'il est coupé (au plus « marge » minutes).
+  // direct.json : {"fini":[21], "marge":120}, où « fini » liste les jours de décembre dont le direct est terminé.
+  var suite = null, suiteLu = 0, coupeAvant = -1;
+  function lireSuite(){
+    suiteLu = Date.now();
+    fetch('direct.json?_=' + suiteLu, {cache:'no-store'}).then(function(r){ return r.json(); })
+      .then(function(d){ suite = {fini: Array.isArray(d.fini) ? d.fini : [], marge: typeof d.marge === 'number' ? d.marge : 120}; tic(); })
+      .catch(function(){ if(!suite) suite = {fini:[], marge:120}; });
+  }
+  function prolonge(i, z, now){
+    if(now < z || now >= z + (suite ? suite.marge : 360) * 60000) return false;
+    if(Date.now() - suiteLu > 60000 && !document.hidden) lireSuite();
+    return !!suite && coupeAvant !== i && suite.fini.indexOf(J[i][0]) < 0;
+  }
   function tic(){
     var now = Date.now(), d = debut - now;
     // Dimanche : l'avant-programme peut passer en direct avant 14h ; le compte à rebours laisse alors place au direct
@@ -2382,21 +2396,26 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     }
     $('rebours').hidden = true;
     var box = $('direct'); box.hidden = false;
-    if(now >= fin){
+    if(now >= fin && !prolonge(J.length - 1, fin, now)){
       box.classList.remove('live'); $('direct-pastille').hidden = true; $('direct-etat').textContent = 'Merci pour ces 7 jours bénis';
-      $('direct-quand').textContent = 'Revivez les temps forts sur nos pages Église MICASE TV.'; clearInterval(horloge); return;
+      $('direct-quand').textContent = 'Revivez les temps forts sur nos pages Église MICASE TV.'; if(now >= fin + 6 * 3600000) clearInterval(horloge); return;
     }
     for(var i = 0; i < J.length; i++){
       var a = Date.UTC(2026, 11, J[i][0], J[i][1], J[i][2]), z = Date.UTC(2026, 11, J[i][0], J[i][3], J[i][4]);
-      if(now < z){
+      var plus = prolonge(i, z, now);
+      if(now < z || plus){
         var jour = SEM[new Date(a).getUTCDay()] + ' ' + J[i][0] + ' décembre';
         var v = DIRECT_VERS[J[i][0]], dv = Date.UTC(2026, 11, J[i][0], v[0], v[1]), surv = Math.min(a, dv) - 30 * 60000;
         if(directSeance !== i){ directSeance = i; directEtat = null; directLu = 0; }
         if(now >= surv && Date.now() - directLu > 60000 && !document.hidden) lireDirect();
-        var enDirect = now >= surv && (directEtat ? directEtat.live : now >= dv);
+        if(now >= z - 15 * 60000 && now < z && Date.now() - suiteLu > 60000 && !document.hidden) lireSuite();
+        // « J'ai fini le direct » touché avant l'heure : pas de prolongation
+        if(now >= dv && now < z - 5 * 60000) coupeAvant = directEtat && !directEtat.live ? i : -1;
+        var enDirect = plus || (now >= surv && (directEtat ? directEtat.live : now >= dv));
         $('direct-pastille').hidden = !enDirect;
         if(enDirect){ box.classList.add('live'); $('direct-etat').textContent = 'En direct · Jour ' + (i + 1) + ' sur 7';
           $('direct-quand').textContent = (now < a ? "Avant-programme en direct : " + J[i][5].toLowerCase() + ' à ' + hm(J[i][1], J[i][2]) + '. '
+            : plus ? J[i][5] + ' : le direct continue. '
             : J[i][5] + " en cours, jusqu'à " + hm(J[i][3], J[i][4]) + '. ') + 'Suivez le direct sur nos pages :'; }
         else if(now >= a){ box.classList.remove('live'); $('direct-etat').textContent = 'Jour ' + (i + 1) + ' sur 7 · En cours';
           $('direct-quand').textContent = J[i][5] + " en cours à l'Église MICASE, jusqu'à " + hm(J[i][3], J[i][4]) + (now >= dv ? '. Le direct commence dans quelques instants sur nos pages :' : '. Le direct démarre vers ' + hm(v[0], v[1]) + ' sur nos pages :'); }
