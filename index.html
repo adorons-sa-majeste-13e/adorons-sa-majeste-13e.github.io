@@ -372,6 +372,9 @@ figure .e{font-size:.84rem;color:var(--ivoire-doux)}
 .pb-video video,.pb-video img{width:100%;height:100%;object-fit:cover;display:block}
 .pb-video .iv-play{cursor:pointer}
 .pb-video button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;padding:0}
+.pb-video.vertical{aspect-ratio:9/16;width:auto;height:min(64vh,680px);max-width:100%;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 2px rgba(248,227,161,.75),0 0 46px rgba(233,189,85,.35)}
+.pb-video .pb-sonv{position:absolute;inset:auto auto 64px 50%;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:10px 18px;background:linear-gradient(90deg,#f8e3a1,#e9bd55);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.pb-liens[hidden],.pb-video .pb-sonv[hidden]{display:none}
 .pb-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
 .pb-liens a{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:12px;color:#fff;font:800 .95rem var(--texte);text-decoration:none}
 .pb-liens .yt{background:#c4161c}.pb-liens .fb{background:#1663d6}
@@ -776,9 +779,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <p class="d-sur" id="pb-sur">À REGARDER</p>
     <h2 id="pb-titre"></h2>
     <p id="pb-sous"></p>
-    <div class="pb-video"><video id="pb-vid" playsinline preload="none"></video><button type="button" id="pb-lancer" aria-label="Regarder l'extrait"><img id="pb-poster" alt=""><span class="iv-play">▶</span></button></div>
+    <div class="pb-video"><video id="pb-vid" playsinline preload="none"></video><button type="button" id="pb-lancer" aria-label="Regarder l'extrait"><img id="pb-poster" alt=""><span class="iv-play">▶</span></button><button class="pb-son pb-sonv" id="pb-sonv" type="button" hidden>🔊 Touchez pour le son</button></div>
     <p id="pb-texte"></p>
-    <div class="pb-liens"><a class="yt" id="pb-yt" target="_blank" rel="noopener">▶ Regarder sur YouTube</a><a class="fb" id="pb-fb" target="_blank" rel="noopener">f Regarder sur Facebook</a></div>
+    <div class="pb-liens" id="pb-liens"><a class="yt" id="pb-yt" target="_blank" rel="noopener">▶ Regarder sur YouTube</a><a class="fb" id="pb-fb" target="_blank" rel="noopener">f Regarder sur Facebook</a></div>
     <button class="jj-lien" id="pb-suite1" type="button">Continuer vers le site ›</button>
   </section>
   <section class="pb-ecran" id="pb-affiches" hidden>
@@ -2121,6 +2124,10 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
   var ANNONCES_JOUR = [
+    // Jusqu'à nouvel ordre : l'interview du Rév. Dr KOUASSI Thomas, lancée d'office, la musique du site en fond sonore
+    {de:Date.UTC(2026, 11, 21, 0, 0), a:Date.UTC(2027, 0, 31, 0, 0), type:'video', auto:true, vertical:true, sur:'INTERVIEW · INVITÉ SPÉCIAL', titre:'Rév. Dr KOUASSI Thomas',
+     sous:'EPBOMI · Invité spécial de la 13e édition', src:'a/interview/kouassi.mp4?v=1', poster:'a/interview/kouassi.jpg',
+     texte:"Écoutez son message pour ADORONS SA MAJESTÉ, du 20 au 26 décembre à l'Église MICASE."},
     {de:Date.UTC(2026, 11, 20, 0, 0), a:Date.UTC(2026, 11, 20, 12, 0), type:'video', sur:"L'ÉMISSION LE PARVIS · VLTV", titre:'LE PARVIS',
      sous:'La Prophétesse Marie-Laure TAO et son époux, à la veille d\'ADORONS SA MAJESTÉ', src:'a/ouverture/parvis-extrait.mp4?v=3', poster:'a/ouverture/parvis.jpg',
      texte:"Touchez la vidéo pour voir l'extrait : le mot de fin de la Prophétesse. L'émission complète est sur YouTube et Facebook.",
@@ -2136,21 +2143,45 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     $('pb-video').hidden = a.type !== 'video'; $('pb-affiches').hidden = a.type !== 'affiches';
     if(a.type === 'video'){
       $('pb-sur').textContent = a.sur; $('pb-titre').textContent = a.titre; $('pb-sous').textContent = a.sous; $('pb-texte').textContent = a.texte;
-      $('pb-yt').href = a.yt; $('pb-fb').href = a.fb; $('pb-poster').src = a.poster; $('pb-lancer').hidden = false;
-      var v = $('pb-vid'); v.src = a.src; v.poster = a.poster; v.controls = false;
+      $('pb-liens').hidden = !(a.yt || a.fb); if(a.yt) $('pb-yt').href = a.yt; if(a.fb) $('pb-fb').href = a.fb;
+      $('pb-poster').src = a.poster; $('pb-lancer').hidden = false; $('pb-sonv').hidden = true;
+      document.querySelector('#pb-video .pb-video').classList.toggle('vertical', !!a.vertical);
+      var v = $('pb-vid'); v.src = a.src; v.poster = a.poster; v.controls = false; v.preload = a.auto ? 'auto' : 'none';
+      if(a.auto) setTimeout(pubLancerAuto, 350);
     } else { pubI = 0; pubAffiche(); pubMusique(); }
     return true;
   }
   // L'extrait : un toucher le lance avec le son (la musique du site se coupe)
-  $('pb-lancer').addEventListener('click', function(){
-    var v = $('pb-vid'); $('pb-lancer').hidden = true; v.muted = false; v.volume = 1; v.controls = true;
-    // La musique du site continue, tout doucement, en fond sonore sous l'extrait
+  // La musique du site continue, tout doucement, en fond sonore sous la vidéo
+  function pubFond(){
     try{ clearInterval(fondu); veutSon = true; musique.volume = .12;
-      // iPhone : le volume ne se règle pas (musique à fond) → on la coupe pendant l'extrait plutôt que de couvrir la voix
+      // iPhone : le volume ne se règle pas (musique à fond) → on la coupe pendant la vidéo plutôt que de couvrir la voix
       if(musique.volume > .5) couper(); else { var pm = musique.play(); if(pm && pm.catch) pm.catch(function(){}); etat(true); } }catch(e){}
+  }
+  $('pb-lancer').addEventListener('click', function(){
+    var v = $('pb-vid'); $('pb-lancer').hidden = true; $('pb-sonv').hidden = true; v.muted = false; v.volume = 1; v.controls = true;
+    pubFond();
     var p = v.play(); if(p && p.catch) p.catch(function(){ $('pb-lancer').hidden = false; });
   });
-  $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; try{ monterDepuis(); }catch(e){} });
+  // Vidéo lancée d'office dès l'ouverture : avec le son si le téléphone l'autorise, sinon sans le son et un bouton pour l'activer
+  function pubLancerAuto(){
+    if($('pub').hidden) return;
+    var v = $('pb-vid'); $('pb-lancer').hidden = true; v.controls = true; v.muted = false; v.volume = 1;
+    var p = v.play();
+    if(p && p.then) p.then(pubFond).catch(function(){
+      v.muted = true; $('pb-sonv').hidden = false;
+      var p2 = v.play(); if(p2 && p2.catch) p2.catch(function(){ $('pb-sonv').hidden = true; v.controls = false; $('pb-lancer').hidden = false; });
+    }); else pubFond();
+  }
+  function pubActiverSon(e){
+    var v = $('pb-vid'); if(!v.muted || $('pub').hidden) return;
+    if(e && e.target && e.target.closest && e.target.closest('a,#pb-suite1')) return;
+    v.muted = false; v.volume = 1; $('pb-sonv').hidden = true; pubFond();
+    if(v.paused){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+  }
+  $('pb-sonv').addEventListener('click', function(e){ e.stopPropagation(); pubActiverSon(); });
+  $('pub').addEventListener('pointerdown', pubActiverSon);
+  $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; $('pb-sonv').hidden = true; $('pb-vid').controls = false; try{ monterDepuis(); }catch(e){} });
   $('pb-vid').addEventListener('pause', function(){ try{ monterDepuis(); }catch(e){} });
   $('pb-vid').addEventListener('play', function(){ try{ clearInterval(fondu); if(!musique.paused) musique.volume = .12; }catch(e){} });
   // Après l'extrait, la musique remonte doucement à son volume normal
@@ -2247,7 +2278,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     ['.orga','.salut','.theme','.dates'].forEach(function(q, i){ var el = document.querySelector(q); if(el){ el.classList.add('entre'); el.classList.add('d'+(i+1)); } });
     setTimeout(apresEntree, 500);
     // La musique démarre au premier toucher sur la page (les téléphones l'exigent)
-    var premier = function(){ document.removeEventListener('pointerdown', premier, true); setTimeout(function(){ if(veutSon && musique.paused && $('jj').hidden) monter(); }, 50); };
+    var premier = function(){ document.removeEventListener('pointerdown', premier, true); setTimeout(function(){ if(veutSon && musique.paused && $('jj').hidden && $('pub').hidden) monter(); }, 50); };
     document.addEventListener('pointerdown', premier, true);
   }
 
