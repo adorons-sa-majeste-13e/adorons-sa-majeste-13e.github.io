@@ -1445,8 +1445,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Musique -----
   var veutSon = false, fondu = null;
-  // Fond sonore : les 2 chants PERFECT, l'un après l'autre, en boucle (à la place du son officiel)
-  var FOND = ['a/fond/perfect1.mp3?v=2', 'a/fond/perfect2.mp3?v=2'], fondI = 0;
+  // Fond sonore : les 2 chants PERFECT puis les 4 POWER, l'un après l'autre, en boucle (à la place du son officiel)
+  var FOND = ['a/fond/perfect1.mp3?v=2', 'a/fond/perfect2.mp3?v=2', 'a/fond/power1.mp3', 'a/fond/power2.mp3', 'a/fond/power3.mp3', 'a/fond/power4.mp3'], fondI = 0;
   musique.addEventListener('ended', function(){
     fondI = (fondI + 1) % FOND.length; musique.src = FOND[fondI];
     var p = musique.play(); if(p && p.catch) p.catch(function(){});
