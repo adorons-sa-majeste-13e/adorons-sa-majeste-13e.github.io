@@ -372,7 +372,10 @@ figure .e{font-size:.84rem;color:var(--ivoire-doux)}
 .pb-video video,.pb-video img{width:100%;height:100%;object-fit:cover;display:block}
 .pb-video .iv-play{cursor:pointer}
 .pb-video button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;padding:0}
-.pb-video.vertical{aspect-ratio:9/16;width:auto;height:min(64vh,680px);max-width:100%;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 2px rgba(248,227,161,.75),0 0 46px rgba(233,189,85,.35)}
+#pb-video.grand{gap:8px;padding-left:10px;padding-right:10px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#pb-video.grand h2{font-size:clamp(1.25rem,6vw,1.8rem)}
+#pb-video.grand #pb-sous,#pb-video.grand #pb-texte{display:none}
+.pb-video.vertical{aspect-ratio:9/16;width:auto;height:min(calc(100vh - 140px),calc((100vw - 20px)*16/9),900px);height:min(calc(100dvh - 140px),calc((100vw - 20px)*16/9),900px);max-width:100%;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 2px rgba(248,227,161,.75),0 0 46px rgba(233,189,85,.35)}
 .pb-video .pb-sonv{position:absolute;inset:auto auto 64px 50%;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:10px 18px;background:linear-gradient(90deg,#f8e3a1,#e9bd55);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .pb-liens[hidden],.pb-video .pb-sonv[hidden]{display:none}
 .pb-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
@@ -2124,8 +2127,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
   var ANNONCES_JOUR = [
-    // Jusqu'à nouvel ordre : l'interview du Rév. Dr KOUASSI Thomas, lancée d'office, la musique du site en fond sonore
-    {de:Date.UTC(2026, 11, 21, 0, 0), a:Date.UTC(2027, 0, 31, 0, 0), type:'video', auto:true, vertical:true, sur:'INTERVIEW · INVITÉ SPÉCIAL', titre:'Rév. Dr KOUASSI Thomas',
+    // Jusqu'à nouvel ordre : l'interview du Rév. Dr KOUASSI Thomas, lancée d'office ; la musique du site se tait pendant la vidéo et reprend après
+    {de:Date.UTC(2026, 11, 21, 0, 0), a:Date.UTC(2027, 0, 31, 0, 0), type:'video', auto:true, vertical:true, silence:true, sur:'INTERVIEW · INVITÉ SPÉCIAL', titre:'Rév. Dr KOUASSI Thomas',
      sous:'EPBOMI · Invité spécial de la 13e édition', src:'a/interview/kouassi.mp4?v=1', poster:'a/interview/kouassi.jpg',
      texte:"Écoutez son message pour ADORONS SA MAJESTÉ, du 20 au 26 décembre à l'Église MICASE."},
     {de:Date.UTC(2026, 11, 20, 0, 0), a:Date.UTC(2026, 11, 20, 12, 0), type:'video', sur:"L'ÉMISSION LE PARVIS · VLTV", titre:'LE PARVIS',
@@ -2145,7 +2148,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       $('pb-sur').textContent = a.sur; $('pb-titre').textContent = a.titre; $('pb-sous').textContent = a.sous; $('pb-texte').textContent = a.texte;
       $('pb-liens').hidden = !(a.yt || a.fb); if(a.yt) $('pb-yt').href = a.yt; if(a.fb) $('pb-fb').href = a.fb;
       $('pb-poster').src = a.poster; $('pb-lancer').hidden = false; $('pb-sonv').hidden = true;
-      document.querySelector('#pb-video .pb-video').classList.toggle('vertical', !!a.vertical);
+      document.querySelector('#pb-video .pb-video').classList.toggle('vertical', !!a.vertical); $('pb-video').classList.toggle('grand', !!a.vertical);
       var v = $('pb-vid'); v.src = a.src; v.poster = a.poster; v.controls = false; v.preload = a.auto ? 'auto' : 'none';
       if(a.auto) setTimeout(pubLancerAuto, 350);
     } else { pubI = 0; pubAffiche(); pubMusique(); }
@@ -2154,6 +2157,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   // L'extrait : un toucher le lance avec le son (la musique du site se coupe)
   // La musique du site continue, tout doucement, en fond sonore sous la vidéo
   function pubFond(){
+    // Annonce « silence » : la musique se tait complètement pendant la vidéo (elle reprendra après)
+    if(pubA && pubA.silence){ try{ veutSon = true; couper(); }catch(e){} return; }
     try{ clearInterval(fondu); veutSon = true; musique.volume = .12;
       // iPhone : le volume ne se règle pas (musique à fond) → on la coupe pendant la vidéo plutôt que de couvrir la voix
       if(musique.volume > .5) couper(); else { var pm = musique.play(); if(pm && pm.catch) pm.catch(function(){}); etat(true); } }catch(e){}
@@ -2183,7 +2188,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   $('pub').addEventListener('pointerdown', pubActiverSon);
   $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; $('pb-sonv').hidden = true; $('pb-vid').controls = false; try{ monterDepuis(); }catch(e){} });
   $('pb-vid').addEventListener('pause', function(){ try{ monterDepuis(); }catch(e){} });
-  $('pb-vid').addEventListener('play', function(){ try{ clearInterval(fondu); if(!musique.paused) musique.volume = .12; }catch(e){} });
+  $('pb-vid').addEventListener('play', function(){ try{ if(pubA && pubA.silence && !$('pb-vid').muted){ couper(); return; } clearInterval(fondu); if(!musique.paused) musique.volume = .12; }catch(e){} });
   // Après l'extrait, la musique remonte doucement à son volume normal
   function monterDepuis(){ if(musique.paused){ if(veutSon) monter(); return; } clearInterval(fondu); fondu = setInterval(function(){ musique.volume = Math.min(.85, musique.volume + .05); if(musique.volume >= .85) clearInterval(fondu); }, 120); }
   $('pb-suite1').addEventListener('click', pubFermer);
