@@ -1377,7 +1377,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   </ul>
   <div class="an-btns"><button class="btn dore" id="an-voir" type="button">Voir les nouveautés</button><button class="an-fermer" id="an-fermer" type="button">Plus tard</button></div>
 </div>
-<audio id="musique" src="a/musique.mp3" loop preload="none"></audio>
+<audio id="musique" src="a/fond/perfect1.mp3" preload="none"></audio>
 
 <script>
 (function(){
@@ -1436,6 +1436,12 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Musique -----
   var veutSon = false, fondu = null;
+  // Fond sonore : les 2 chants PERFECT, l'un après l'autre, en boucle (à la place du son officiel)
+  var FOND = ['a/fond/perfect1.mp3', 'a/fond/perfect2.mp3'], fondI = 0;
+  musique.addEventListener('ended', function(){
+    fondI = (fondI + 1) % FOND.length; musique.src = FOND[fondI];
+    var p = musique.play(); if(p && p.catch) p.catch(function(){});
+  });
   function monter(){
     clearInterval(fondu); musique.volume = 0;
     var p = musique.play(); if(p && p.catch) p.catch(function(){ etat(false); });
