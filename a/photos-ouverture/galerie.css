@@ -184,3 +184,37 @@ nav a.po-nav:hover{color:#2a1503;background:linear-gradient(180deg,#fff2c4,var(-
   .po-cine figure.on img,.po-scene img.diapo{animation:none}
   .po-voile{display:none}
 }
+
+/* ---------- Les journées : onglets en haut de la galerie ---------- */
+#po.sans-trans .po-voile i{transition:none}
+.po-jours{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;width:min(100% - 24px,760px);margin:2px auto 18px}
+.po-jours button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 12px 12px;border-radius:18px;cursor:pointer;
+  border:1px solid var(--trait);background:rgba(18,6,10,.6);color:var(--ivoire-doux);font:500 .74rem var(--texte);transition:background .3s,border-color .3s,transform .3s,box-shadow .3s}
+.po-jours button small{font:700 .62rem var(--texte);letter-spacing:.22em;text-transform:uppercase;color:var(--or)}
+.po-jours button b{font:800 clamp(.92rem,3.6vw,1.2rem) var(--titre);letter-spacing:.06em;color:var(--ivoire)}
+.po-jours button span{line-height:1.3;text-align:center;max-width:100%}
+.po-jours button:hover{transform:translateY(-2px);border-color:var(--or)}
+.po-jours button.on{background:linear-gradient(180deg,rgba(233,189,85,.26),rgba(233,189,85,.08));border-color:var(--or);box-shadow:0 10px 30px rgba(233,189,85,.18),inset 0 0 0 1px rgba(233,189,85,.35)}
+.po-jours button.on b{color:var(--or-clair)}
+.po-jours button:not(.on){animation:po-appel 2.6s ease-in-out 3s infinite}
+@keyframes po-appel{0%,100%{box-shadow:0 0 0 0 rgba(233,189,85,0)}50%{box-shadow:0 0 0 4px rgba(233,189,85,.22)}}
+.po-jours-mini{display:inline-flex;gap:4px;padding:3px;border-radius:999px;border:1px solid var(--trait);background:rgba(18,6,10,.75);max-width:100%}
+.po-jours-mini button{border:0;border-radius:999px;padding:7px 12px;background:transparent;color:var(--ivoire-doux);font:700 .74rem var(--texte);letter-spacing:.04em;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.po-jours-mini button.on{background:linear-gradient(180deg,var(--or-clair),var(--or));color:#2a1503}
+#po:not(.defile) .po-barre-titre{pointer-events:none}
+@media (max-width:520px){
+  #po.defile .po-barre .po-retour{padding:10px}
+  #po.defile .po-barre .po-retour span{display:none}
+  .po-jours-mini button{padding:7px 9px;font-size:.7rem}
+}
+/* « Revoir aussi » en bas de la page */
+.po-autres{display:flex;flex-direction:column;gap:12px;width:min(100% - 24px,760px);margin:4px auto 30px}
+.po-autre{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:18px;border:1px solid var(--or);background:linear-gradient(90deg,rgba(233,189,85,.16),rgba(18,6,10,.6));color:var(--ivoire);text-align:left;cursor:pointer;transition:transform .3s,background .3s}
+.po-autre:hover{transform:translateY(-2px);background:linear-gradient(90deg,rgba(233,189,85,.26),rgba(18,6,10,.6))}
+.po-autre img{width:74px;height:74px;border-radius:12px;object-fit:cover;flex:none}
+.po-autre span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.po-autre small{font:700 .64rem var(--texte);letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+.po-autre b{font:800 1.1rem var(--titre);color:var(--or-clair);letter-spacing:.05em}
+.po-autre em{font-style:normal;font-size:.78rem;color:var(--ivoire-doux)}
+.po-autre svg{width:22px;height:22px;color:var(--or);flex:none}
+@media (prefers-reduced-motion:reduce){.po-jours button:not(.on){animation:none}}
