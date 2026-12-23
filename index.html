@@ -165,10 +165,21 @@ nav a:hover{color:var(--or-clair);background:rgba(233,189,85,.1)}
   #menu-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--or);background:var(--or);color:#2a1503;font:700 .86rem var(--texte);cursor:pointer;flex:none}
   #menu-btn svg{width:18px;height:18px}
   #menu-btn[aria-expanded="true"]{background:transparent;color:var(--or-clair)}
-  #menu-pan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--trait)}
+  /* Menu : tiroir qui glisse depuis la droite, par-dessus le site */
+  #menu-voile{position:fixed;inset:0;z-index:58;background:rgba(4,8,32,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:mpfondu .25s ease}
+  #menu-voile[hidden]{display:none}
+  #menu-pan{position:fixed;top:0;right:0;bottom:0;z-index:59;width:min(86vw,320px);display:flex;flex-direction:column;gap:2px;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 16px;background:linear-gradient(180deg,#0b1a5c,#060c2c);border-left:1px solid rgba(233,189,85,.4);box-shadow:-20px 0 40px rgba(0,0,0,.6);animation:mpentre .3s cubic-bezier(.2,.9,.3,1)}
   #menu-pan[hidden]{display:none !important}
-  #menu-pan a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 14px;border-radius:6px;border:1px solid var(--trait);background:rgba(255,255,255,.05);color:var(--ivoire);font-size:.92rem;font-weight:500}
-  #menu-pan a::after{content:"›";color:var(--or);font-size:1.2rem;line-height:1}
+  @keyframes mpentre{from{transform:translateX(100%)}to{transform:none}}
+  @keyframes mpfondu{from{opacity:0}to{opacity:1}}
+  .mp-tete{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .mp-tete b{font:800 1rem var(--titre);letter-spacing:.06em;color:var(--or-clair)}
+  #menu-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1rem;cursor:pointer}
+  .mp-sec{margin:12px 0 2px;font:800 .64rem var(--texte);letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+  #menu-pan a{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:10px;color:var(--ivoire);font-size:.95rem;font-weight:500;text-decoration:none}
+  #menu-pan a i{font-style:normal;width:24px;text-align:center;flex:none}
+  #menu-pan a:active,#menu-pan a:hover{background:rgba(233,189,85,.14);color:var(--or-clair)}
+  #menu-pan a.mp-direct{background:rgba(216,31,44,.25);color:#fff;font-weight:700}
 }
 
 /* ---------- Héros ---------- */
@@ -933,23 +944,29 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span>Menu</span></button>
   </div>
-  <div id="menu-pan" hidden>
-    <a href="#photos-ouverture" data-po>📸 Photos Journée 3</a>
-    <a href="#photos-j1" data-po="j1">📸 Photos Journée 1 · Ouverture</a>
-    <a href="#mot">Mot du fondateur</a>
-    <a href="#programme">Programme</a>
-    <a href="#tabernacle">Le Tabernacle</a>
-    <a href="#orateurs">Orateurs</a>
-    <a href="#spot">Le spot</a>
-    <a href="#lieu">Localisation</a>
-    <a href="#presence">Ma présence</a>
-    <a href="#carte">Ma carte</a>
-    <a href="#galerie">Galerie</a>
-    <a href="#contacts">Contacts &amp; réseaux</a>
-    <a href="#pass" class="pass-ouvrir">🎫 Mon pass</a>
-    <a href="#civilite" class="civ-ouvrir">Changer de civilité</a>
-  </div>
 </nav>
+<div id="menu-voile" hidden></div>
+<aside id="menu-pan" hidden aria-label="Menu">
+  <div class="mp-tete"><b>Menu</b><button type="button" id="menu-x" aria-label="Fermer le menu">✕</button></div>
+  <p class="mp-sec">En ce moment</p>
+  <a href="#accueil"><i>🔴</i>Le direct</a>
+  <a href="#photos-ouverture" data-po><i>📸</i>Les photos · Journées 1, 2 et 3</a>
+  <p class="mp-sec">L'événement</p>
+  <a href="#programme"><i>📅</i>Programme</a>
+  <a href="#orateurs"><i>🎤</i>Orateurs</a>
+  <a href="#tabernacle"><i>⛺</i>Le Tabernacle</a>
+  <a href="#mot"><i>✉️</i>Mot du fondateur</a>
+  <a href="#spot"><i>🎬</i>Le spot</a>
+  <a href="#galerie"><i>🖼️</i>Galerie</a>
+  <p class="mp-sec">Moi</p>
+  <a href="#presence"><i>✅</i>Ma présence</a>
+  <a href="#pass" class="pass-ouvrir"><i>🎫</i>Mon pass</a>
+  <a href="#carte"><i>💌</i>Ma carte</a>
+  <a href="#civilite" class="civ-ouvrir"><i>👤</i>Changer de civilité</a>
+  <p class="mp-sec">Pratique</p>
+  <a href="#lieu"><i>📍</i>Localisation</a>
+  <a href="#contacts"><i>📞</i>Contacts &amp; réseaux</a>
+</aside>
 
 <!-- ============ Héros ============ -->
 <header class="heros" id="accueil">
@@ -2345,8 +2362,16 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Menu téléphone -----
   var mb = $('menu-btn'), mp = $('menu-pan');
-  function fermerMenu(){ mp.hidden = true; mb.setAttribute('aria-expanded', 'false'); mb.querySelector('span').textContent = 'Menu'; }
-  mb.addEventListener('click', function(){ var o = mp.hidden; mp.hidden = !o; mb.setAttribute('aria-expanded', o ? 'true' : 'false'); mb.querySelector('span').textContent = o ? 'Fermer' : 'Menu'; });
+  var mv = $('menu-voile');
+  function fermerMenu(){ mp.hidden = true; mv.hidden = true; mb.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; }
+  function ouvrirMenu(){
+    mp.hidden = false; mv.hidden = false; mb.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden';
+    // Pendant un direct, « Le direct » est mis en avant
+    var d = $('direct'), enD = d && !d.hidden && d.classList.contains('live'); mp.querySelector('a[href="#accueil"]').classList.toggle('mp-direct', !!enD);
+  }
+  mb.addEventListener('click', function(){ if(mp.hidden) ouvrirMenu(); else fermerMenu(); });
+  mv.addEventListener('click', fermerMenu); $('menu-x').addEventListener('click', fermerMenu);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !mp.hidden) fermerMenu(); });
   mp.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', fermerMenu); });
 
   // ----- Rubriques -----
