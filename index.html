@@ -177,7 +177,8 @@ nav a:hover{color:var(--or-clair);background:rgba(233,189,85,.1)}
   #menu-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1rem;cursor:pointer}
   .mp-sec{margin:12px 0 2px;font:800 .64rem var(--texte);letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
   #menu-pan a{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:10px;color:var(--ivoire);font-size:.95rem;font-weight:500;text-decoration:none}
-  #menu-pan a i{font-style:normal;width:24px;text-align:center;flex:none}
+  #menu-pan a svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--or);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  #menu-pan a.mp-direct svg{stroke:#ff5a5f;color:#ff5a5f}
   #menu-pan a:active,#menu-pan a:hover{background:rgba(233,189,85,.14);color:var(--or-clair)}
   #menu-pan a.mp-direct{background:rgba(216,31,44,.25);color:#fff;font-weight:700}
 }
@@ -949,23 +950,23 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <aside id="menu-pan" hidden aria-label="Menu">
   <div class="mp-tete"><b>Menu</b><button type="button" id="menu-x" aria-label="Fermer le menu">✕</button></div>
   <p class="mp-sec">En ce moment</p>
-  <a href="#accueil"><i>🔴</i>Le direct</a>
-  <a href="#photos-ouverture" data-po><i>📸</i>Les photos · Journées 1, 2 et 3</a>
+  <a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>Le direct</a>
+  <a href="#photos-ouverture" data-po><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Les photos · Journées 1, 2 et 3</a>
   <p class="mp-sec">L'événement</p>
-  <a href="#programme"><i>📅</i>Programme</a>
-  <a href="#orateurs"><i>🎤</i>Orateurs</a>
-  <a href="#tabernacle"><i>⛺</i>Le Tabernacle</a>
-  <a href="#mot"><i>✉️</i>Mot du fondateur</a>
-  <a href="#spot"><i>🎬</i>Le spot</a>
-  <a href="#galerie"><i>🖼️</i>Galerie</a>
+  <a href="#programme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Programme</a>
+  <a href="#orateurs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>Orateurs</a>
+  <a href="#tabernacle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V10l7-5 7 5v10M10 20v-6h4v6"/></svg>Le Tabernacle</a>
+  <a href="#mot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg>Mot du fondateur</a>
+  <a href="#spot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>Le spot</a>
+  <a href="#galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>Galerie</a>
   <p class="mp-sec">Moi</p>
-  <a href="#presence"><i>✅</i>Ma présence</a>
-  <a href="#pass" class="pass-ouvrir"><i>🎫</i>Mon pass</a>
-  <a href="#carte"><i>💌</i>Ma carte</a>
-  <a href="#civilite" class="civ-ouvrir"><i>👤</i>Changer de civilité</a>
+  <a href="#presence"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg>Ma présence</a>
+  <a href="#pass" class="pass-ouvrir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3.4h-17v-3.4a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v10" stroke-dasharray="1.6 1.8"/></svg>Mon pass</a>
+  <a href="#carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>Ma carte</a>
+  <a href="#civilite" class="civ-ouvrir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Changer de civilité</a>
   <p class="mp-sec">Pratique</p>
-  <a href="#lieu"><i>📍</i>Localisation</a>
-  <a href="#contacts"><i>📞</i>Contacts &amp; réseaux</a>
+  <a href="#lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Localisation</a>
+  <a href="#contacts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Contacts &amp; réseaux</a>
 </aside>
 
 <!-- ============ Héros ============ -->
@@ -2160,6 +2161,10 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
   var ANNONCES_JOUR = [
+    // Du 24/12 au samedi 26/12 13h : la Chantre Sandrine DROUBLY, lancée d'office ; la musique du site se tait pendant la vidéo et reprend après
+    {de:Date.UTC(2026, 11, 23, 23, 0), a:Date.UTC(2026, 11, 26, 13, 0), type:'video', auto:true, vertical:true, silence:true, sur:'SAMEDI 26 DÉCEMBRE · CLÔTURE', titre:'Chantre Sandrine DROUBLY',
+     sous:'Avec nous pour la clôture, samedi 26 décembre dès 9h', src:'a/pub/sandrine-droubly.mp4?v=1', poster:'a/pub/sandrine-droubly.jpg',
+     texte:"Écoutez son message pour ADORONS SA MAJESTÉ, samedi 26 décembre à l'Église MICASE."},
     // Retirée le 22/12 à minuit (ordre du responsable) : l'interview du Rév. Dr KOUASSI Thomas, lancée d'office ; la musique du site se tait pendant la vidéo et reprend après
     {de:Date.UTC(2026, 11, 21, 0, 0), a:Date.UTC(2026, 11, 22, 0, 0), type:'video', auto:true, vertical:true, silence:true, sur:'INTERVIEW · INVITÉ SPÉCIAL', titre:'Rév. Dr KOUASSI Thomas',
      sous:'EPBOMI · Invité spécial de la 13e édition', src:'a/interview/kouassi.mp4?v=1', poster:'a/interview/kouassi.jpg',
