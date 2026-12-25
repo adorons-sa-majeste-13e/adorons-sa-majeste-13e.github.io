@@ -5,10 +5,10 @@
   'use strict';
   // Pour ajouter une prédication : ajouter une ligne ici (et mettre à jour le nombre dans le bandeau d'index.html).
   var LISTE = [
-    {yt: 'KMVSCqNRSWc', img: 'a/kouassi.jpg', jour: 'Jour 1 · Dim. 20 déc.', titre: 'Résumé complet de la prédication du 20', qui: 'Rév. Dr KOUASSI Thomas'},
-    {yt: 'Jmeo0UAtBH4', img: 'a/brou.jpg', jour: 'Jour 2 · Lun. 21 déc.', titre: 'Lavons-nous et entrons dans Sa présence', qui: 'Rév. Apôtre BROU François'},
-    {yt: 'g4cNbxgd34s', img: 'a/ngoran.jpg', jour: 'Jour 3 · Mar. 22 déc.', titre: "Le bois d'acacia", qui: "Pasteur Paul-Gérard N'GORAN"},
-    {yt: 'HKJQbpaqbI8', img: 'a/dja.jpg', jour: 'Jour 4 · Mer. 23 déc.', titre: 'Tu es un tabernacle vivant', qui: 'Rév. Pasteur DJA Serges'}
+    {yt: 'KMVSCqNRSWc', img: 'a/predications/KMVSCqNRSWc.jpg', jour: 'Jour 1 · Dim. 20 déc.', titre: "Le Tabernacle et l'adoration de Dieu", qui: 'Rév. Dr KOUASSI Thomas'},
+    {yt: 'Jmeo0UAtBH4', img: 'a/predications/Jmeo0UAtBH4.jpg', jour: 'Jour 2 · Lun. 21 déc.', titre: 'Lavons-nous et entrons dans Sa présence', qui: 'Rév. Apôtre BROU François'},
+    {yt: 'g4cNbxgd34s', img: 'a/predications/g4cNbxgd34s.jpg', jour: 'Jour 3 · Mar. 22 déc.', titre: "Le bois d'acacia", qui: "Pasteur Paul-Gérard N'GORAN"},
+    {yt: 'HKJQbpaqbI8', img: 'a/predications/HKJQbpaqbI8.jpg', jour: 'Jour 4 · Mer. 23 déc.', titre: 'Tu es un tabernacle vivant', qui: 'Rév. Pasteur DJA Serges'}
   ];
   var FL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var pr = null, ouverte = false, avant = null, aReprendre = false;
@@ -23,7 +23,7 @@
         '<h2>Le résumé de toutes les prédications</h2><p>Touchez une prédication pour la suivre sur YouTube.</p></div>' +
       '<div class="pr-liste">' + LISTE.map(function(p, i){
         return '<a class="pr-carte" style="--i:' + i + '" href="https://youtu.be/' + p.yt + '" target="_blank" rel="noopener">' +
-          '<img src="' + p.img + '" alt=""><span class="pr-txt"><small>' + p.jour + '</small><b>' + p.titre + '</b><em>' + p.qui + '</em>' +
+          '<img src="' + p.img + '" alt="" width="1280" height="720"><span class="pr-txt"><small>' + p.jour + '</small><b>' + p.titre + '</b><em>' + p.qui + '</em>' +
           '<span class="pr-yt">▶ Suivre sur YouTube</span></span></a>';
       }).join('') + '</div>' +
       '<div class="pr-pied"><button class="btn dore" type="button" data-pr-retour>' + FL + ' Retour au site</button></div>';
