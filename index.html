@@ -767,6 +767,20 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   font:600 .82rem var(--texte);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .barres{display:flex;align-items:flex-end;gap:3px;height:18px}
 .barres i{width:3px;background:var(--or);border-radius:2px;height:5px}
+/* Petit bouton « C'est le témoignage » : dit ce qu'on entend dans la boucle et propose la vidéo intégrale */
+#temo{position:fixed;z-index:20;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#son[hidden]~#temo{display:none}
+#temo-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:1px solid var(--or);border-radius:999px;background:rgba(26,8,12,.92);color:#fff;font:700 .8rem/1.2 var(--texte);text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#temo-btn .ti{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#f8e3a1,#e9bd55);color:#0b1640;font-size:.72rem;padding-left:2px}
+#temo-btn small{display:block;font-weight:500;font-size:.68rem;color:var(--or-clair)}
+#temo-pan{position:absolute;left:0;bottom:calc(100% + 10px);width:min(300px,calc(100vw - 24px));padding:16px;border:1px solid var(--or);border-radius:14px;background:linear-gradient(180deg,#0b1a5c,#060c2c);color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.7);text-align:center}
+#temo-pan[hidden]{display:none}
+#temo-pan b{display:block;font:700 1.15rem/1.25 var(--titre);color:var(--or-clair)}
+#temo-pan p{margin:6px 0 12px;font:500 .88rem/1.4 var(--texte);color:#dfe6ff}
+#temo-pan .pb-liens a{flex:1 1 100%}
+#son:not(.joue)~#temo small{display:none}
+/* Téléphone : au-dessus du bouton de la musique, pour ne pas le toucher */
+@media (max-width:600px){#temo{left:auto;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(66px + env(safe-area-inset-bottom,0px))}#temo-pan{left:auto;right:0;width:min(300px,calc(100vw - 32px))}}
 #son.joue .barres i{animation:eq 1s ease-in-out infinite}
 #son.joue .barres i:nth-child(2){animation-delay:-.3s}
 #son.joue .barres i:nth-child(3){animation-delay:-.6s}
@@ -1339,6 +1353,11 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 </footer>
 
 <button id="son" type="button" aria-pressed="false" hidden><span class="barres"><i></i><i></i><i></i><i></i></span><span id="son-txt">Musique</span></button>
+<div id="temo">
+  <div id="temo-pan" role="dialog" aria-label="Regarder le témoignage du couple TADJO" hidden><b>Le couple TADJO</b><p>« Mon mari est mort ici, Jésus l'a ressuscité »<br>Regardez la vidéo intégrale :</p>
+    <div class="pb-liens"><a class="yt" href="https://youtu.be/Rw7PRz4_eT4" target="_blank" rel="noopener">▶ Regarder sur YouTube</a><a class="fb" href="https://www.facebook.com/share/v/1M64bRxvj5/" target="_blank" rel="noopener">f Regarder sur Facebook</a></div></div>
+  <button id="temo-btn" type="button" aria-expanded="false" aria-controls="temo-pan"><span class="ti">▶</span><span><small>Vous écoutez</small>C'est le témoignage</span></button>
+</div>
 <div id="jj" role="dialog" aria-modal="true" aria-labelledby="jj-titre" hidden>
   <button class="jj-x" id="jj-x" type="button" aria-label="Fermer">×</button>
   <div class="jj-etape" id="jj-7" hidden>
@@ -1496,6 +1515,21 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   function couper(){ clearInterval(fondu); musique.pause(); etat(false); }
   function etat(on){ son.classList.toggle('joue', on); son.setAttribute('aria-pressed', on); $('son-txt').textContent = on ? 'Couper la musique' : 'Activer la musique'; }
   son.addEventListener('click', function(){ if(musique.paused){ veutSon = true; if(!video.paused) video.pause(); monter(); } else { veutSon = false; couper(); } });
+  // Petit bouton « C'est le témoignage » (à retirer ou à renommer si la boucle FOND change)
+  function temoOuvrir(o){ $('temo-pan').hidden = !o; $('temo-btn').setAttribute('aria-expanded', o); }
+  $('temo-btn').addEventListener('click', function(){ temoOuvrir($('temo-pan').hidden); });
+  document.addEventListener('click', function(e){ if(!e.target.closest('#temo')) temoOuvrir(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') temoOuvrir(false); });
+  // Départ vers la vidéo intégrale : la boucle se tait, puis reprend au retour sur le site si elle jouait
+  $('temo-pan').addEventListener('click', function(e){
+    if(!e.target.closest('a')) return;
+    temoOuvrir(false); if(musique.paused) return;
+    couper();
+    document.addEventListener('visibilitychange', function retour(){
+      if(document.hidden) return;
+      document.removeEventListener('visibilitychange', retour); if(veutSon && musique.paused) monter();
+    });
+  });
   video.addEventListener('play', function(){ if(!musique.paused) couper(); });
   video.addEventListener('pause', function(){ if(veutSon) monter(); });
   video.addEventListener('ended', function(){ if(veutSon) monter(); });
