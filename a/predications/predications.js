@@ -6,7 +6,7 @@
   // Pour ajouter une prédication : ajouter une ligne ici (et mettre à jour le nombre dans le bandeau d'index.html).
   var LISTE = [
     {yt: 'KMVSCqNRSWc', img: 'a/kouassi.jpg', jour: 'Jour 1 · Dim. 20 déc.', titre: 'Résumé complet de la prédication du 20', qui: 'Rév. Dr KOUASSI Thomas'},
-    {yt: 'Jmeo0UAtBH4', img: 'a/brou.jpg', jour: 'Résumé de la prédication', titre: 'Lavons-nous et entrons dans Sa présence', qui: 'Rév. Apôtre BROU François'},
+    {yt: 'Jmeo0UAtBH4', img: 'a/brou.jpg', jour: 'Jour 2 · Lun. 21 déc.', titre: 'Lavons-nous et entrons dans Sa présence', qui: 'Rév. Apôtre BROU François'},
     {yt: 'g4cNbxgd34s', img: 'a/ngoran.jpg', jour: 'Jour 3 · Mar. 22 déc.', titre: "Le bois d'acacia", qui: "Pasteur Paul-Gérard N'GORAN"},
     {yt: 'HKJQbpaqbI8', img: 'a/dja.jpg', jour: 'Jour 4 · Mer. 23 déc.', titre: 'Tu es un tabernacle vivant', qui: 'Rév. Pasteur DJA Serges'}
   ];
