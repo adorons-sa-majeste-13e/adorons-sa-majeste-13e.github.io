@@ -2179,7 +2179,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
   var ANNONCES_JOUR = [
     // Depuis le 25/12, jusqu'à nouvel ordre : extrait du témoignage du couple TADJO, lancé d'office, avec les liens vers la vidéo intégrale.
-    // Passe avant la Chantre Sandrine DROUBLY (ci-dessous) : retirer ce bloc suffit pour la faire revenir.
+    // Quand plusieurs annonces sont actives, elles s'enchaînent dans l'ordre de cette liste (ici : le témoignage, puis la Chantre).
     {de:Date.UTC(2026, 11, 25, 0, 0), a:Date.UTC(2027, 11, 31, 0, 0), type:'video', auto:true, large:true, silence:true, sur:'TÉMOIGNAGE · 10 ANS APRÈS', titre:'Le couple TADJO',
      sous:"« Mon mari est mort ici, Jésus l'a ressuscité »", src:'a/temoignage/couple-tadjo.mp4?v=1', poster:'a/temoignage/couple-tadjo.jpg',
      texte:'Ceci est un extrait. Regardez la vidéo intégrale :',
@@ -2198,22 +2198,29 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
      yt:'https://youtu.be/maNakic1-9o', fb:'https://www.facebook.com/share/v/19Wb1isxz9/'},
     {de:Date.UTC(2026, 11, 20, 12, 0), a:Date.UTC(2026, 11, 21, 0, 0), type:'affiches', imgs:['a/ouverture/programme.jpg', 'a/ouverture/ceremonie.jpg']}
   ];
-  var pubSuite = null, pubI = 0, pubA = null;
-  function annonceDuJour(){ var t = Date.now(); for(var i = 0; i < ANNONCES_JOUR.length; i++){ var a = ANNONCES_JOUR[i]; if(t >= a.de && t < a.a) return a; } return null; }
-  function pubFermer(){ var v = $('pb-vid'); try{ v.pause(); }catch(e){} $('pub').hidden = true; document.documentElement.style.overflow = ''; var s = pubSuite; pubSuite = null; if(veutSon && musique.paused) monter(); if(s) setTimeout(s, 300); }
+  var pubSuite = null, pubI = 0, pubA = null, pubFile = [], pubMinuteur = null;
+  function annoncesDuJour(){ var t = Date.now(); return ANNONCES_JOUR.filter(function(a){ return t >= a.de && t < a.a; }); }
+  // Annonce suivante s'il en reste une, sinon on entre sur le site
+  function pubSuivante(){ clearTimeout(pubMinuteur); if(pubFile.length) pubMontrer(pubFile.shift()); else pubFermer(); }
+  function pubFermer(){ clearTimeout(pubMinuteur); var v = $('pb-vid'); try{ v.pause(); }catch(e){} $('pub').hidden = true; document.documentElement.style.overflow = ''; var s = pubSuite; pubSuite = null; if(veutSon && musique.paused) monter(); if(s) setTimeout(s, 300); }
   function ouvrirAnnonceJour(suite){
-    var a = annonceDuJour(); if(!a) return false;
-    pubA = a; pubSuite = suite; $('pub').hidden = false; document.documentElement.style.overflow = 'hidden';
+    pubFile = annoncesDuJour(); if(!pubFile.length) return false;
+    pubSuite = suite; $('pub').hidden = false; document.documentElement.style.overflow = 'hidden';
+    pubMontrer(pubFile.shift());
+    return true;
+  }
+  function pubMontrer(a){
+    pubA = a;
     $('pb-video').hidden = a.type !== 'video'; $('pb-affiches').hidden = a.type !== 'affiches';
     if(a.type === 'video'){
       $('pb-sur').textContent = a.sur; $('pb-titre').textContent = a.titre; $('pb-sous').textContent = a.sous; $('pb-texte').textContent = a.texte;
+      $('pb-suite1').textContent = pubFile.length ? 'Suite : ' + pubFile[0].titre + ' ›' : 'Continuer vers le site ›'; $('pb-video').scrollTop = 0;
       $('pb-liens').hidden = !(a.yt || a.fb); if(a.yt) $('pb-yt').href = a.yt; if(a.fb) $('pb-fb').href = a.fb;
       $('pb-poster').src = a.poster; $('pb-lancer').hidden = false; $('pb-sonv').hidden = true;
       document.querySelector('#pb-video .pb-video').classList.toggle('vertical', !!a.vertical); $('pb-video').classList.toggle('grand', !!a.vertical); $('pb-video').classList.toggle('large', !!a.large);
       var v = $('pb-vid'); v.src = a.src; v.poster = a.poster; v.controls = false; v.preload = a.auto ? 'auto' : 'none';
       if(a.auto) setTimeout(pubLancerAuto, 350);
     } else { pubI = 0; pubAffiche(); pubMusique(); }
-    return true;
   }
   // L'extrait : un toucher le lance avec le son (la musique du site se coupe)
   // La musique du site continue, tout doucement, en fond sonore sous la vidéo
@@ -2247,16 +2254,20 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   $('pb-sonv').addEventListener('click', function(e){ e.stopPropagation(); pubActiverSon(); });
   $('pub').addEventListener('pointerdown', pubActiverSon);
-  $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; $('pb-sonv').hidden = true; $('pb-vid').controls = false; try{ monterDepuis(); }catch(e){} });
-  $('pb-vid').addEventListener('pause', function(){ try{ monterDepuis(); }catch(e){} });
-  $('pb-vid').addEventListener('play', function(){ try{ if(pubA && pubA.silence && !$('pb-vid').muted){ couper(); return; } clearInterval(fondu); if(!musique.paused) musique.volume = .12; }catch(e){} });
+  $('pb-vid').addEventListener('ended', function(){ $('pb-lancer').hidden = false; $('pb-sonv').hidden = true; $('pb-vid').controls = false;
+    // Une autre vidéo suit : la musique attend, les liens restent visibles quelques secondes, puis on enchaîne
+    if(pubFile.length){ clearTimeout(pubMinuteur); pubMinuteur = setTimeout(pubSuivante, 7000); return; }
+    try{ monterDepuis(); }catch(e){} });
+  $('pb-vid').addEventListener('pause', function(){ if($('pb-vid').ended && pubFile.length) return; try{ monterDepuis(); }catch(e){} });
+  $('pb-vid').addEventListener('play', function(){ clearTimeout(pubMinuteur); try{ if(pubA && pubA.silence && !$('pb-vid').muted){ couper(); return; } clearInterval(fondu); if(!musique.paused) musique.volume = .12; }catch(e){} });
   // Après l'extrait, la musique remonte doucement à son volume normal
   function monterDepuis(){ if(musique.paused){ if(veutSon) monter(); return; } clearInterval(fondu); fondu = setInterval(function(){ musique.volume = Math.min(.85, musique.volume + .05); if(musique.volume >= .85) clearInterval(fondu); }, 120); }
-  $('pb-suite1').addEventListener('click', pubFermer);
+  $('pb-suite1').addEventListener('click', pubSuivante);
   // Départ vers YouTube ou Facebook : l'extrait s'arrête et la musique du site ne repart pas par-dessus la vidéo intégrale
   // (elle reprend quand la personne revient et continue vers le site)
   $('pb-liens').addEventListener('click', function(e){
     if(!e.target.closest('a')) return;
+    clearTimeout(pubMinuteur);
     var v = $('pb-vid'), voulu = veutSon; veutSon = false;
     try{ v.pause(); couper(); }catch(x){}
     setTimeout(function(){ veutSon = voulu; }, 400);
@@ -2274,7 +2285,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   function pubToucher(){ if(musique.paused){ veutSon = true; try{ musique.play(); monter(); }catch(e){} } $('pb-son').hidden = true; }
   $('pb-son').addEventListener('click', pubToucher);
   $('pb-img').addEventListener('click', function(){ pubToucher(); if(pubI < pubA.imgs.length - 1){ pubI++; pubAffiche(); } });
-  $('pb-suivant').addEventListener('click', function(){ pubToucher(); if(pubI < pubA.imgs.length - 1){ pubI++; pubAffiche(); } else pubFermer(); });
+  $('pb-suivant').addEventListener('click', function(){ pubToucher(); if(pubI < pubA.imgs.length - 1){ pubI++; pubAffiche(); } else pubSuivante(); });
 
   // ----- Invitation vidéo d'un orateur (avant la surprise du jour), puis partage de la vidéo avec le lien -----
   var INVITATIONS = {
