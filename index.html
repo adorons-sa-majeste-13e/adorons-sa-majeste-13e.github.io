@@ -394,6 +394,13 @@ figure .e{font-size:.84rem;color:var(--ivoire-doux)}
 .pb-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
 .pb-liens a{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:12px;color:#fff;font:800 .95rem var(--texte);text-decoration:none}
 .pb-liens .yt{background:#c4161c}.pb-liens .fb{background:#1663d6}
+/* Vidéo en largeur : bord à bord sur téléphone, grande sur ordinateur */
+#pb-video.large{width:min(100%,900px,calc((100vh - 330px)*16/9));min-width:min(100%,340px)}
+#pb-video.large #pb-sous{font:700 1.08rem/1.35 var(--texte);color:#fff}
+#pb-video.large #pb-texte{font-weight:700;color:#f8e3a1}
+#pb-video.large .pb-liens{max-width:520px}
+#pb-video.large .pb-liens a{padding:16px 14px;white-space:nowrap}
+@media (max-width:600px){#pb-video.large{width:100%}#pb-video.large{gap:10px}#pb-video.large #pb-sur{font-size:.72rem;letter-spacing:.2em}#pb-video.large #pb-sous{font-size:1rem}#pb-video.large #pb-texte{font-size:.86rem}#pb-video.large .pb-liens a{flex:1 1 100%;padding:13px 14px}#pb-video.large .pb-video{width:calc(100% + 36px);margin:0 -18px;border-radius:0;flex:none}}
 #pb-aff{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
 #pb-img{width:100%;max-height:calc(100vh - 170px);object-fit:contain;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.6);animation:dentre .5s both;cursor:pointer}
 .pb-points{display:flex;gap:8px}.pb-points i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}.pb-points i.on{background:var(--or)}
@@ -2161,6 +2168,12 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
   var ANNONCES_JOUR = [
+    // Depuis le 25/12, jusqu'à nouvel ordre : extrait du témoignage du couple TADJO, lancé d'office, avec les liens vers la vidéo intégrale.
+    // Passe avant la Chantre Sandrine DROUBLY (ci-dessous) : retirer ce bloc suffit pour la faire revenir.
+    {de:Date.UTC(2026, 11, 25, 0, 0), a:Date.UTC(2027, 11, 31, 0, 0), type:'video', auto:true, large:true, silence:true, sur:'TÉMOIGNAGE · 10 ANS APRÈS', titre:'Le couple TADJO',
+     sous:"« Mon mari est mort ici, Jésus l'a ressuscité »", src:'a/temoignage/couple-tadjo.mp4?v=1', poster:'a/temoignage/couple-tadjo.jpg',
+     texte:'Ceci est un extrait. Regardez la vidéo intégrale :',
+     yt:'https://youtu.be/Rw7PRz4_eT4', fb:'https://www.facebook.com/share/v/1M64bRxvj5/'},
     // Du 24/12 au samedi 26/12 13h : la Chantre Sandrine DROUBLY, lancée d'office ; la musique du site se tait pendant la vidéo et reprend après
     {de:Date.UTC(2026, 11, 23, 23, 0), a:Date.UTC(2026, 11, 26, 13, 0), type:'video', auto:true, vertical:true, silence:true, sur:'SAMEDI 26 DÉCEMBRE · CLÔTURE', titre:'Chantre Sandrine DROUBLY',
      sous:'Avec nous pour la clôture, samedi 26 décembre dès 9h', src:'a/pub/sandrine-droubly.mp4?v=1', poster:'a/pub/sandrine-droubly.jpg',
@@ -2177,7 +2190,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   ];
   var pubSuite = null, pubI = 0, pubA = null;
   function annonceDuJour(){ var t = Date.now(); for(var i = 0; i < ANNONCES_JOUR.length; i++){ var a = ANNONCES_JOUR[i]; if(t >= a.de && t < a.a) return a; } return null; }
-  function pubFermer(){ var v = $('pb-vid'); try{ v.pause(); }catch(e){} $('pub').hidden = true; document.documentElement.style.overflow = ''; var s = pubSuite; pubSuite = null; if(s) setTimeout(s, 300); }
+  function pubFermer(){ var v = $('pb-vid'); try{ v.pause(); }catch(e){} $('pub').hidden = true; document.documentElement.style.overflow = ''; var s = pubSuite; pubSuite = null; if(veutSon && musique.paused) monter(); if(s) setTimeout(s, 300); }
   function ouvrirAnnonceJour(suite){
     var a = annonceDuJour(); if(!a) return false;
     pubA = a; pubSuite = suite; $('pub').hidden = false; document.documentElement.style.overflow = 'hidden';
@@ -2186,7 +2199,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       $('pb-sur').textContent = a.sur; $('pb-titre').textContent = a.titre; $('pb-sous').textContent = a.sous; $('pb-texte').textContent = a.texte;
       $('pb-liens').hidden = !(a.yt || a.fb); if(a.yt) $('pb-yt').href = a.yt; if(a.fb) $('pb-fb').href = a.fb;
       $('pb-poster').src = a.poster; $('pb-lancer').hidden = false; $('pb-sonv').hidden = true;
-      document.querySelector('#pb-video .pb-video').classList.toggle('vertical', !!a.vertical); $('pb-video').classList.toggle('grand', !!a.vertical);
+      document.querySelector('#pb-video .pb-video').classList.toggle('vertical', !!a.vertical); $('pb-video').classList.toggle('grand', !!a.vertical); $('pb-video').classList.toggle('large', !!a.large);
       var v = $('pb-vid'); v.src = a.src; v.poster = a.poster; v.controls = false; v.preload = a.auto ? 'auto' : 'none';
       if(a.auto) setTimeout(pubLancerAuto, 350);
     } else { pubI = 0; pubAffiche(); pubMusique(); }
@@ -2230,6 +2243,14 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   // Après l'extrait, la musique remonte doucement à son volume normal
   function monterDepuis(){ if(musique.paused){ if(veutSon) monter(); return; } clearInterval(fondu); fondu = setInterval(function(){ musique.volume = Math.min(.85, musique.volume + .05); if(musique.volume >= .85) clearInterval(fondu); }, 120); }
   $('pb-suite1').addEventListener('click', pubFermer);
+  // Départ vers YouTube ou Facebook : l'extrait s'arrête et la musique du site ne repart pas par-dessus la vidéo intégrale
+  // (elle reprend quand la personne revient et continue vers le site)
+  $('pb-liens').addEventListener('click', function(e){
+    if(!e.target.closest('a')) return;
+    var v = $('pb-vid'), voulu = veutSon; veutSon = false;
+    try{ v.pause(); couper(); }catch(x){}
+    setTimeout(function(){ veutSon = voulu; }, 400);
+  });
   // Les affiches, l'une après l'autre, avec la musique officielle
   function pubAffiche(){
     var im = $('pb-img'); im.src = pubA.imgs[pubI]; im.style.animation = 'none'; im.offsetWidth; im.style.animation = '';
