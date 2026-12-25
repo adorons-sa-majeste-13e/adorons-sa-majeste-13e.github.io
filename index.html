@@ -1412,7 +1412,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   </ul>
   <div class="an-btns"><button class="btn dore" id="an-voir" type="button">Voir les nouveautés</button><button class="an-fermer" id="an-fermer" type="button">Plus tard</button></div>
 </div>
-<audio id="musique" src="a/fond/j3_power1.mp3" preload="none"></audio>
+<audio id="musique" src="a/fond/temoignage-tadjo.mp3" preload="none"></audio>
 
 <script>
 (function(){
@@ -1471,8 +1471,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Musique -----
   var veutSon = false, fondu = null;
-  // Fond sonore : les 10 vidéos de la Journée 3 (POWER 1-5, PERFECT 1-3, EXTRAIT 3, RÉCAP), l'une après l'autre, en boucle (à la place du son officiel)
-  var FOND = ['a/fond/j3_power1.mp3', 'a/fond/j3_power2.mp3', 'a/fond/j3_power3.mp3', 'a/fond/j3_power4.mp3', 'a/fond/j3_power5.mp3', 'a/fond/j3_perfect1.mp3', 'a/fond/j3_perfect2.mp3', 'a/fond/j3_perfect3.mp3', 'a/fond/j3_extrait3.mp3', 'a/fond/j3_recap.mp3'], fondI = 0;
+  // Fond sonore : le témoignage entier du couple TADJO, seul, en boucle (les sons j3_*.mp3 de la Journée 3 restent dans a/fond/)
+  var FOND = ['a/fond/temoignage-tadjo.mp3'], fondI = 0;
   musique.addEventListener('ended', function(){
     fondI = (fondI + 1) % FOND.length; musique.src = FOND[fondI];
     var p = musique.play(); if(p && p.catch) p.catch(function(){});
