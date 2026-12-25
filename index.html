@@ -16,6 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Adorons Sa Majesté">
 <link rel="stylesheet" href="a/photos-ouverture/galerie.css?v=4">
+<link rel="stylesheet" href="a/predications/predications.css?v=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style>
@@ -938,6 +939,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <a class="nav-marque" href="#accueil"><img src="a/logo.png" alt="">Adorons Sa Majesté</a>
     <img class="nav-logo" src="a/logo.png" alt="">
     <a href="#photos-ouverture" class="po-nav" data-po>📸 Les photos</a>
+    <a href="#predications" class="pr-nav" data-pr>▶ Prédications</a>
     <a href="#programme">Programme</a>
     <a href="#tabernacle">Le Tabernacle</a>
     <a href="#orateurs">Orateurs</a>
@@ -959,6 +961,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   <p class="mp-sec">En ce moment</p>
   <a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>Le direct</a>
   <a href="#photos-ouverture" data-po><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Les photos · Journées 1, 2 et 3</a>
+  <a href="#predications" data-pr><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>Le résumé des prédications</a>
   <p class="mp-sec">L'événement</p>
   <a href="#programme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Programme</a>
   <a href="#orateurs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>Orateurs</a>
@@ -979,11 +982,18 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <!-- ============ Héros ============ -->
 <header class="heros" id="accueil">
   <div class="wrap">
+    <div class="po-duo">
     <a class="po-bandeau" href="#photos-ouverture" data-po aria-label="Voir les photos de la Journée 3">
       <span class="po-pile" aria-hidden="true"><img alt=""><img alt=""><img alt=""></span>
       <span class="po-b-txt"><span class="po-b-new"><i></i>NOUVEAU</span><span class="po-b-titre">Les photos de la Journée 3</span><span class="po-b-sous">45 nouvelles photos en Full HD · Journées 1 et 2 aussi</span></span>
       <span class="po-b-fl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
+    <a class="po-bandeau pr-bandeau" href="#predications" data-pr aria-label="Revoir le résumé de toutes les prédications">
+      <span class="po-pile" aria-hidden="true"><img src="a/ngoran.jpg" alt=""><img src="a/dja.jpg" alt=""><img src="a/brou.jpg" alt=""></span>
+      <span class="po-b-txt"><span class="po-b-new">▶ À REVOIR</span><span class="po-b-titre">Le résumé de toutes les prédications</span><span class="po-b-sous">4 vidéos à suivre sur YouTube</span></span>
+      <span class="po-b-fl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    </div>
     <div class="orga">La Mission Chrétienne les Actes du Saint-Esprit</div>
     <div class="salut" id="salut"><b>Monsieur, Madame, Mademoiselle,</b><br>vous êtes cordialement invité(e) à</div>
     <h1><span class="blanc">Adorons</span><small>SA</small><span class="or">Majesté</span></h1>
@@ -2831,6 +2841,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 })();
 </script>
 <script src="a/photos-ouverture/galerie.js?v=4" defer></script>
+<script src="a/predications/predications.js?v=1" defer></script>
 
 </body>
 </html>
