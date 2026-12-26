@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ADORONS SA MAJESTÉ · 13e édition · MICASE</title>
-<meta name="description" content="Vous êtes invité(e) à ADORONS SA MAJESTÉ, 13e édition. Thème : Le Tabernacle de l'Éternel. Du 20 au 26 décembre 2026 à l'Église MICASE, Yopougon Niangon.">
+<meta name="description" content="Merci d'avoir pris part à ADORONS SA MAJESTÉ, 13e édition, à l'Église MICASE, Yopougon Niangon. Rendez-vous l'année prochaine pour la 14e édition.">
 <meta property="og:title" content="ADORONS SA MAJESTÉ · 13e édition">
-<meta property="og:description" content="Votre invitation personnelle. Du 20 au 26 décembre 2026 à l'Église MICASE, Yopougon Niangon.">
+<meta property="og:description" content="Merci d'avoir pris part à la 13e édition ! Rendez-vous l'année prochaine pour la 14e édition.">
 <meta property="og:image" content="a/affiche.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#12060a">
@@ -192,6 +192,16 @@ header.heros{position:relative;text-align:center;overflow:hidden;
 .heros .wrap{position:relative;z-index:2;padding-block:44px 56px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .salut{font-family:var(--script);font-style:italic;font-size:clamp(1.5rem,5.4vw,2.3rem);line-height:1.2;text-shadow:0 2px 14px #000}
 .salut b{font-weight:600;color:var(--or-clair)}
+/* Remerciements : couronne (relance les confettis au toucher), rendez-vous de la 14e édition, confettis royaux */
+.merci-h{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-18px}
+.merci-h p{margin:0;display:flex;flex-direction:column;gap:2px}
+.merci-h b{font:900 clamp(1.3rem,6.2vw,2.1rem)/1.15 var(--titre)}
+.merci-h span{font:600 clamp(.86rem,3.7vw,1.02rem)/1.35 var(--texte);color:var(--ivoire);text-shadow:0 2px 10px #000}
+.merci-c{background:none;border:0;padding:4px;cursor:pointer;filter:drop-shadow(0 8px 18px rgba(233,189,85,.45))}
+.merci-c svg{display:block;width:clamp(60px,16vw,88px);height:auto}
+.rdv14{margin:0;max-width:560px;padding:12px 22px;border:1px solid var(--or);border-radius:4px;background:rgba(18,6,10,.62);font:600 clamp(1.05rem,4.4vw,1.35rem)/1.35 var(--titre);color:var(--ivoire);text-wrap:balance}
+.rdv14 b{color:var(--or-clair);white-space:nowrap}
+#confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:46}
 .orga{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ivoire);text-shadow:0 1px 8px #000}
 .heros h1{font-size:clamp(2.5rem,12.5vw,6.6rem);font-weight:900;letter-spacing:.01em;filter:drop-shadow(0 6px 18px rgba(0,0,0,.75))}
 .heros h1 small{display:block;font-size:.34em;font-weight:700;letter-spacing:.5em;color:var(--ivoire);margin:.1em 0 .12em .5em}
@@ -767,7 +777,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   font:600 .82rem var(--texte);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .barres{display:flex;align-items:flex-end;gap:3px;height:18px}
 .barres i{width:3px;background:var(--or);border-radius:2px;height:5px}
-/* Petit bouton « C'est le témoignage » : dit ce qu'on entend dans la boucle et propose la vidéo intégrale */
+/* Petit bouton « Le témoignage TADJO » : propose la vidéo intégrale */
 #temo{position:fixed;z-index:20;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 #son[hidden]~#temo{display:none}
 #temo-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:1px solid var(--or);border-radius:999px;background:rgba(26,8,12,.92);color:#fff;font:700 .8rem/1.2 var(--texte);text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
@@ -778,7 +788,6 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 #temo-pan b{display:block;font:700 1.15rem/1.25 var(--titre);color:var(--or-clair)}
 #temo-pan p{margin:6px 0 12px;font:500 .88rem/1.4 var(--texte);color:#dfe6ff}
 #temo-pan .pb-liens a{flex:1 1 100%}
-#son:not(.joue)~#temo small{display:none}
 /* Téléphone : au-dessus du bouton de la musique, pour ne pas le toucher */
 @media (max-width:600px){#temo{left:auto;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(66px + env(safe-area-inset-bottom,0px))}#temo-pan{left:auto;right:0;width:min(300px,calc(100vw - 32px))}}
 #son.joue .barres i{animation:eq 1s ease-in-out infinite}
@@ -912,10 +921,10 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   <div class="pan g"></div><div class="pan d"></div>
   <form class="carton" id="formulaire" autocomplete="off">
     <img src="a/logo.png" alt="Logo MICASE">
-    <span class="sur">Invitation officielle</span>
+    <span class="sur">13<sup>e</sup> édition</span>
     <h1 class="or">Adorons Sa Majesté</h1>
-    <div class="inv" id="porte-titre">Une invitation vous attend</div>
-    <p id="porte-texte">Indiquez votre nom pour recevoir votre invitation personnelle.</p>
+    <div class="inv" id="porte-titre">Un merci vous attend</div>
+    <p id="porte-texte">Indiquez votre nom pour recevoir votre remerciement personnel.</p>
     <p class="statut-porte" id="porte-statut" hidden></p>
     <fieldset class="civ" aria-label="Civilité">
       <label><input type="radio" name="civ" id="civ-m" value="Monsieur" checked><span>Monsieur</span></label>
@@ -923,7 +932,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       <label><input type="radio" name="civ" id="civ-d" value="Mademoiselle"><span>Mademoiselle</span></label>
     </fieldset>
     <input id="nom" type="text" maxlength="40" placeholder="Votre nom et prénom" aria-label="Votre nom et prénom">
-    <button class="btn dore" id="ouvrir" type="submit">Ouvrir mon invitation</button>
+    <button class="btn dore" id="ouvrir" type="submit">Ouvrir</button>
     <p class="note">♪ La musique du programme démarre à l'ouverture</p>
   </form>
 </div>
@@ -931,22 +940,23 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <!-- ============ Scène 3D ============ -->
 <div id="scene">
   <div class="c3" id="c3">
-    <div class="face verso"><div><img src="a/logo.png" alt=""><span>Invitation</span><b class="or">Adorons<br>Sa Majesté</b><span>13<sup>e</sup> édition</span></div></div>
+    <div class="face verso"><div><img src="a/logo.png" alt=""><span>Merci</span><b class="or">Adorons<br>Sa Majesté</b><span>13<sup>e</sup> édition</span></div></div>
     <div class="face recto">
       <img src="a/logo.png" alt="Logo MICASE">
       <div class="c-bon" id="c-bon">Bonjour</div>
       <div class="c-nom" id="c-nom">Monsieur</div>
-      <div class="c-acc" id="c-acc">vous êtes cordialement invité à</div>
+      <div class="c-acc" id="c-acc">merci d'avoir pris part à</div>
       <div class="c-titre">Adorons<small>SA</small>Majesté</div>
       <span class="c-ed">13<sup>e</sup> édition</span>
       <div class="c-th">« Le Tabernacle de l'Éternel »</div>
-      <div class="c-inf"><b>Du dimanche 20 au samedi 26 décembre 2026</b><br>Église MICASE · Yopougon Niangon</div>
-      <button class="btn rouge" id="entrer" type="button">Découvrir le programme</button>
+      <div class="c-inf"><b>Rendez-vous l'année prochaine<br>pour la 14<sup>e</sup> édition !</b><br>Église MICASE · Yopougon Niangon</div>
+      <button class="btn rouge" id="entrer" type="button">Entrer sur le site</button>
     </div>
   </div>
 </div>
 
 <canvas id="braises" aria-hidden="true"></canvas>
+<canvas id="confettis" aria-hidden="true" hidden></canvas>
 
 <nav aria-label="Rubriques">
   <div class="wrap">
@@ -996,6 +1006,10 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <!-- ============ Héros ============ -->
 <header class="heros" id="accueil">
   <div class="wrap">
+    <div class="merci-h">
+      <button class="merci-c" id="merci-c" type="button" aria-label="Relancer les confettis"><svg viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e9bd55"/><stop offset="1" stop-color="#a87722"/></linearGradient></defs><path d="M10 78L4 22l30 26L60 8l26 40 30-26-6 56z" fill="url(#mg)" stroke="#7a5512" stroke-width="2"/><rect x="10" y="74" width="100" height="13" rx="3" fill="url(#mg)" stroke="#7a5512" stroke-width="2"/><circle cx="60" cy="54" r="7" fill="#d81f2c"/><circle cx="32" cy="61" r="5" fill="#22408f"/><circle cx="88" cy="61" r="5" fill="#22408f"/><circle cx="5" cy="21" r="4" fill="#fff2c4"/><circle cx="60" cy="8" r="5" fill="#fff2c4"/><circle cx="115" cy="21" r="4" fill="#fff2c4"/></svg></button>
+      <p><b class="or">Merci d'avoir participé !</b><span>À l'année prochaine pour la 14<sup>e</sup> édition</span></p>
+    </div>
     <div class="po-duo">
     <a class="po-bandeau" href="#photos-ouverture" data-po aria-label="Voir les photos de la Journée 3">
       <span class="po-pile" aria-hidden="true"><img alt=""><img alt=""><img alt=""></span>
@@ -1009,9 +1023,10 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     </a>
     </div>
     <div class="orga">La Mission Chrétienne les Actes du Saint-Esprit</div>
-    <div class="salut" id="salut"><b>Monsieur, Madame, Mademoiselle,</b><br>vous êtes cordialement invité(e) à</div>
+    <div class="salut" id="salut"><b>Monsieur, Madame, Mademoiselle,</b><br>merci d'avoir pris part à</div>
     <h1><span class="blanc">Adorons</span><small>SA</small><span class="or">Majesté</span></h1>
     <span class="edition">13<sup>e</sup> édition</span>
+    <p class="rdv14">Rendez-vous l'année prochaine pour la <b>14<sup>e</sup> édition</b> !</p>
     <div class="theme"><span class="sur">Thème</span><h2>« Le Tabernacle de l'Éternel »</h2></div>
     <div class="dates"><span>Dimanche <b>20</b></span><span>au</span><span>Samedi <b>26</b></span><span>Décembre 2026</span></div>
     <div class="rebours" id="rebours" aria-label="Temps restant avant l'ouverture">
@@ -1356,7 +1371,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <div id="temo">
   <div id="temo-pan" role="dialog" aria-label="Regarder le témoignage du couple TADJO" hidden><b>Le couple TADJO</b><p>« Mon mari est mort ici, Jésus l'a ressuscité »<br>Regardez la vidéo intégrale :</p>
     <div class="pb-liens"><a class="yt" href="https://youtu.be/Rw7PRz4_eT4" target="_blank" rel="noopener">▶ Regarder sur YouTube</a><a class="fb" href="https://www.facebook.com/share/v/1M64bRxvj5/" target="_blank" rel="noopener">f Regarder sur Facebook</a></div></div>
-  <button id="temo-btn" type="button" aria-expanded="false" aria-controls="temo-pan"><span class="ti">▶</span><span><small>Vous écoutez</small>C'est le témoignage</span></button>
+  <button id="temo-btn" type="button" aria-expanded="false" aria-controls="temo-pan"><span class="ti">▶</span><span><small>À revoir</small>Le témoignage TADJO</span></button>
 </div>
 <div id="jj" role="dialog" aria-modal="true" aria-labelledby="jj-titre" hidden>
   <button class="jj-x" id="jj-x" type="button" aria-label="Fermer">×</button>
@@ -1441,7 +1456,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   </ul>
   <div class="an-btns"><button class="btn dore" id="an-voir" type="button">Voir les nouveautés</button><button class="an-fermer" id="an-fermer" type="button">Plus tard</button></div>
 </div>
-<audio id="musique" src="a/fond/temoignage-tadjo.mp3" preload="none"></audio>
+<audio id="musique" src="a/musique.mp3" loop preload="none"></audio>
 
 <script>
 (function(){
@@ -1487,9 +1502,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     var salut = $('salut'); salut.textContent = '';
     var b = document.createElement('b'); b.textContent = bon + ' ' + appel + ',';
     salut.appendChild(b); salut.appendChild(document.createElement('br'));
-    salut.appendChild(document.createTextNode('vous êtes cordialement ' + accord + ' à'));
+    salut.appendChild(document.createTextNode('merci d\'avoir pris part à'));
     $('c-bon').textContent = bon; $('c-nom').textContent = appel;
-    $('c-acc').textContent = 'vous êtes cordialement ' + accord + ' à';
+    $('c-acc').textContent = 'merci d\'avoir pris part à';
     var inv = "YES ! J'AI REÇU MON INVITATION POUR LA 13e ÉDITION DE ADORONS SA MAJESTÉ !\nClique sur le lien pour recevoir la tienne !\n" + LIEN_SITE;
     $('inviter').href = 'https://wa.me/?text=' + encodeURIComponent(inv);
     if(!presence && n && !$('p-nom').value) $('p-nom').value = n;
@@ -1500,8 +1515,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Musique -----
   var veutSon = false, fondu = null;
-  // Fond sonore : le témoignage entier du couple TADJO, seul, en boucle (les sons j3_*.mp3 de la Journée 3 restent dans a/fond/)
-  var FOND = ['a/fond/temoignage-tadjo.mp3'], fondI = 0;
+  // Fond sonore : la musique officielle du site, en boucle (attribut « loop » de #musique, à retirer si FOND compte plusieurs sons).
+  // Les anciens sons (témoignage TADJO, j3_*.mp3 de la Journée 3) restent dans a/fond/
+  var FOND = ['a/musique.mp3'], fondI = 0;
   musique.addEventListener('ended', function(){
     fondI = (fondI + 1) % FOND.length; musique.src = FOND[fondI];
     var p = musique.play(); if(p && p.catch) p.catch(function(){});
@@ -1515,7 +1531,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   function couper(){ clearInterval(fondu); musique.pause(); etat(false); }
   function etat(on){ son.classList.toggle('joue', on); son.setAttribute('aria-pressed', on); $('son-txt').textContent = on ? 'Couper la musique' : 'Activer la musique'; }
   son.addEventListener('click', function(){ if(musique.paused){ veutSon = true; if(!video.paused) video.pause(); monter(); } else { veutSon = false; couper(); } });
-  // Petit bouton « C'est le témoignage » (à retirer ou à renommer si la boucle FOND change)
+  // Petit bouton « Le témoignage TADJO »
   function temoOuvrir(o){ $('temo-pan').hidden = !o; $('temo-btn').setAttribute('aria-expanded', o); }
   $('temo-btn').addEventListener('click', function(){ temoOuvrir($('temo-pan').hidden); });
   document.addEventListener('click', function(e){ if(!e.target.closest('#temo')) temoOuvrir(false); });
@@ -1572,7 +1588,12 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       requestAnimationFrame(f);
     })(0);
   }
-  $('entrer').addEventListener('click', function(){
+  // Le carton flotte en 3D : après un toucher sur le bouton, le navigateur envoie parfois le « click » au carton.
+  // Le doigt levé sur le bouton suffit donc pour entrer (petit délai : le click a le temps de passer).
+  $('entrer').addEventListener('pointerup', function(){ setTimeout(entrerSite, 120); });
+  $('entrer').addEventListener('click', entrerSite);
+  function entrerSite(){
+    if(!enScene) return;
     enScene = false;
     var sc = $('scene'), c3 = $('c3');
     c3.style.transition = 'transform .9s cubic-bezier(.6,0,.8,.4)'; c3.style.transform = 'translateZ(1100px) rotateX(-24deg)';
@@ -1582,7 +1603,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     ['.orga','.salut','.theme','.dates'].forEach(function(q, i){ var el = document.querySelector(q); if(el){ el.classList.add('entre'); el.classList.add('d'+(i+1)); } });
     setTimeout(function(){ sc.hidden = true; }, 950);
     setTimeout(apresEntree, 1000);
-  });
+  }
 
   // ----- Changer de civilité (menu) : corrige l'invitation, la carte et, pour un inscrit, le registre -----
   var civChoisie = null;
@@ -2212,9 +2233,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 
   // ----- Annonce du jour, avant tout le reste : une vidéo à regarder, puis des affiches (avec la musique) -----
   var ANNONCES_JOUR = [
-    // Depuis le 25/12, jusqu'à nouvel ordre : extrait du témoignage du couple TADJO, lancé d'office, avec les liens vers la vidéo intégrale.
+    // Retiré le 26/12 à 23h (ordre du responsable) : extrait du témoignage du couple TADJO, lancé d'office, avec les liens vers la vidéo intégrale.
     // Quand plusieurs annonces sont actives, elles s'enchaînent dans l'ordre de cette liste (ici : le témoignage, puis la Chantre).
-    {de:Date.UTC(2026, 11, 25, 0, 0), a:Date.UTC(2027, 11, 31, 0, 0), type:'video', auto:true, large:true, silence:true, sur:'TÉMOIGNAGE · 10 ANS APRÈS', titre:'Le couple TADJO',
+    {de:Date.UTC(2026, 11, 25, 0, 0), a:Date.UTC(2026, 11, 26, 23, 0), type:'video', auto:true, large:true, silence:true, sur:'TÉMOIGNAGE · 10 ANS APRÈS', titre:'Le couple TADJO',
      sous:"« Mon mari est mort ici, Jésus l'a ressuscité »", src:'a/temoignage/couple-tadjo.mp4?v=1', poster:'a/temoignage/couple-tadjo.jpg',
      texte:'Ceci est un extrait. Regardez la vidéo intégrale :',
      yt:'https://youtu.be/Rw7PRz4_eT4', fb:'https://www.facebook.com/share/v/1M64bRxvj5/'},
@@ -2387,8 +2408,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   });
   $('iv-suite').addEventListener('click', function(){ var s = ivSuite; ivSuite = null; if(!(s && s())) fermerJJ(); });
 
-  // ----- Après l'entrée sur l'accueil : invitation vidéo, puis surprise du jour, sinon l'annonce -----
-  function apresEntree(){ if(defiAEntree()) return; if(ouvrirAnnonceJour(function(){ if(ouvrirInvitation(ouvrirJJ)) return; if(!ouvrirJJ()) montrerAnnonce(); })) return; if(ouvrirInvitation(ouvrirJJ)) return; if(!ouvrirJJ()) montrerAnnonce(); }
+  // ----- Après l'entrée sur l'accueil : les confettis royaux du remerciement (l'annonce d'avant l'événement n'est plus montrée) -----
+  function apresEntree(){ confettisRois(); if(defiAEntree()) return; if(ouvrirAnnonceJour(function(){ if(ouvrirInvitation(ouvrirJJ)) return; ouvrirJJ(); })) return; if(ouvrirInvitation(ouvrirJJ)) return; ouvrirJJ(); }
   // Visiteur déjà inscrit : il arrive directement sur l'accueil (sans l'écran d'invitation)
   if(presence && presence.ok){
     porte.hidden = true; $('scene').hidden = true; enScene = false; son.hidden = false; veutSon = true; etat(false);
@@ -2866,6 +2887,55 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       try{ navigator.clipboard.writeText(b.dataset.copie).then(fait, secours); }catch(e){ secours(); }
     });
   });
+
+  // ----- Confettis de rois : couronnes, joyaux, étoiles et rubans, à l'entrée et quand on touche la couronne -----
+  var crImgs = null, crP = [], crAnim = null;
+  function crDessins(){
+    function motif(l, h, f){ var o = document.createElement('canvas'); o.width = l; o.height = h; f(o.getContext('2d'), l, h); return o; }
+    function dore(k, h){ var g = k.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#fff2c4'); g.addColorStop(.5, '#e9bd55'); g.addColorStop(1, '#a87722'); return g; }
+    var couronne = motif(120, 92, function(k, l, h){
+      k.fillStyle = dore(k, h); k.strokeStyle = '#7a5512'; k.lineWidth = 3; k.beginPath();
+      [[10,86],[4,22],[34,48],[60,6],[86,48],[116,22],[110,86]].forEach(function(p){ k.lineTo(p[0], p[1]); }); k.closePath(); k.fill(); k.stroke();
+      k.beginPath(); k.moveTo(9, 72); k.lineTo(111, 72); k.stroke();
+      [['#d81f2c',60,55,8],['#22408f',32,60,6],['#22408f',88,60,6]].forEach(function(p){ k.fillStyle = p[0]; k.beginPath(); k.arc(p[1], p[2], p[3], 0, 6.3); k.fill(); });
+    });
+    var etoile = motif(80, 80, function(k, l, h){ k.fillStyle = dore(k, h); k.beginPath(); for(var i = 0; i < 10; i++){ var a = i * Math.PI / 5 - Math.PI / 2, d = i % 2 ? 16 : 39; k.lineTo(40 + Math.cos(a) * d, 40 + Math.sin(a) * d); } k.fill(); });
+    function joyau(c1, c2){ return motif(70, 80, function(k){ k.fillStyle = c1; k.beginPath(); k.moveTo(16, 4); k.lineTo(54, 4); k.lineTo(68, 26); k.lineTo(35, 78); k.lineTo(2, 26); k.fill(); k.fillStyle = c2; k.beginPath(); k.moveTo(24, 26); k.lineTo(46, 26); k.lineTo(35, 78); k.fill(); k.fillRect(2, 25, 66, 3); }); }
+    function ruban(c){ return motif(60, 26, function(k, l, h){ k.fillStyle = c; k.fillRect(0, 0, l, h); }); }
+    var j = [joyau('#d81f2c', '#ff8a92'), joyau('#2f59c9', '#9db8ff'), joyau('#8a3bb5', '#d9a6f2')];
+    return [couronne, etoile, j[0], couronne, ruban('#e9bd55'), j[1], ruban('#d81f2c'), etoile, j[2], ruban('#f8e3a1'), couronne, ruban('#6a2a8c')];
+  }
+  function confettisRois(){
+    if(calme) return;
+    var cv = $('confettis'); cv.hidden = false; crImgs = crImgs || crDessins();
+    var e = Math.min(window.devicePixelRatio || 1, 2), W = cv.width = innerWidth * e, H = cv.height = innerHeight * e;
+    var pluie = Math.min(170, Math.round(80 + innerWidth / 12)), n = pluie + 70;
+    if(crP.length > 400) return;
+    for(var i = 0; i < n; i++){
+      var im = crImgs[i % crImgs.length], jet = i >= pluie, g = i % 2 ? 1 : -1, roi = im.height === 92;
+      crP.push({im:im, l:(roi ? 24 + Math.random() * 16 : 10 + Math.random() * 10) * e, a:Math.random() * 6.28, va:(Math.random() - .5) * (roi ? 1.6 : 5), f:Math.random() * 6.28, vf:2 + Math.random() * 4,
+        // pluie depuis le haut pendant 5 s, et deux jets depuis les bords
+        t:jet ? 0 : -Math.random() * 5, x:jet ? (g > 0 ? 0 : W) : Math.random() * W, y:jet ? H * .8 : -50 * e,
+        vx:jet ? g * W * (.15 + Math.random() * .55) : (Math.random() - .5) * 60 * e, vy:jet ? -H * (.6 + Math.random() * .7) : (90 + Math.random() * 110) * e, vmax:(110 + Math.random() * 110) * e});
+    }
+    if(crAnim) return;
+    var c = cv.getContext('2d'), avant = 0;
+    function image(t){
+      var d = avant ? Math.min(.05, (t - avant) / 1000) : .016; avant = t;
+      c.clearRect(0, 0, cv.width, cv.height);
+      crP = crP.filter(function(p){ return p.y < cv.height + 60 * e; });
+      crP.forEach(function(p){
+        p.t += d; if(p.t < 0) return;
+        p.vy = Math.min(p.vmax, p.vy + cv.height * .9 * d); p.vx *= 1 - .9 * d;
+        p.x += (p.vx + Math.sin(p.t * 2 + p.f) * 26 * e) * d; p.y += p.vy * d; p.a += p.va * d;
+        var h = p.l * p.im.height / p.im.width, s = Math.cos(p.t * p.vf + p.f); if(p.im.height === 92) s = .65 + .35 * s;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.im.height === 92 ? Math.sin(p.a) * .5 : p.a); c.scale(s, 1); c.drawImage(p.im, -p.l / 2, -h / 2, p.l, h); c.restore();
+      });
+      if(crP.length) crAnim = requestAnimationFrame(image); else { crAnim = null; cv.hidden = true; }
+    }
+    crAnim = requestAnimationFrame(image);
+  }
+  $('merci-c').addEventListener('click', confettisRois);
 
   // ----- Braises dorées -----
   if(!calme){
