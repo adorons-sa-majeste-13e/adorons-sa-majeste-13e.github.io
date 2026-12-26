@@ -198,7 +198,7 @@ header.heros{position:relative;text-align:center;overflow:hidden;
 .merci-h b{font:900 clamp(1.3rem,6.2vw,2.1rem)/1.15 var(--titre)}
 .merci-h span{font:600 clamp(.86rem,3.7vw,1.02rem)/1.35 var(--texte);color:var(--ivoire);text-shadow:0 2px 10px #000}
 .merci-c{background:none;border:0;padding:4px;cursor:pointer;filter:drop-shadow(0 8px 18px rgba(233,189,85,.45))}
-.merci-c svg{display:block;width:clamp(60px,16vw,88px);height:auto}
+.merci-c img{display:block;width:clamp(104px,29vw,150px);height:auto}
 .rdv14{margin:0;max-width:560px;padding:12px 22px;border:1px solid var(--or);border-radius:4px;background:rgba(18,6,10,.62);font:600 clamp(1.05rem,4.4vw,1.35rem)/1.35 var(--titre);color:var(--ivoire);text-wrap:balance}
 .rdv14 b{color:var(--or-clair);white-space:nowrap}
 #confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:46}
@@ -1005,7 +1005,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <header class="heros" id="accueil">
   <div class="wrap">
     <div class="merci-h">
-      <button class="merci-c" id="merci-c" type="button" aria-label="Relancer les confettis"><svg viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e9bd55"/><stop offset="1" stop-color="#a87722"/></linearGradient></defs><path d="M10 78L4 22l30 26L60 8l26 40 30-26-6 56z" fill="url(#mg)" stroke="#7a5512" stroke-width="2"/><rect x="10" y="74" width="100" height="13" rx="3" fill="url(#mg)" stroke="#7a5512" stroke-width="2"/><circle cx="60" cy="54" r="7" fill="#d81f2c"/><circle cx="32" cy="61" r="5" fill="#22408f"/><circle cx="88" cy="61" r="5" fill="#22408f"/><circle cx="5" cy="21" r="4" fill="#fff2c4"/><circle cx="60" cy="8" r="5" fill="#fff2c4"/><circle cx="115" cy="21" r="4" fill="#fff2c4"/></svg></button>
+      <button class="merci-c" id="merci-c" type="button" aria-label="Relancer les confettis"><img src="a/couronne/couronne.webp" width="560" height="674" alt=""></button>
       <p><b class="or">Merci d'avoir participé !</b><span>À l'année prochaine pour la 14<sup>e</sup> édition</span></p>
     </div>
     <div class="po-duo">
@@ -2810,7 +2810,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   // ----- Carte souvenir « J'y étais » au nom de la personne -----
   var toile = document.createElement('canvas'); toile.width = 1080; toile.height = 1350;
   var imgs = {}, pretes = 0, carteBlob = null;
-  var CARTE_IMGS = {tab:'a/tab.jpg', logo:'a/logo.png', foule:'a/souvenir/foule.jpg', asm:'a/logo-asm.png'};
+  var CARTE_IMGS = {tab:'a/tab.jpg', logo:'a/logo.png', foule:'a/souvenir/foule.jpg', asm:'a/logo-asm.png', roi:'a/couronne/couronne.webp'};
   Object.keys(CARTE_IMGS).forEach(function(k){ var im = new Image(); im.onload = im.onerror = function(){ pretes++; dessinerCarte(); }; im.src = CARTE_IMGS[k]; imgs[k] = im; });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ dessinerCarte(); });
   function dessinerCarte(){
@@ -2829,12 +2829,12 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     // Confettis de rois, toujours aux mêmes places
     crImgs = crImgs || crDessins();
     [[96,300,0,44],[182,420,2,26],[70,520,1,34],[250,508,4,30],[330,440,7,28],[1000,232,3,42],[900,425,5,26],[1010,505,7,34],[830,500,6,30],[748,430,8,24],[100,660,5,24],[84,840,3,40],[985,650,8,26],[1002,800,0,42],[70,985,7,26],[1008,975,2,24],[150,1185,6,28],[935,1185,4,28]].forEach(function(q, i){
-      var m = crImgs[q[2]], h = q[3] * m.height / m.width; c.save(); c.translate(q[0], q[1]); c.rotate((i * 37 % 60 - 30) / 57); c.drawImage(m, -q[3] / 2, -h / 2, q[3], h); c.restore(); });
+      var m = crImgs[q[2]].roi ? imgs.roi : crImgs[q[2]], h = q[3] * m.height / m.width; if(!m.width) return; c.save(); c.translate(q[0], q[1]); c.rotate((i * 37 % 60 - 30) / 57); c.drawImage(m, -q[3] / 2, -h / 2, q[3], h); c.restore(); });
     c.strokeStyle = '#e9bd55'; c.lineWidth = 5; c.strokeRect(28, 28, W - 56, H - 56); c.lineWidth = 1.5; c.strokeRect(42, 42, W - 84, H - 84);
     if(imgs.logo.naturalWidth) c.drawImage(imgs.logo, 66, 64, 112, 112);
     if(imgs.asm.naturalWidth) c.drawImage(imgs.asm, W - 66 - 150, 60, 150, 150 * imgs.asm.naturalHeight / imgs.asm.naturalWidth);
     c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 22;
-    c.drawImage(crImgs[0], W / 2 - 66, 456, 132, 101);
+    if(imgs.roi.naturalWidth) c.drawImage(imgs.roi, W / 2 - 80, 566 - 160 * imgs.roi.naturalHeight / imgs.roi.naturalWidth, 160, 160 * imgs.roi.naturalHeight / imgs.roi.naturalWidth);
     centre("J'Y ÉTAIS !", 668, '900 112px ' + T, dore(580, 675));
     c.shadowBlur = 14;
     if(invite.nom){ ajuste(invite.appel, 752, '700', T, 900, 58, '#ffffff'); centre('a pris part à', 806, 'italic 500 44px ' + SC, '#f7eedd'); }
@@ -2898,12 +2898,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   function crDessins(){
     function motif(l, h, f){ var o = document.createElement('canvas'); o.width = l; o.height = h; f(o.getContext('2d'), l, h); return o; }
     function dore(k, h){ var g = k.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#fff2c4'); g.addColorStop(.5, '#e9bd55'); g.addColorStop(1, '#a87722'); return g; }
-    var couronne = motif(120, 92, function(k, l, h){
-      k.fillStyle = dore(k, h); k.strokeStyle = '#7a5512'; k.lineWidth = 3; k.beginPath();
-      [[10,86],[4,22],[34,48],[60,6],[86,48],[116,22],[110,86]].forEach(function(p){ k.lineTo(p[0], p[1]); }); k.closePath(); k.fill(); k.stroke();
-      k.beginPath(); k.moveTo(9, 72); k.lineTo(111, 72); k.stroke();
-      [['#d81f2c',60,55,8],['#22408f',32,60,6],['#22408f',88,60,6]].forEach(function(p){ k.fillStyle = p[0]; k.beginPath(); k.arc(p[1], p[2], p[3], 0, 6.3); k.fill(); });
-    });
+    var couronne = new Image(); couronne.src = 'a/couronne/couronne-160.webp'; couronne.roi = true;   // vraie couronne, rendue en 3D
     var etoile = motif(80, 80, function(k, l, h){ k.fillStyle = dore(k, h); k.beginPath(); for(var i = 0; i < 10; i++){ var a = i * Math.PI / 5 - Math.PI / 2, d = i % 2 ? 16 : 39; k.lineTo(40 + Math.cos(a) * d, 40 + Math.sin(a) * d); } k.fill(); });
     function joyau(c1, c2){ return motif(70, 80, function(k){ k.fillStyle = c1; k.beginPath(); k.moveTo(16, 4); k.lineTo(54, 4); k.lineTo(68, 26); k.lineTo(35, 78); k.lineTo(2, 26); k.fill(); k.fillStyle = c2; k.beginPath(); k.moveTo(24, 26); k.lineTo(46, 26); k.lineTo(35, 78); k.fill(); k.fillRect(2, 25, 66, 3); }); }
     function ruban(c){ return motif(60, 26, function(k, l, h){ k.fillStyle = c; k.fillRect(0, 0, l, h); }); }
@@ -2917,8 +2912,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     var pluie = Math.min(170, Math.round(80 + innerWidth / 12)), n = pluie + 70;
     if(crP.length > 400) return;
     for(var i = 0; i < n; i++){
-      var im = crImgs[i % crImgs.length], jet = i >= pluie, g = i % 2 ? 1 : -1, roi = im.height === 92;
-      crP.push({im:im, l:(roi ? 24 + Math.random() * 16 : 10 + Math.random() * 10) * e, a:Math.random() * 6.28, va:(Math.random() - .5) * (roi ? 1.6 : 5), f:Math.random() * 6.28, vf:2 + Math.random() * 4,
+      var im = crImgs[i % crImgs.length]; if(im.roi && Math.random() > .4) im = crImgs[1 + (i % 2) * 5];   // peu de couronnes, pour garder le texte lisible
+      var jet = i >= pluie, g = i % 2 ? 1 : -1, roi = !!im.roi;
+      crP.push({im:im, l:(roi ? 28 + Math.random() * 18 : 10 + Math.random() * 10) * e, a:Math.random() * 6.28, va:(Math.random() - .5) * (roi ? 1.6 : 5), f:Math.random() * 6.28, vf:2 + Math.random() * 4,
         // pluie depuis le haut pendant 5 s, et deux jets depuis les bords
         t:jet ? 0 : -Math.random() * 5, x:jet ? (g > 0 ? 0 : W) : Math.random() * W, y:jet ? H * .8 : -50 * e,
         vx:jet ? g * W * (.15 + Math.random() * .55) : (Math.random() - .5) * 60 * e, vy:jet ? -H * (.6 + Math.random() * .7) : (90 + Math.random() * 110) * e, vmax:(110 + Math.random() * 110) * e});
@@ -2930,11 +2926,11 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       c.clearRect(0, 0, cv.width, cv.height);
       crP = crP.filter(function(p){ return p.y < cv.height + 60 * e; });
       crP.forEach(function(p){
-        p.t += d; if(p.t < 0) return;
+        p.t += d; if(p.t < 0 || !p.im.width) return;
         p.vy = Math.min(p.vmax, p.vy + cv.height * .9 * d); p.vx *= 1 - .9 * d;
         p.x += (p.vx + Math.sin(p.t * 2 + p.f) * 26 * e) * d; p.y += p.vy * d; p.a += p.va * d;
-        var h = p.l * p.im.height / p.im.width, s = Math.cos(p.t * p.vf + p.f); if(p.im.height === 92) s = .65 + .35 * s;
-        c.save(); c.translate(p.x, p.y); c.rotate(p.im.height === 92 ? Math.sin(p.a) * .5 : p.a); c.scale(s, 1); c.drawImage(p.im, -p.l / 2, -h / 2, p.l, h); c.restore();
+        var h = p.l * p.im.height / p.im.width, s = Math.cos(p.t * p.vf + p.f); if(p.im.roi) s = .8 + .2 * s;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.im.roi ? Math.sin(p.a) * .5 : p.a); c.scale(s, 1); c.drawImage(p.im, -p.l / 2, -h / 2, p.l, h); c.restore();
       });
       if(crP.length) crAnim = requestAnimationFrame(image); else { crAnim = null; cv.hidden = true; }
     }
