@@ -969,10 +969,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     <a href="#orateurs">Orateurs</a>
     <a href="#spot">Le spot</a>
     <a href="#lieu">Localisation</a>
-    <a href="#presence">Ma présence</a>
-    <a href="#carte">Ma carte</a>
+    <a href="#presence">Merci</a>
+    <a href="#carte">Ma carte souvenir</a>
     <a href="#contacts">Contacts</a>
-    <a href="#pass" class="pass-ouvrir">Mon pass</a>
     <a href="#civilite" class="civ-ouvrir">Civilité</a>
     <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-pan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -994,9 +993,8 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   <a href="#spot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>Le spot</a>
   <a href="#galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>Galerie</a>
   <p class="mp-sec">Moi</p>
-  <a href="#presence"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg>Ma présence</a>
-  <a href="#pass" class="pass-ouvrir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3.4h-17v-3.4a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v10" stroke-dasharray="1.6 1.8"/></svg>Mon pass</a>
-  <a href="#carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>Ma carte</a>
+  <a href="#presence"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg>Merci à vous</a>
+  <a href="#carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>Ma carte souvenir</a>
   <a href="#civilite" class="civ-ouvrir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Changer de civilité</a>
   <p class="mp-sec">Pratique</p>
   <a href="#lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Localisation</a>
@@ -1051,7 +1049,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     </div>
     <div class="mini-compte" id="mini-compte" hidden></div>
     <div class="actions">
-      <a class="btn rouge" href="#presence">Je confirme ma présence</a>
+      <a class="btn rouge" href="#carte">Ma carte souvenir « J'y étais »</a>
       <a class="btn ligne" href="#lieu">Voir la localisation</a>
     </div>
   </div>
@@ -1095,7 +1093,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
       <li><span class="j">Ven</span><span class="n">25</span><span class="s">17h30</span></li>
       <li class="fort"><span class="j">Sam</span><span class="n">26</span><span class="s">Clôture</span></li>
     </ol>
-    <div class="agenda" data-agenda>
+    <div class="agenda" data-agenda hidden>
         <button class="btn dore agenda-btn" type="button" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4M12 13v5M9.500 15.500h5"/></svg>
           Ajouter à mon agenda</button>
@@ -1224,16 +1222,17 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   </div>
 </section>
 
-<!-- ============ Présence ============ -->
+<!-- ============ Merci (ancienne section Présence : le formulaire reste, masqué, pour la prochaine édition) ============ -->
 <section id="presence" class="alt">
   <div class="wrap">
-    <div class="tete"><span class="sur">Répondez à l'invitation</span><h2 class="or">Serez-vous des nôtres ?</h2><div class="filet"></div></div>
-    <div class="compte" id="compte" hidden><b class="or" id="compte-n">0</b><span id="compte-t">personnes ont déjà confirmé leur présence</span>
-      <div class="objectif" id="objectif"><div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-label="Objectif de 500 présences"><i id="jauge-i"></i></div><div class="obj-l"><span id="obj-pc">0 %</span><span>Objectif : <b>500</b> adorateurs</span></div><p id="obj-reste"></p></div></div>
+    <div class="tete"><span class="sur">Du fond du cœur</span><h2 class="or">Merci d'avoir répondu présent</h2><div class="filet"></div></div>
+    <div class="compte" id="compte" hidden><b class="or" id="compte-n">0</b><span id="compte-t">adorateurs avaient confirmé leur présence. Merci à chacun !</span>
+      <div class="objectif" id="objectif" hidden><div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-label="Objectif de 500 présences"><i id="jauge-i"></i></div><div class="obj-l"><span id="obj-pc">0 %</span><span>Objectif : <b>500</b> adorateurs</span></div><p id="obj-reste"></p></div></div>
     <div class="duo">
       <div class="bloc" id="bloc-presence">
-        <h3>Je confirme ma présence</h3>
-        <div id="p-form" class="champs">
+        <h3>Merci à vous !</h3>
+        <div id="p-merci"><p>Vous avez adoré avec nous à l'église ou suivi le direct : merci d'avoir pris part à ces 7 jours. Que Dieu vous bénisse, et rendez-vous l'année prochaine pour la 14<sup>e</sup> édition !</p></div>
+        <div id="p-form" class="champs" hidden>
           <p>Indiquez votre numéro de téléphone puis envoyez la confirmation sur WhatsApp. Vous recevrez votre numéro d'inscription.</p>
           <label for="p-nom">Nom et prénom<input id="p-nom" type="text" maxlength="40" autocomplete="name" placeholder="Votre nom et prénom"></label>
           <label for="p-tel">Numéro de téléphone (WhatsApp)
@@ -1245,11 +1244,11 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
           <p class="err" id="p-err" role="alert"></p>
         </div>
         <div class="recu" id="p-recu" hidden>
-          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Présence confirmée</span>
+          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Merci !</span>
           <span class="qui" id="p-qui"></span>
           <span class="num or" id="p-num"></span>
           <p id="p-info"></p>
-          <div class="agenda" data-agenda>
+          <div class="agenda" data-agenda hidden>
             <button class="btn dore agenda-btn" type="button" aria-expanded="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4M12 13v5M9.500 15.500h5"/></svg>
               Ajouter à mon agenda</button>
@@ -1265,9 +1264,9 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
             </div>
           </div>
           <div class="rappels" id="p-rappels-bloc" hidden>
-            <h4>Vos rappels</h4>
+            <h4>Restons en contact</h4>
             <div id="notif-zone">
-              <p id="notif-texte">Recevez un rappel chaque jour et le lien du direct à chaque séance, directement sur ce téléphone.</p>
+              <p id="notif-texte">Soyez parmi les premiers prévenus pour la 14<sup>e</sup> édition, directement sur ce téléphone.</p>
               <button class="btn dore" id="notif-btn" type="button">Activer les notifications</button>
               <p class="fait" id="notif-ok" hidden>✓ Notifications activées sur ce téléphone</p>
               <p class="ios" id="notif-ios" hidden><b>Sur iPhone :</b> touchez le bouton Partager <b>⬆</b>, puis « <b>Sur l'écran d'accueil</b> ». Ouvrez ensuite le site depuis la nouvelle icône pour activer les notifications.</p>
@@ -1276,13 +1275,14 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
             <a class="btn ligne" id="contact-btn" href="#" download="MICASE_Adorons_Sa_Majeste.vcf">Enregistrer le contact de l'église</a>
           </div>
         </div>
-        <a class="btn vert" id="confirmer" href="https://wa.me/2250555239392" target="_blank" rel="noopener">
+        <a class="btn dore" href="#carte">Voir ma carte souvenir</a>
+        <a class="btn vert" id="confirmer" href="https://wa.me/2250555239392" target="_blank" rel="noopener" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <span id="confirmer-txt">Confirmer sur WhatsApp</span></a>
       </div>
       <div class="bloc">
-        <h3>J'invite un proche</h3>
-        <p>Partagez cette invitation avec votre famille, vos amis et vos collègues. Personne ne doit manquer ces 7 jours.</p>
+        <h3>Je partage ma joie</h3>
+        <p>Envoyez à vos proches les photos et les prédications de ces 7 jours, et donnez-leur déjà rendez-vous pour la 14<sup>e</sup> édition.</p>
         <a class="btn ligne" id="inviter" href="https://wa.me/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.500 10.700l7-4M8.500 13.300l7 4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
           Partager sur WhatsApp</a>
@@ -1294,12 +1294,13 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
 <!-- ============ Ma carte ============ -->
 <section id="carte">
   <div class="wrap">
-    <div class="tete"><span class="sur">À votre nom</span><h2 class="or">Ma carte d'invitation</h2><div class="filet"></div></div>
+    <div class="tete"><span class="sur">À votre nom</span><h2 class="or">Ma carte souvenir</h2><div class="filet"></div></div>
     <div class="macarte">
-      <img id="carte-img" alt="Votre carte d'invitation personnalisée" src="a/affiche.jpg">
+      <img id="carte-img" alt="Votre carte souvenir J'y étais, à votre nom" src="a/affiche.jpg">
       <div class="txt">
-        <h3 id="carte-titre">Votre carte est prête</h3>
-        <p>Enregistrez-la dans votre téléphone, mettez-la en statut WhatsApp et envoyez-la à vos proches.</p>
+        <h3 id="carte-titre">Votre carte souvenir est prête</h3>
+        <p>« J'y étais ! » Gardez un souvenir de la 13<sup>e</sup> édition : téléchargez la carte, mettez-la en statut WhatsApp et envoyez-la à vos proches.</p>
+        <div class="champs" id="carte-nom-z"><label for="carte-nom">Votre nom sur la carte<input id="carte-nom" type="text" maxlength="40" autocomplete="name" placeholder="Votre nom et prénom"></label></div>
         <div class="btns">
           <button class="btn dore" id="carte-dl" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
@@ -1505,7 +1506,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
     salut.appendChild(document.createTextNode('merci d\'avoir pris part à'));
     $('c-bon').textContent = bon; $('c-nom').textContent = appel;
     $('c-acc').textContent = 'merci d\'avoir pris part à';
-    var inv = "YES ! J'AI REÇU MON INVITATION POUR LA 13e ÉDITION DE ADORONS SA MAJESTÉ !\nClique sur le lien pour recevoir la tienne !\n" + LIEN_SITE;
+    var inv = "J'Y ÉTAIS ! J'ai pris part à la 13e édition de ADORONS SA MAJESTÉ. Gloire à Dieu !\nLes photos, les prédications et ta carte souvenir sont ici :\n" + LIEN_SITE + "\nRendez-vous l'année prochaine pour la 14e édition !";
     $('inviter').href = 'https://wa.me/?text=' + encodeURIComponent(inv);
     if(!presence && n && !$('p-nom').value) $('p-nom').value = n;
     invite = {civ:civ, nom:n, appel:appel, accord:accord};
@@ -2555,23 +2556,15 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   var horloge = setInterval(tic, 1000); tic();
 
-  var OBJECTIF = 500;
   // ----- Compteur des présences validées (sans les noms) -----
   function afficherCompte(v){
     if(typeof v !== 'number' || v < 1){ $('compte').hidden = true; $('mini-compte').hidden = true; return; }
     $('compte-n').textContent = v;
-    $('compte-t').textContent = v > 1 ? 'personnes ont déjà confirmé leur présence' : 'personne a déjà confirmé sa présence';
+    $('compte-t').textContent = v > 1 ? 'adorateurs avaient confirmé leur présence. Merci à chacun !' : 'adorateur avait confirmé sa présence. Merci !';
     $('compte').hidden = false;
-    var m = $('mini-compte'); m.textContent = v > 1 ? (v + ' personnes ont déjà confirmé leur présence') : '1 personne a déjà confirmé sa présence'; m.hidden = false;
-    // Objectif : 500 présences
-    var pc = Math.min(100, v / OBJECTIF * 100), fr = function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
-    m.textContent = fr(v) + ' / ' + fr(OBJECTIF) + ' présences confirmées';
-    var mj = document.createElement('span'); mj.className = 'mini-jauge'; var mi = document.createElement('i'); mi.style.width = Math.max(pc, 1.5) + '%'; mj.appendChild(mi); m.appendChild(mj);
-    $('obj-pc').textContent = (pc < 10 ? pc.toFixed(1).replace('.', ',') : Math.floor(pc)) + ' %';
-    var j = document.querySelector('#objectif .jauge'); j.setAttribute('aria-valuenow', v);
-    requestAnimationFrame(function(){ $('jauge-i').style.width = Math.max(pc, 1.5) + '%'; });
-    var reste = OBJECTIF - v;
-    $('obj-reste').textContent = reste > 0 ? ('Encore ' + fr(reste) + ' places à remplir : invitez un proche !') : 'Objectif atteint ! Gloire à Dieu, merci à tous.';
+    // Remerciements : le nombre seul, sans l'objectif ni la jauge
+    var m = $('mini-compte'), fr = function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+    m.textContent = v > 1 ? ('Merci aux ' + fr(v) + ' adorateurs inscrits !') : 'Merci à tous !'; m.hidden = false;
   }
   function lireCompte(){
     if(!API_PRESENCES || document.hidden) return;
@@ -2629,16 +2622,16 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   }
   function afficherPresence(){
     var ok = !!presence;
-    $('p-form').hidden = ok; $('p-recu').hidden = !ok;
+    $('p-merci').hidden = ok; $('p-recu').hidden = !ok;
     if(!ok) return;
     $('p-qui').textContent = presence.civ + ' ' + presence.nom;
     var num = $('p-num'); num.textContent = '';
     if(presence.num){
       var sm = document.createElement('small'); sm.textContent = "Numéro d'inscription"; num.appendChild(sm);
       num.appendChild(document.createTextNode('N° ' + presence.num));
-      $('p-info').textContent = 'Gardez ce numéro. Votre présence est enregistrée, inutile de la confirmer à nouveau.';
+      $('p-info').textContent = "Merci d'avoir pris part à la 13e édition. Que Dieu vous bénisse, et rendez-vous l'année prochaine pour la 14e édition !";
     } else {
-      $('p-info').textContent = "Votre présence est enregistrée sur ce téléphone. Votre numéro d'inscription s'affichera ici dès que l'enregistrement sera finalisé.";
+      $('p-info').textContent = "Merci d'avoir pris part à la 13e édition. Que Dieu vous bénisse, et rendez-vous l'année prochaine pour la 14e édition !";
     }
     $('confirmer-txt').textContent = 'Renvoyer mon message sur WhatsApp';
     $('p-rappels-bloc').hidden = false;
@@ -2814,56 +2807,68 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   });
   montrer('arche');
 
-  // ----- Carte d'invitation au nom de la personne -----
+  // ----- Carte souvenir « J'y étais » au nom de la personne -----
   var toile = document.createElement('canvas'); toile.width = 1080; toile.height = 1350;
   var imgs = {}, pretes = 0, carteBlob = null;
-  ['tab','logo'].forEach(function(k){ var im = new Image(); im.onload = im.onerror = function(){ pretes++; if(pretes === 2) dessinerCarte(); }; im.src = k === 'tab' ? 'a/tab.jpg' : 'a/logo.png'; imgs[k] = im; });
+  var CARTE_IMGS = {tab:'a/tab.jpg', logo:'a/logo.png', foule:'a/souvenir/foule.jpg', asm:'a/logo-asm.png'};
+  Object.keys(CARTE_IMGS).forEach(function(k){ var im = new Image(); im.onload = im.onerror = function(){ pretes++; dessinerCarte(); }; im.src = CARTE_IMGS[k]; imgs[k] = im; });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ dessinerCarte(); });
   function dessinerCarte(){
-    if(!(pretes >= 2)) return;
+    if(!CARTE_IMGS || pretes < Object.keys(CARTE_IMGS).length) return;
     var c = toile.getContext('2d'), W = 1080, H = 1350, T = '"Cinzel",Georgia,serif', P = '"Poppins",Arial,sans-serif', SC = '"Cormorant Garamond",Georgia,serif';
     function centre(txt, y, font, fill, esp){ c.font = font; c.fillStyle = fill; c.textAlign = 'center'; try{ c.letterSpacing = (esp || 0) + 'px'; }catch(e){} c.fillText(txt, W / 2, y); try{ c.letterSpacing = '0px'; }catch(e){} }
     function ajuste(txt, y, poids, fam, max, taille, fill){ var t = taille; do { c.font = poids + ' ' + t + 'px ' + fam; t -= 2; } while(c.measureText(txt).width > max && t > 24); c.fillStyle = fill; c.textAlign = 'center'; c.fillText(txt, W / 2, y); }
     function dore(y0, y1){ var g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#f8e3a1'); g.addColorStop(.5, '#e9bd55'); g.addColorStop(1, '#a87722'); return g; }
     c.fillStyle = '#12060a'; c.fillRect(0, 0, W, H);
-    var im = imgs.tab;
-    if(im.naturalWidth){ var e = Math.max(W / im.naturalWidth, 820 / im.naturalHeight), w = im.naturalWidth * e, h = im.naturalHeight * e; c.drawImage(im, (W - w) / 2, H - h, w, h); }
-    var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3a0b12'); g.addColorStop(.4, 'rgba(42,9,14,.97)'); g.addColorStop(.62, 'rgba(18,6,10,.62)'); g.addColorStop(.82, 'rgba(18,6,10,.5)'); g.addColorStop(1, 'rgba(18,6,10,.94)');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // En haut : l'assemblée les mains levées (cérémonie d'ouverture), fondue dans la nuit
+    var im = imgs.foule;
+    if(im.naturalWidth) c.drawImage(im, 0, 0, W, W * im.naturalHeight / im.naturalWidth);
+    var g = c.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, 'rgba(18,6,10,.45)'); g.addColorStop(.3, 'rgba(18,6,10,0)'); g.addColorStop(.62, 'rgba(18,6,10,.12)'); g.addColorStop(.97, '#12060a'); g.addColorStop(1, '#12060a');
+    c.fillStyle = g; c.fillRect(0, 0, W, 560);
+    c.save(); c.translate(W / 2, 900); c.scale(1.7, 1); g = c.createRadialGradient(0, 0, 40, 0, 0, 345); g.addColorStop(0, 'rgba(74,15,25,.8)'); g.addColorStop(1, 'rgba(74,15,25,0)'); c.fillStyle = g; c.fillRect(-W, -345, 2 * W, 690); c.restore();
+    // Confettis de rois, toujours aux mêmes places
+    crImgs = crImgs || crDessins();
+    [[96,300,0,44],[182,420,2,26],[70,520,1,34],[250,508,4,30],[330,440,7,28],[1000,232,3,42],[900,425,5,26],[1010,505,7,34],[830,500,6,30],[748,430,8,24],[100,660,5,24],[84,840,3,40],[985,650,8,26],[1002,800,0,42],[70,985,7,26],[1008,975,2,24],[150,1185,6,28],[935,1185,4,28]].forEach(function(q, i){
+      var m = crImgs[q[2]], h = q[3] * m.height / m.width; c.save(); c.translate(q[0], q[1]); c.rotate((i * 37 % 60 - 30) / 57); c.drawImage(m, -q[3] / 2, -h / 2, q[3], h); c.restore(); });
     c.strokeStyle = '#e9bd55'; c.lineWidth = 5; c.strokeRect(28, 28, W - 56, H - 56); c.lineWidth = 1.5; c.strokeRect(42, 42, W - 84, H - 84);
-    if(imgs.logo.naturalWidth) c.drawImage(imgs.logo, W / 2 - 62, 66, 124, 124);
-    centre(presence && presence.num ? ('INVITATION OFFICIELLE · N° ' + presence.num) : 'INVITATION OFFICIELLE', 236, '600 26px ' + P, '#e9bd55', presence && presence.num ? 6 : 10);
-    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 14;
-    if(invite.nom){ ajuste(invite.appel, 318, '700', T, 920, 64, '#ffffff'); centre('est cordialement ' + invite.accord + ' à', 378, 'italic 500 46px ' + SC, '#f7eedd'); }
-    else { ajuste('Vous êtes', 312, '700', T, 920, 58, '#ffffff'); centre('cordialement invité(e) à', 376, 'italic 500 46px ' + SC, '#f7eedd'); }
-    centre('ADORONS', 502, '900 124px ' + T, '#ffffff');
-    centre('SA', 548, '700 34px ' + T, '#f7eedd', 22);
-    centre('MAJESTÉ', 664, '900 132px ' + T, dore(560, 670));
+    if(imgs.logo.naturalWidth) c.drawImage(imgs.logo, 66, 64, 112, 112);
+    if(imgs.asm.naturalWidth) c.drawImage(imgs.asm, W - 66 - 150, 60, 150, 150 * imgs.asm.naturalHeight / imgs.asm.naturalWidth);
+    c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 22;
+    c.drawImage(crImgs[0], W / 2 - 66, 456, 132, 101);
+    centre("J'Y ÉTAIS !", 668, '900 112px ' + T, dore(580, 675));
+    c.shadowBlur = 14;
+    if(invite.nom){ ajuste(invite.appel, 752, '700', T, 900, 58, '#ffffff'); centre('a pris part à', 806, 'italic 500 44px ' + SC, '#f7eedd'); }
+    else centre("J'ai pris part à", 776, 'italic 500 56px ' + SC, '#f7eedd');
+    ajuste('ADORONS SA MAJESTÉ', 890, '900', T, 860, 80, '#ffffff');
     c.shadowBlur = 0;
-    c.fillStyle = '#22408f'; c.fillRect(W / 2 - 130, 694, 260, 46); centre('13ᵉ ÉDITION', 727, '700 24px ' + P, '#ffffff', 6);
-    c.fillStyle = '#e9bd55'; c.fillRect(190, 770, 700, 2); c.fillRect(190, 846, 700, 2);
-    centre("« LE TABERNACLE DE L'ÉTERNEL »", 822, '700 40px ' + T, '#ffffff');
-    c.fillStyle = '#b3121d'; c.fillRect(120, 880, 840, 84);
-    centre('DU DIMANCHE 20 AU SAMEDI 26 DÉCEMBRE 2026', 934, '700 31px ' + P, '#ffffff', 1);
-    c.fillStyle = 'rgba(247,238,221,.95)'; c.fillRect(120, 986, 840, 176);
-    var L = [['Dimanche 20', "14h00 – 18h00 · Cérémonie d'ouverture"], ['Lundi 21 au vendredi 25', "17h30 – 21h30 · Soirées d'adoration"], ['Samedi 26', '09h00 – 13h00 · Cérémonie de clôture']];
-    L.forEach(function(l, i){ var y = 1034 + i * 52; c.textAlign = 'left'; c.font = '700 26px ' + P; c.fillStyle = '#b3121d'; c.fillText(l[0], 146, y); var w = c.measureText(l[0]).width; c.font = '500 25px ' + P; c.fillStyle = '#25090d'; c.fillText('  ' + l[1], 146 + w, y); });
-    centre('ÉGLISE MICASE · YOPOUGON NIANGON', 1216, '700 30px ' + P, '#f8e3a1', 2);
-    centre('Coprim Texaco · Carrefour Bar Éclat', 1254, '500 25px ' + P, '#f7eedd');
-    centre('Infos : 05 05 80 00 22  /  07 08 26 46 71', 1294, '600 25px ' + P, '#ffffff');
+    var ed = '13ᵉ ÉDITION' + (presence && presence.num ? ' · INSCRIPTION N° ' + presence.num : ''); c.font = '700 24px ' + P; var le = c.measureText(ed).width + ed.length * 4 + 60;
+    c.fillStyle = '#22408f'; c.fillRect((W - le) / 2, 918, le, 48); centre(ed, 951, '700 24px ' + P, '#ffffff', 4);
+    centre("« LE TABERNACLE DE L'ÉTERNEL »", 1022, '700 36px ' + T, '#f8e3a1');
+    c.fillStyle = '#b3121d'; c.fillRect(120, 1052, 840, 74);
+    centre('DU 20 AU 26 DÉCEMBRE 2026', 1101, '700 32px ' + P, '#ffffff', 2);
+    ajuste("Rendez-vous à la 14ᵉ édition !", 1194, '700', T, 760, 42, '#ffffff');
+    centre('ÉGLISE MICASE · YOPOUGON NIANGON', 1246, '700 27px ' + P, '#f8e3a1', 2);
+    centre('adorons-sa-majeste-13e.github.io', 1286, '500 23px ' + P, '#f7eedd');
     try{
       $('carte-img').src = toile.toDataURL('image/jpeg', .9);
       toile.toBlob(function(b){ carteBlob = b; preparerPartage(); }, 'image/jpeg', .92);
-      $('carte-titre').textContent = invite.nom ? ('Carte au nom de ' + invite.appel) : 'Votre carte est prête';
+      $('carte-titre').textContent = invite.nom ? ('Carte souvenir de ' + invite.appel) : 'Votre carte souvenir est prête';
+      $('carte-nom-z').hidden = !!presence;
     }catch(e){}
   }
-  function nomFichier(){ var n = (invite.nom || 'invite').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, ''); return 'Invitation_Adorons_Sa_Majeste_' + (n || 'invite') + '.jpg'; }
+  function nomFichier(){ var n = (invite.nom || 'adorateur').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, ''); return 'Souvenir_Adorons_Sa_Majeste_13_' + (n || 'adorateur') + '.jpg'; }
   var telech = null;
   if(window.claude && window.claude.use) window.claude.use('downloads').then(function(d){ telech = d; }, function(){});
   function dire(m){ $('carte-msg').textContent = m; }
   function preparerPartage(){
     try{ var f = new File([carteBlob], nomFichier(), {type:'image/jpeg'}); if(EXTERNE && navigator.canShare && navigator.canShare({files:[f]})) $('carte-part').hidden = false; }catch(e){}
   }
+  // Nom écrit sur la carte : pour ceux qui ne l'ont pas donné à l'entrée
+  var carteAttente = null;
+  $('carte-nom').value = nom.value;
+  $('formulaire').addEventListener('submit', function(){ $('carte-nom').value = nom.value; });
+  $('carte-nom').addEventListener('input', function(){ nom.value = this.value; clearTimeout(carteAttente); carteAttente = setTimeout(personnaliser, 350); });
+  $('carte-nom').addEventListener('change', function(){ clearTimeout(carteAttente); personnaliser(); });
   $('carte-dl').addEventListener('click', function(){
     if(!carteBlob){ dire("La carte se prépare, réessayez dans un instant."); return; }
     if(telech){ telech.save({filename:nomFichier(), data:carteBlob}).then(function(){ dire('Carte enregistrée.'); }, function(){ dire("Gardez le doigt appuyé sur l'image, puis choisissez « Enregistrer l'image »."); }); return; }
@@ -2875,7 +2880,7 @@ footer .com img{width:170px;max-width:100%;border-radius:10px;background:#f4f2ee
   });
   $('carte-part').addEventListener('click', function(){
     try{ var f = new File([carteBlob], nomFichier(), {type:'image/jpeg'});
-      navigator.share({files:[f], text:"YES ! J'AI REÇU MON INVITATION POUR LA 13e ÉDITION DE ADORONS SA MAJESTÉ !\nClique sur le lien pour recevoir la tienne !\n" + LIEN_SITE}).catch(function(){});
+      navigator.share({files:[f], text:"J'Y ÉTAIS ! J'ai pris part à la 13e édition de ADORONS SA MAJESTÉ. Gloire à Dieu !\nTa carte souvenir est ici :\n" + LIEN_SITE}).catch(function(){});
     }catch(e){}
   });
 
