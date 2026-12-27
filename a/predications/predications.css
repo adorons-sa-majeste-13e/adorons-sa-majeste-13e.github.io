@@ -40,5 +40,7 @@ nav a.pr-nav{color:var(--or-clair);border:1px solid var(--or)}
 .pr-yt{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;background:#c4161c;color:#fff;font:700 .84rem var(--texte)}
 .pr-pied{text-align:center;padding:0 20px calc(40px + env(safe-area-inset-bottom,0px))}
 .pr-pied .btn{border-radius:999px;cursor:pointer}
+/* Nombre impair : la dernière carte se place au milieu */
+@media (min-width:761px){.pr-carte:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
 @media (max-width:760px){.pr-liste{grid-template-columns:minmax(0,1fr);gap:12px}}
 @media (prefers-reduced-motion:reduce){#pr,.pr-carte{animation:none}}
