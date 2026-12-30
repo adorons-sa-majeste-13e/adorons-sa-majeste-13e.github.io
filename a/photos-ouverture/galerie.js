@@ -10,22 +10,29 @@ var PO_R2=[0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667
 (function(){
   'use strict';
   var DOS = 'a/photos-ouverture/';
-  // Les journées dans leur ordre d'arrivée (1, 2, 3...) : pour en ajouter une, la mettre À LA FIN de cette liste.
-  var JOURS = [
-    {id: 'j1', R: PO_R, noff: 20, dos: DOS, pre: 'asm13-ouverture-', dl: 'ASM13_Ouverture_', nom: 'Journée 1',
-     titre: "Les photos de l'ouverture", date: 'Dimanche 20 décembre 2026', court: 'Ouverture · Dim. 20 déc.', reste: 'Toute la cérémonie'},
+  // Pour ajouter une journée : la mettre EN TÊTE de cette liste (elle devient celle qu'on voit d'abord).
+  var PARTIES = [
+    {id: 'j3', R: PO_R3, noff: 20, dos: DOS + 'j3/', pre: 'asm13-j3-', dl: 'ASM13_Journee3_', nom: 'Journée 3',
+     titre: 'Les photos de la Journée 3', date: 'Mardi 22 décembre 2026', court: 'Mar. 22 déc.', reste: 'Toute la soirée'},
     {id: 'j2', R: PO_R2, noff: 20, dos: DOS + 'j2/', pre: 'asm13-j2-', dl: 'ASM13_Journee2_', nom: 'Journée 2',
      titre: 'Les photos de la Journée 2', date: 'Lundi 21 décembre 2026', court: 'Lun. 21 déc.', reste: 'Toute la journée'},
-    {id: 'j3', R: PO_R3, noff: 20, dos: DOS + 'j3/', pre: 'asm13-j3-', dl: 'ASM13_Journee3_', nom: 'Journée 3',
-     titre: 'Les photos de la Journée 3', date: 'Mardi 22 décembre 2026', court: 'Mar. 22 déc.', reste: 'Toute la soirée'}
+    {id: 'j1', R: PO_R, noff: 20, dos: DOS, pre: 'asm13-ouverture-', dl: 'ASM13_Ouverture_', nom: 'Journée 1',
+     titre: "Les photos de l'ouverture", date: 'Dimanche 20 décembre 2026', court: 'Ouverture · Dim. 20 déc.', reste: 'Toute la cérémonie'}
   ];
+  // Une seule galerie : toutes les photos du programme, dans l'ordre (Journée 1, puis 2, puis 3)
+  var TOUT = {id: 'tout', parts: PARTIES.slice().reverse(), noff: 20, nom: 'Tout le programme',
+    titre: 'Toutes les photos du programme', date: 'Du 20 au 26 décembre 2026', court: 'Tout le programme', reste: 'Tout le programme'};
+  TOUT.R = []; TOUT.parts.forEach(function(q){ TOUT.R = TOUT.R.concat(q.R); });
+  var JOURS = [TOUT];
   var J = JOURS[0], N = J.R.length, NOFF = J.noff;
   function jour(id){ for(var k = 0; k < JOURS.length; k++) if(JOURS[k].id === id) return JOURS[k]; return JOURS[0]; }
   var reduit = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function trois(n){ return ('00' + n).slice(-3); }
-  function mini(i, j){ j = j || J; return j.dos + 'm/' + j.pre + trois(i + 1) + '.jpg'; }
-  function hd(i){ return J.dos + 'hd/' + J.pre + trois(i + 1) + '.jpg'; }
-  function nomDl(i){ return J.dl + trois(i + 1) + '_FullHD.jpg'; }
+  // Retrouve la vraie photo (dossier et numéro) derrière le numéro dans la galerie
+  function ou(i, j){ j = j || J; if(!j.parts) return {q: j, k: i}; for(var m = 0; m < j.parts.length; m++){ var L = j.parts[m].R.length; if(i < L) return {q: j.parts[m], k: i}; i -= L; } return {q: j.parts[0], k: 0}; }
+  function mini(i, j){ var o = ou(i, j); return o.q.dos + 'm/' + o.q.pre + trois(o.k + 1) + '.jpg'; }
+  function hd(i){ var o = ou(i); return o.q.dos + 'hd/' + o.q.pre + trois(o.k + 1) + '.jpg'; }
+  function nomDl(i){ var o = ou(i); return o.q.dl + trois(o.k + 1) + '_FullHD.jpg'; }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
   var ICO = {
     retour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -55,8 +62,8 @@ var PO_R2=[0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667
   function onglets(compact){
     return JOURS.map(function(j, k){
       return '<button type="button" role="tab" data-jour="' + j.id + '">' +
-        (compact ? j.nom :
-        '<small>' + '📸 Photos' + '</small><b>' + j.nom.toUpperCase() + '</b><span>' + j.court + ' · ' + j.R.length + ' photos</span>') + '</button>';
+        (compact ? (k ? '📸 ' : '') + j.nom :
+        '<small>' + (k ? '📸 Revoir' : '✦ Nouveau') + '</small><b>' + (k ? 'Photos ' : '') + j.nom.toUpperCase() + '</b><span>' + j.court + ' · ' + j.R.length + ' photos</span>') + '</button>';
     }).join('');
   }
   function construire(){
@@ -74,6 +81,7 @@ var PO_R2=[0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667,0.6667
       '</div>' +
       '<div class="po-voile" aria-hidden="true"><i></i><i></i></div>';
     document.body.appendChild(po);
+    if(JOURS.length < 2) po.querySelectorAll('.po-jours, .po-jours-mini').forEach(function(n){ n.style.display = 'none'; });
     defile = po.querySelector('#po-defile'); contenu = po.querySelector('#po-contenu');
     po.querySelectorAll('[data-jour]').forEach(function(b){ b.addEventListener('click', function(){ changerJour(b.dataset.jour); }); });
     vu = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
